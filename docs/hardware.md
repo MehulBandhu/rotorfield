@@ -21,4 +21,4 @@ Caption each photograph with the date, setup version, and the runs that used it.
 
 No hardware photographs are included yet. The flight plot on the front page comes from the measured recordings.
 
-Sources: [short-flight record](../short_flight_study/README.txt), [later-flight record](../interference_study/flights_0041_0043/README.txt), [static calibration source](../interference_study/calibration_0038/revised_calibration.py).
+Sources: [short-flight record](../studies/short_flight_study/README.txt), [later-flight record](../studies/interference_study/flights_0041_0043/README.txt), [static calibration source](../studies/interference_study/calibration_0038/revised_calibration.py).

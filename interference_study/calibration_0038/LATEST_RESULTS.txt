@@ -1,3 +1,0 @@
-Current revised results: results/revised_calibration/REPORT.html
-Current model: results/revised_calibration/model.json
-Uses Flight38 t=2–124.5s and fixed determinant-one gain convention. Supersedes earlier 5–130s numerical estimates. Absolute accuracy remains unverified.

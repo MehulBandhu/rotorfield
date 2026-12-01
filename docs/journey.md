@@ -12,7 +12,7 @@ The operational sparse-map study followed with sparse survey observations, separ
 
 **Decision carried forward:** judge map fills by their effect on the estimator and by uncertainty calibration, alongside field-prediction error.
 
-Sources: [checkerboard method](../checkerboard_study/METHOD.md), [gap-crossover record](../gap_crossover_study/README.txt), [operational study](../operational_gap_study/README.txt).
+Sources: [checkerboard method](../studies/checkerboard_study/METHOD.md), [gap-crossover record](../studies/gap_crossover_study/README.txt), [operational study](../studies/operational_gap_study/README.txt).
 
 ## 2. How do sensor timing and motion change the result?
 
@@ -22,7 +22,7 @@ The proposed faster toroid sensor remained a model. Its assumed noise could outw
 
 **Decision carried forward:** keep measured sensor performance separate from proposed hardware specifications, and preserve the assumptions behind each comparison.
 
-Sources: [study overview](../ppm_speed_study/README.md), [initial assumptions](../ppm_speed_study/DECISIONS.md), [stress assumptions](../ppm_speed_study/STRESS_DECISIONS.md).
+Sources: [study overview](../studies/ppm_speed_study/README.md), [initial assumptions](../studies/ppm_speed_study/DECISIONS.md), [stress assumptions](../studies/ppm_speed_study/STRESS_DECISIONS.md).
 
 ## 3. What did the aircraft actually measure?
 
@@ -32,7 +32,7 @@ The recorded setup was unchanged for Flights 41–43. Flight 41 included confirm
 
 **Decision carried forward:** retain the native readings and use motion and height criteria to select comparison windows. A visually smooth interval alone is not enough to call a flight quiet.
 
-Source: [flight record](../interference_study/flights_0041_0043/README.txt). The [hardware page](hardware.md) lists what is documented and what still needs to be added.
+Source: [flight record](../studies/interference_study/flights_0041_0043/README.txt). The [hardware page](hardware.md) lists what is documented and what still needs to be added.
 
 ## 4. Could TL compensation improve on the static calibration?
 
@@ -55,7 +55,7 @@ The mean shift matters: there is no independent field reference to decide whethe
 
 **Decision carried forward:** keep the static calibration as the working baseline. Treat the pooled residual fit as an exploratory candidate requiring a fresh test.
 
-Sources: [TL study](../interference_study/airborne_tl_study/README.txt), [initial protocol](../interference_study/airborne_tl_study/PROTOCOL.json), [public summary tables](figures/README.md).
+Sources: [TL study](../studies/interference_study/airborne_tl_study/README.txt), [initial protocol](../studies/interference_study/airborne_tl_study/PROTOCOL.json), [public summary tables](figures/README.md).
 
 ## 5. What changes when flight variation enters the simulation?
 
@@ -65,7 +65,7 @@ The recorded flights were short and low. Their variation cannot be assumed to de
 
 **Decision carried forward:** identify which physical uncertainty blocks the next useful result before adding more simulation complexity.
 
-Source: [short-flight method and assumptions](../short_flight_study/README.txt).
+Source: [short-flight method and assumptions](../studies/short_flight_study/README.txt).
 
 ## The next entries
 

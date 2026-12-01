@@ -25,7 +25,7 @@ The in-sample scatter is about 67.5 nT. [Validation rows](evidence/flight38-stat
 
 The frozen model is then transferred to Flights 37 and 39. [Flight metrics](evidence/static-calibration-flight-metrics.csv) retain raw, spherical, and ellipsoid comparisons for both evaluation recordings as well as the calibration recording. Observed scatter includes real field variation, motion, and interference; it is not isolated sensor noise.
 
-Source: [revised_calibration.py](../interference_study/calibration_0038/revised_calibration.py).
+Source: [revised_calibration.py](../studies/interference_study/calibration_0038/revised_calibration.py).
 
 ## Exploratory TL residual fit
 
@@ -41,12 +41,12 @@ The operational sparse-map study fits map-fill error scales on six development p
 
 The [saved field-error parameters](evidence/map-error-calibration.json) and [radius factors](evidence/position-radius-calibration.json) are retained unchanged. Coefficients need the feature definitions in the original study to be interpreted; they are not standalone sensor specifications. Radius inflation changes reported uncertainty, not the position update.
 
-Sources: [map-error calibration](../operational_gap_study/calibrate.py), [study record](../operational_gap_study/README.txt).
+Sources: [map-error calibration](../studies/operational_gap_study/calibrate.py), [study record](../studies/operational_gap_study/README.txt).
 
 ## Neural model selection
 
-The checkerboard experiment selects its checkpoint from geographic validation loss. The final training checkpoint is also evaluated to expose late overfitting, rather than silently replacing it with the best training fit. See the [method](../checkerboard_study/METHOD.md) and [training curves](figures/checkerboard-training.png).
+The checkerboard experiment selects its checkpoint from geographic validation loss. The final training checkpoint is also evaluated to expose late overfitting, rather than silently replacing it with the best training fit. See the [method](../studies/checkerboard_study/METHOD.md) and [training curves](figures/checkerboard-training.png).
 
 ## Simulation assumptions
 
-The [short-flight protocol](../short_flight_study/PROTOCOL.json) records the IMU white-noise inputs, residual bias scenarios, launch priors, particle counts, and scoring rules. Datasheet white noise and assumed residual bias are distinguished there. The proposed toroid specifications and dropout scenarios are not measured flight performance; the [PPM assumptions](../ppm_speed_study/DECISIONS.md) and [stress decisions](../ppm_speed_study/STRESS_DECISIONS.md) preserve those choices.
+The [short-flight protocol](../studies/short_flight_study/PROTOCOL.json) records the IMU white-noise inputs, residual bias scenarios, launch priors, particle counts, and scoring rules. Datasheet white noise and assumed residual bias are distinguished there. The proposed toroid specifications and dropout scenarios are not measured flight performance; the [PPM assumptions](../studies/ppm_speed_study/DECISIONS.md) and [stress decisions](../studies/ppm_speed_study/STRESS_DECISIONS.md) preserve those choices.

@@ -5,7 +5,6 @@ __pycache__/
 *.nbi
 tmp/
 
-# Local environments and machine-specific files.
 .DS_Store
 .venv/
 venv/
@@ -16,7 +15,6 @@ venv/
 *.pem
 *.key
 
-# Raw recordings, survey snapshots, and external source copies stay local.
 **/input/
 **/inputs/
 **/data/
@@ -25,7 +23,6 @@ venv/
 **/source_snapshots/
 survey_reference/
 
-# Generated arrays, checkpoints, traces, and report exports.
 *.npz
 *.npy
 *.pt
@@ -57,7 +54,6 @@ survey_reference/
 **/aborted_*/
 *provenance.json
 
-# Selected public figures and tables are reviewed copies with source hashes.
 !docs/figures/*.png
 !docs/figures/*.svg
 !docs/media/*.gif
@@ -65,3 +61,29 @@ survey_reference/
 !docs/media/*.png
 !docs/evidence/*.csv
 !docs/evidence/provenance.json
+
+/checkerboard_study
+/gap_crossover_study
+/interference_study
+/investor_visuals
+/operational_gap_study
+/ppm_speed_study
+/short_flight_study
+
+studies/**/run.txt
+studies/**/*_run.txt
+studies/**/LATEST_RESULTS.txt
+studies/**/CLEANUP_STATUS.txt
+studies/**/STATUS.txt
+studies/**/artifact_sha256.json
+studies/**/DELIVERABLE_HASHES.json
+studies/**/checks.json
+studies/**/verification.json
+studies/**/training_done*.json
+studies/**/training_audit.json
+studies/**/analysis_summary.json
+studies/**/inference.json
+studies/**/design_before_calibration_audit.json
+studies/**/stats_and_methods.json
+studies/**/ENVIRONMENT.json
+studies/**/CLEANUP_MANIFEST.json

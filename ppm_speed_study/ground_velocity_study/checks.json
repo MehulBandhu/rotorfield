@@ -1,6 +1,0 @@
-{
-  "unchanged_air_5km_exact": true,
-  "time_prefix_exact": true,
-  "body_velocity_wind_rotation_recovery": true,
-  "oracle_destination_within20m": true
-}

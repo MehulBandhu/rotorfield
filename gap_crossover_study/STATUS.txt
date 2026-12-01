@@ -1,1 +1,0 @@
-DIAGNOSTIC ONLY: these results document the old map-uncertainty failure, not a physical gap-size limit. Bulk prediction/trajectory caches were removed at user request; consolidated metrics, figures, source, input definitions, selected model and diagnostic report remain. See operational_gap_study for the replacement study and CLEANUP_MANIFEST.json.

@@ -32,11 +32,11 @@ The displayed “model confidence” is local posterior concentration, not a ver
 
 | Study | Runs or comparisons | What it asks |
 | --- | --- | --- |
-| [Checkerboard reconstruction](checkerboard_study/METHOD.md) | Two fresh network seeds; training, validation, and geographic test windows | Does learning transfer beyond the fitted examples and mask pattern? |
-| [Operational sparse-map study](operational_gap_study/README.txt) | 100 paired simulated routes across four reserved patches | Do neural, Gaussian, or linear map fills help relative to leaving gaps empty? |
-| [PPM timing and speed](ppm_speed_study/DECISIONS.md) | 1,296 initial tracking simulations across six speeds and nine sensor cases | How do recording time, cadence, noise, and motion interact? |
-| [PPM stress extension](ppm_speed_study/README.md) | 42,400 simulations and controls | What changes under shared aiding, dropouts, rotation, and acquisition controls? |
-| [Short-flight study](short_flight_study/README.txt) | 180 random routes, 0.5–5 km, plus follow-up tests | How does variation measured on the aircraft affect the navigation model? |
+| [Checkerboard reconstruction](studies/checkerboard_study/METHOD.md) | Two fresh network seeds; training, validation, and geographic test windows | Does learning transfer beyond the fitted examples and mask pattern? |
+| [Operational sparse-map study](studies/operational_gap_study/README.txt) | 100 paired simulated routes across four reserved patches | Do neural, Gaussian, or linear map fills help relative to leaving gaps empty? |
+| [PPM timing and speed](studies/ppm_speed_study/DECISIONS.md) | 1,296 initial tracking simulations across six speeds and nine sensor cases | How do recording time, cadence, noise, and motion interact? |
+| [PPM stress extension](studies/ppm_speed_study/README.md) | 42,400 simulations and controls | What changes under shared aiding, dropouts, rotation, and acquisition controls? |
+| [Short-flight study](studies/short_flight_study/README.txt) | 180 random routes, 0.5–5 km, plus follow-up tests | How does variation measured on the aircraft affect the navigation model? |
 | [Physical recordings](docs/hardware.md) | Calibration, flight comparisons, and retrospective TL fits | Does a fitted correction still help on another recording? |
 
 Counts describe different experiment designs, not independent surveys or the number of physical flights.
@@ -103,6 +103,12 @@ These use identical samples within each comparison. They show observed scatter, 
 
 ## Start here
 
+```text
+README.md    Project overview
+docs/        Journey, hardware, calibration, figures, and evidence
+studies/     Research source grouped by experiment
+```
+
 | Read | What it contains |
 | --- | --- |
 | [The experiment journey](docs/journey.md) | The questions, failed approaches, and evidence behind the current direction |
@@ -117,6 +123,6 @@ These use identical samples within each comparison. They show observed scatter, 
 
 Add photographs of the actual aircraft and sensor mounting, document the walking tests, and record the setup changes between flights. Then test the frozen calibration on a fresh recording with an independent field reference. Keep the unsuccessful runs alongside the improvements.
 
-The study folders retain their original names so existing scripts and references keep working. Raw logs, survey snapshots, model checkpoints, and bulk generated outputs stay local by default; selected figures and summary tables are under `docs/`.
+The research source is grouped under `studies/`; `docs/` holds the story and selected evidence. Raw logs, survey snapshots, model checkpoints, and bulk generated outputs stay local by default; selected figures and summary tables are under `docs/`.
 
 AI tools have assisted with code, analysis, and documentation. The linked records distinguish physical measurements, simulation assumptions, and exploratory fits.

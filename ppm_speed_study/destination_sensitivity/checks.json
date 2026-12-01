@@ -1,6 +1,0 @@
-{
-  "baseline_exact": true,
-  "variant_matches_full_generation": true,
-  "oracle_6_destinations_within20m": true,
-  "nominal_filter_unchanged": true
-}

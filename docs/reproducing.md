@@ -30,8 +30,8 @@ The study instructions record the environments used on the original machine. Sev
 With the original workspace inputs and scientific Python environment available, the existing verification scripts are:
 
 ```sh
-python interference_study/airborne_tl_study/verify.py
-python interference_study/airborne_tl_study/verify_quiet_comparison.py
+python studies/interference_study/airborne_tl_study/verify.py
+python studies/interference_study/airborne_tl_study/verify_quiet_comparison.py
 ```
 
 These reconstruct saved coefficients or predictions and check bookkeeping against retained source files. They require excluded local outputs and archives. They do not establish absolute field accuracy or validate in-flight navigation.
@@ -41,3 +41,7 @@ Publishing scripts regenerate reports and export bundles. Some analyses also wri
 ## Before a standalone reproduction release
 
 Replace machine-specific input paths with explicit configuration, verify the dependencies in a clean environment, and choose a small releasable dataset with documented permissions. Re-run one named experiment from that dataset before describing it as reproducible from a fresh clone.
+
+## Source cleanup
+
+The studies now live under `studies/`. Local ignored aliases preserve paths stored in the original frozen records. Python comments were removed without changing the scientific calculations. The before/after source hashes are in [the cleanup record](evidence/source-cleanup.json); frozen-source checks recognize only those exact recorded versions. Historical plans and raw data retain their original bytes.

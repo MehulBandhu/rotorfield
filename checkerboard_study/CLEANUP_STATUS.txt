@@ -1,1 +1,0 @@
-The field-reconstruction/training report and selected models remain valid evidence for that experiment. The superseded navigation sub-study and regenerable prediction cache were removed. Scores, training data, learning curves and examples remain.
