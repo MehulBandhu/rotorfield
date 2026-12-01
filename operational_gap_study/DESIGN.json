@@ -1,0 +1,209 @@
+{
+  "created": "2026-11-30",
+  "operational_workflow": "Observe sparse survey points, fill only from those observations, navigate with independent 100 m true-field readings plus errors.",
+  "truth": "GSI map80 100 m bilinear field; no masked-grid FFT used to generate survey samples.",
+  "survey_grid_m": 200,
+  "survey_noise_nT": 1.0,
+  "survey_noise_fixed_per_geographic_patch": true,
+  "ppm": {
+    "hz": 1,
+    "polarise_s": 0.45,
+    "record_s": 0.55,
+    "noise_nT": 0.1
+  },
+  "unresolved_field_rms_nT": 20,
+  "unresolved_correlation_km": 0.127255,
+  "unresolved_fixed_per_geographic_patch": true,
+  "cases": [
+    {
+      "id": 0,
+      "geometry": "checkerboard",
+      "side_km": 0.8
+    },
+    {
+      "id": 1,
+      "geometry": "checkerboard",
+      "side_km": 1.6
+    },
+    {
+      "id": 2,
+      "geometry": "checkerboard",
+      "side_km": 2.4
+    },
+    {
+      "id": 3,
+      "geometry": "checkerboard",
+      "side_km": 3.2
+    },
+    {
+      "id": 4,
+      "geometry": "checkerboard",
+      "side_km": 4.8
+    },
+    {
+      "id": 5,
+      "geometry": "checkerboard",
+      "side_km": 6.4
+    },
+    {
+      "id": 6,
+      "geometry": "checkerboard",
+      "side_km": 8.0
+    },
+    {
+      "id": 7,
+      "geometry": "square",
+      "side_km": 0.8
+    },
+    {
+      "id": 8,
+      "geometry": "square",
+      "side_km": 1.6
+    },
+    {
+      "id": 9,
+      "geometry": "square",
+      "side_km": 2.4
+    },
+    {
+      "id": 10,
+      "geometry": "square",
+      "side_km": 3.2
+    },
+    {
+      "id": 11,
+      "geometry": "square",
+      "side_km": 4.8
+    },
+    {
+      "id": 12,
+      "geometry": "square",
+      "side_km": 6.4
+    },
+    {
+      "id": 13,
+      "geometry": "square",
+      "side_km": 8.0
+    },
+    {
+      "id": 14,
+      "geometry": "corridor",
+      "side_km": 3.2
+    },
+    {
+      "id": 15,
+      "geometry": "corridor",
+      "side_km": 6.4
+    },
+    {
+      "id": 16,
+      "geometry": "corridor",
+      "side_km": 8.0
+    },
+    {
+      "id": 17,
+      "geometry": "lines",
+      "side_km": 0.4
+    },
+    {
+      "id": 18,
+      "geometry": "lines",
+      "side_km": 0.8
+    },
+    {
+      "id": 19,
+      "geometry": "lines",
+      "side_km": 1.6
+    },
+    {
+      "id": 20,
+      "geometry": "lines",
+      "side_km": 3.2
+    }
+  ],
+  "calibration_patches": 6,
+  "navigation_validation_patches": 3,
+  "fresh_final_test_patches": 4,
+  "test_region": "Previously reserved southeast 60 km block, excluded from the previous and current wider NN optimizer; not used for old navigation outcomes.",
+  "checkpoint_validation_windows": 16,
+  "neural_steps": 6000,
+  "neural_batch": 16,
+  "test_missions": 100,
+  "particles": 8192,
+  "audit_particles": 32768,
+  "audit_missions": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90
+  ],
+  "sources": {
+    "/Users/mehulbandhu/Projects/orca-magnav-drive_removed_20261129/mappredict/data/gsi200.npz": "3fd9090b8a0f963fa27b47f40e946d399a78e88a6c64b183ec740713181165e0",
+    "/Users/mehulbandhu/Projects/orca-magnav-drive_removed_20261129/mappredict/data/split.npz": "e7dee6b6eb1047ee72658974baf2f23b073aba0f89015c69238f1cd13709fb3f",
+    "/Users/mehulbandhu/Projects/orca-magnav-drive/present/data/truth80.npz": "c97725fe70f7a80e9509fcc58dd8330f83fb9756b9060b35bd55891cff28fb42"
+  },
+  "cal_corners": [
+    [
+      621,
+      541
+    ],
+    [
+      621,
+      719
+    ],
+    [
+      799,
+      541
+    ],
+    [
+      799,
+      719
+    ],
+    [
+      977,
+      541
+    ],
+    [
+      977,
+      719
+    ]
+  ],
+  "validation_corners": [
+    [
+      621,
+      897
+    ],
+    [
+      799,
+      897
+    ],
+    [
+      977,
+      897
+    ]
+  ],
+  "test_corners": [
+    [
+      94,
+      468
+    ],
+    [
+      94,
+      640
+    ],
+    [
+      266,
+      468
+    ],
+    [
+      266,
+      640
+    ]
+  ]
+}

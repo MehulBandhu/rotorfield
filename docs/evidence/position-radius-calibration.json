@@ -1,0 +1,15 @@
+{
+  "factors": {
+    "dr": 1.0,
+    "empty": 1.0,
+    "empty_skip": 1.0,
+    "full": 1.0,
+    "gaussian": 1.0,
+    "linear": 1.0126102824552399,
+    "neural": 1.0,
+    "oracle": 1.0,
+    "pointwise_neural": 20.335201699711284
+  },
+  "source": "Four higher-particle development-validation missions; inflation only. Empirical radii, not exact posterior quantiles.",
+  "rule": "Inflation-only empirical radius factor from the 90th percentile of per-validation-mission 95th error/radius ratios, using the higher-particle validation audit. Report raw and calibrated coverage separately; this never changes position updates."
+}

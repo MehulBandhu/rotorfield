@@ -1,0 +1,160 @@
+{
+  "created": "2026-11-29",
+  "test_missions": 100,
+  "unique_test_patches": 32,
+  "independent_survey_count": 1,
+  "cases": [
+    {
+      "id": 0,
+      "geometry": "checkerboard",
+      "side_km": 0.8
+    },
+    {
+      "id": 1,
+      "geometry": "checkerboard",
+      "side_km": 1.6
+    },
+    {
+      "id": 2,
+      "geometry": "checkerboard",
+      "side_km": 2.4
+    },
+    {
+      "id": 3,
+      "geometry": "checkerboard",
+      "side_km": 3.2
+    },
+    {
+      "id": 4,
+      "geometry": "checkerboard",
+      "side_km": 4.8
+    },
+    {
+      "id": 5,
+      "geometry": "checkerboard",
+      "side_km": 6.4
+    },
+    {
+      "id": 6,
+      "geometry": "checkerboard",
+      "side_km": 8.0
+    },
+    {
+      "id": 7,
+      "geometry": "square",
+      "side_km": 0.8
+    },
+    {
+      "id": 8,
+      "geometry": "square",
+      "side_km": 1.6
+    },
+    {
+      "id": 9,
+      "geometry": "square",
+      "side_km": 2.4
+    },
+    {
+      "id": 10,
+      "geometry": "square",
+      "side_km": 3.2
+    },
+    {
+      "id": 11,
+      "geometry": "square",
+      "side_km": 4.8
+    },
+    {
+      "id": 12,
+      "geometry": "square",
+      "side_km": 6.4
+    },
+    {
+      "id": 13,
+      "geometry": "square",
+      "side_km": 8.0
+    },
+    {
+      "id": 14,
+      "geometry": "corridor",
+      "side_km": 3.2
+    },
+    {
+      "id": 15,
+      "geometry": "corridor",
+      "side_km": 6.4
+    },
+    {
+      "id": 16,
+      "geometry": "corridor",
+      "side_km": 8.0
+    }
+  ],
+  "calibration": {
+    "source": "western strip of original held-out test region; unseen by both neural optimizers",
+    "windows": 3,
+    "nonoverlapping": true,
+    "calibration_strip_km": 32,
+    "buffer_to_final_test_km": 10,
+    "final_test_width_km": 60
+  },
+  "checkpoint_validation_windows": 16,
+  "duration_s": 800,
+  "along_axis_distance_km": 20,
+  "speed_ms": 25,
+  "primary_models": [
+    "full",
+    "empty",
+    "empty_skip",
+    "small",
+    "wide",
+    "safe",
+    "dr"
+  ],
+  "small_model": "/Users/mehulbandhu/Documents/ChatGPT/magnav/checkerboard_study/models/best_711.pt",
+  "wide_seed": 811,
+  "wide_steps": 4000,
+  "wide_batch": 16,
+  "wide_masks": "online random phases and all case geometries, full hidden-pixel loss; training region excludes calibration area",
+  "primary_particles": 16384,
+  "audit_particles": 65536,
+  "audit_missions": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90
+  ],
+  "primary_score": "per-mission RMS position error while true aircraft is hidden, excluding first 2 km warm-up",
+  "primary_contrast": "mean log((filled gap RMS + 1 m)/(empty gap RMS + 1 m))",
+  "bootstrap": "5000 paired centre-block bootstrap replicates; 32 km spatial blocks. Simultaneous one-sided 95% max-t lower bands over 3 NN policies x 2 empty baselines x 7 checkerboard widths.",
+  "harm_definition": "lower simultaneous band > 0; persistent crossover requires harm at two adjacent widths, with subsequent widths also harmful. Otherwise report regimes/brackets, not a single cutoff.",
+  "secondary_scores": [
+    "gap-exit error",
+    "20 km error",
+    "gap peak",
+    "recovery after exit",
+    "per-flight harm rate",
+    "confidence coverage",
+    "95th mission percentile"
+  ],
+  "safe_fill_rule": "use a filled-cell query only in depth bins with calibration skill >=0.10 versus visible-mean fill; otherwise neutral no-map evidence; require every shallower bin to pass, calibrated separately per geometry and size",
+  "tail_caution": "100 noise/path missions across 32 overlapping patches are not 100 independent geological surveys",
+  "source_data": {
+    "/Users/mehulbandhu/Projects/orca-magnav-drive_removed_20261129/mappredict/data/gsi200.npz": "3fd9090b8a0f963fa27b47f40e946d399a78e88a6c64b183ec740713181165e0",
+    "/Users/mehulbandhu/Projects/orca-magnav-drive_removed_20261129/mappredict/data/split.npz": "e7dee6b6eb1047ee72658974baf2f23b073aba0f89015c69238f1cd13709fb3f"
+  },
+  "stage": "frozen design before new navigation outcomes",
+  "extra_unused_training_reserve": "The original 60 km reserve is still excluded from wide-network training but is not used for primary calibration because legacy training could overlap it.",
+  "final_test": "32 new patches drawn only from the remaining original held-out region beyond the calibration buffer",
+  "split_revision_reason": "Calibration independence audit before any new navigation outcomes",
+  "gaussian_scope": "Visible-only Gaussian process reconstruction reference; field error measured, no primary navigation run.",
+  "likelihood": "Shared 98% nominal + 2% broad 250 nT Gaussian mixture, with exact moment matching of linear-state conditional posterior.",
+  "exposure": "Primary eligible mission-condition has >=10 hidden-ground epochs after first 2 km; all missions retained in endpoint statistics; excluded exposure counts reported.",
+  "confidence_caution": "Block bootstrap approximates geography dependence; overlapping windows, one survey and three calibration patches limit external inference."
+}

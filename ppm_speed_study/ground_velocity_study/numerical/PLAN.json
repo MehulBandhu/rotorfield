@@ -1,0 +1,27 @@
+{
+  "ids": [
+    4000,
+    4007
+  ],
+  "lengths_km": [
+    5,
+    50
+  ],
+  "aiding": [
+    "air",
+    "ground_body",
+    "ground_course_1pct",
+    "ground_body_launchcal"
+  ],
+  "particles": [
+    4096,
+    16384
+  ],
+  "runs": 256,
+  "sources": {
+    "ground_numerical_checks.py": "527703f1052aec2456b998a1f28e4b42e08747eff200160989cf6667b3e6fc50",
+    "ground_launch_calibration.py": "c50e6e3a80d9e53c8d9e9f9e3ddad3227f9aca72f631e82daf745f502a3b808f",
+    "ground_engine.py": "669366012bcab6c100dc1c7387c7cd963c87c289e5e100f3b923587a022d1cdf",
+    "ground_kernel.py": "aa1a9799599b20fae11c24277ceac5cceffcd74d54ff32abee7f9ebc53e8c883"
+  }
+}

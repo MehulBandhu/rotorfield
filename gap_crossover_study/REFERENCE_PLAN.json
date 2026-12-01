@@ -1,0 +1,25 @@
+{
+  "role": "Secondary extension: Gaussian process and visible-only linear fill navigation; original primary 42-comparison NN family, statistical criterion and all existing model settings stay frozen.",
+  "reason": "Original user scope includes Gaussian and interpolation map versions; field reconstruction alone cannot establish navigation performance.",
+  "main_missions": 100,
+  "cases": 17,
+  "particles": 16384,
+  "audit_particles": 65536,
+  "audit_missions": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90
+  ],
+  "primary_NN_outcomes_not_inspected": true,
+  "field_metrics_available_before_extension": true,
+  "covariance": "Already fitted on calibration geography before original navigation began",
+  "hash": "1811c5754b52def7463030e3867750d25846e0112419935f09f72b8a0a39efdb",
+  "utc": "2026-11-29T15:58:17.734751+00:00"
+}

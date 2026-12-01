@@ -1,0 +1,15 @@
+{
+  "all_4000_rows_checked": true,
+  "z_control_runs": 600,
+  "launch_calibration_runs": 800,
+  "numerical_check_runs": 320,
+  "higher_count_checks": 64,
+  "all_200_original_air_destinations_exact": true,
+  "ground_vector_rotation_checked": true,
+  "map_only_route_selection": true,
+  "main_particles": 4096,
+  "flight_validated": false,
+  "actual_ground_velocity_sensor_specified": false,
+  "long_body_ground_particle_convergence_established": false,
+  "long_flight_outputs_exploratory": true
+}

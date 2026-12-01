@@ -1,0 +1,27 @@
+{
+  "missions": [
+    1000,
+    1099
+  ],
+  "length_km": 5,
+  "airspeed_ms": 25,
+  "particles": 6000,
+  "convergence_missions": [
+    1000,
+    1019
+  ],
+  "convergence_particles": 20000,
+  "source_sha256": {
+    "/Users/mehulbandhu/Documents/ChatGPT/magnav/ppm_speed_study/project_adapter.py": "1648eab68e44c88eafc27b788230da90a45b2be1503761436fcf9ecf90c85bec",
+    "/Users/mehulbandhu/Documents/ChatGPT/magnav/ppm_speed_study/project_engine.py": "ccce4ba8e3052c78170606922c7381b706a171608b686dc0000ebee8823e4ff0",
+    "/Users/mehulbandhu/Documents/ChatGPT/magnav/ppm_speed_study/project_bridge.py": "c5053c1ae0c4a699899f0965b1d41ce4de39e30fc17f119593cd08bcce8e6713",
+    "/Users/mehulbandhu/Projects/orca-magnav-drive/present/navsim.py": "1933a5c4d6673981a5b207505d89dd9eaa19b5497b601b06c0354162991d1214",
+    "/Users/mehulbandhu/Projects/orca-magnav-drive/flights/src/fl/filt.py": "b65996f15fab882ee3139e7baa8d6bc817538af815065cdfb71e534db03fe686"
+  },
+  "field": {
+    "sig_U": 15.918626894802546,
+    "ell_U_km": 0.14093941764080387
+  },
+  "search": false,
+  "original_project_filter_core_unmodified": true
+}

@@ -1,0 +1,135 @@
+{
+  "date_utc": "2026-11-29T23:12:35.454212+00:00",
+  "reason": "Code review found empty baselines bilinearly queried adjacent filled values near survey edges and inherited interpolated fill uncertainty. Empty references now interpolate surveyed nodes only, renormalize those weights, use zero extra fill error, and keep nearest-node survey support.",
+  "outcome_independent_reason": true,
+  "partial_reserved_outcomes_seen": true,
+  "interpretation": "Structural repair discovered during code review after partial reserved runs had been inspected. Final test is held out from training/calibration/selection but not a completely untouched analyst-blind test. No filler or statistical parameter was tuned from these outcomes.",
+  "prior_plan": {
+    "frozen_utc": "2026-11-29T23:02:30.571947+00:00",
+    "particles": 8192,
+    "audit_particles": 32768,
+    "validation_median_absolute_gap_rms_change_m": {
+      "dr": 2.515121297543743,
+      "empty": 4.2349806506030205,
+      "empty_skip": 3.6088867254164967,
+      "full": 3.038521000960799,
+      "gaussian": 3.981504730393965,
+      "linear": 3.8738355594676435,
+      "neural": 3.892405506123403,
+      "oracle": 4.141465599433474,
+      "pointwise_neural": 22.91361447330769
+    },
+    "main_missions": 100,
+    "cases": 21,
+    "summary_rows": 15900,
+    "unique_filter_runs": 11900,
+    "audit_missions": [
+      0,
+      9,
+      18,
+      27,
+      36,
+      45,
+      54,
+      63,
+      72,
+      81
+    ],
+    "diagnostic_cases": [
+      0,
+      3,
+      6,
+      13,
+      16,
+      20
+    ],
+    "statistical_plan": {
+      "created_utc": "2026-11-29T22:54:05.164086+00:00",
+      "validation_routes": 12,
+      "validation_geographic_patches": 3,
+      "validation_particles": 4096,
+      "validation_audit_particles": 16384,
+      "validation_audit_routes": [
+        0,
+        4,
+        8,
+        9
+      ],
+      "main_particles_rule": "8192 unless median absolute in-gap RMS change on the validation numerical audit exceeds 20 m for any operational method; then 16384, with audit at four times that count.",
+      "uncertainty_radius": "Inflation-only empirical radius factor from the 90th percentile of per-validation-mission 95th error/radius ratios, using the higher-particle validation audit. Report raw and calibrated coverage separately; this never changes position updates.",
+      "oracle_check": "Report oracle-reference mean behavior separately; do not require it to equal full-map accuracy because added epistemic uncertainty discards information.",
+      "required_invariants": [
+        "flat uncertain reference equals DR",
+        "constant covariance matches ordinary Gaussian filter",
+        "all missing equals DR",
+        "survey samples align with finer truth",
+        "no hidden-value input leakage"
+      ],
+      "main_test_never_used_for_parameter_selection": true,
+      "primary_score": "Per-mission in-gap position RMS after first 2 km, median and paired geometric ratios; all missions retained at 20 km.",
+      "primary_comparisons": "Three fillers versus both empty policies across all 21 cases; simultaneous one-sided 95% lower bootstrap bands, four geographic clusters, 5000 draws. Conditional/exploratory geography inference, not a physical cutoff.",
+      "diagnostics": "Oracle mean and position-dependent neural covariance controls on cases [0,3,6,13,16,20], all 100 routes plus selected 4x-particle repeats.",
+      "physical_truth": "Fixed 100 m GSI field plus fixed per-geography unresolved spatial field. Same observations for every map version.",
+      "main_audit_routes": [
+        0,
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        72,
+        81
+      ],
+      "audit_revision_reason": "Balance all geographic patches; original arithmetic progressions would repeat only one validation patch or two final patches. Changed before audit or final outcomes."
+    },
+    "hashes": {
+      "run.py": "f9c121ae273398c1b38a48289e743f633b0ec3cd4d87d7906c6acb35d2033fba",
+      "regression.py": "5b6e781074a28bf9882456f56b3a7a3aaf232e37cff35bc5ce97e40e572e4384",
+      "kernel.py": "eb3c5bf6304baf28bf5a493549e7f6ca2dbaf768899d688e8063d93bd241212a",
+      "checks.py": "869260c3686afa7783ae5c7821f53205335fa3f65b094dc101ee529e858515a0",
+      "preserve_regressions.py": "e7a813f7bedd1fee0e81f99aafd98e6365227a6d8204d3067bcd79b11756fcfa",
+      "cleanup.py": "02fc7eda3ccf5e7544c16fe51fa4375e6633525bffe7b321e2ee63b83b1a2ae6",
+      "freeze_plan.py": "1c2c07145a11ce2e6d498de5328ddd4081dbcce71db2adb846aaf33cbd4492c4",
+      "setup.py": "00348d4aed25904ee2912f17cd4e9dd2750a1197ebfd20e289697b8764ee9a17",
+      "inputs.py": "036743983510dd02844d68e3968065d4f915768d1c9718a1d8069e3831dfa455",
+      "train.py": "0066a8b0cceec0078a0044578a13b3e0166d987e0d122ba9d3cb68c62dc80415",
+      "settings.py": "240e2560c277eb51f7a927038689ce9907c992c1175aa6f68a9fdec638616076",
+      "calibrate.py": "dfdcc4abf37aee63ad11c97e216fed6f2a27bec156419dba51ddd024aad0ea4b",
+      "prepare.py": "ba6dc9105bd89d0081f17b6146d50708d68690ba8be4c4c9886efde453751bb1",
+      "models/neural_best.pt": "b6a5d24730b16c64d4d9e9847f558ef679765d008202f24c7698235abf8a67db",
+      "calibration.json": "8daff5c03b96e87017cfb474b3edffbe37f50d0ed9772caff02cb33f20cb746d",
+      "radius_calibration.json": "e17abea74deeaf6958aab08bff6a1eda5225f5a19c9fd3ac9d4fac80074916cd",
+      "missions.csv": "7817194a0f2790b98660c90346d2f06a0a67b35013d5415e608469413c8cb409",
+      "data/windows.npz": "2b0e1194a7936e52197a69d5e2b1eeb5539cf566693d279bff25d23bc14dd842"
+    }
+  },
+  "discarded": [
+    {
+      "path": "results",
+      "files": 32,
+      "bytes": 1496540
+    },
+    {
+      "path": "audit",
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "path": "traces",
+      "files": 5652,
+      "bytes": 154873591
+    },
+    {
+      "path": "validation/nav_results",
+      "files": 12,
+      "bytes": 402020
+    },
+    {
+      "path": "validation/audit_results",
+      "files": 4,
+      "bytes": 146746
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "offset_ut": [
+    14.341315339760442,
+    6.999650564900396,
+    -1.6482807988996109
+  ],
+  "matrix": [
+    [
+      1.017177890342056,
+      0.017460701593238172,
+      0.029046493700753632
+    ],
+    [
+      0.0,
+      0.9900190384071423,
+      0.008201172433051478
+    ],
+    [
+      0.0,
+      0.0,
+      0.9930235361004206
+    ]
+  ],
+  "radius_ut": 41.476999169948144,
+  "parameters": [
+    14.341315339760442,
+    6.999650564900396,
+    -1.6482807988996109,
+    0.017032018527454527,
+    -0.010031105324124035,
+    0.017460701593238172,
+    0.029046493700753632,
+    0.008201172433051478,
+    3.7251390367219064
+  ],
+  "scale_convention": "det(matrix)=1; nominal raw overall gain retained; not absolute calibration",
+  "calibration": "Flight38 only, 2<=t<124.5, 3D gyro magnitude<60deg/s, globally disjoint SET/RESET pairs, no added filtering",
+  "fit_status": {
+    "accepted": true,
+    "optimizer_success": true,
+    "nfev": 5,
+    "scaled_jacobian_rank": 9,
+    "scaled_jacobian_condition": 88.33618713541533,
+    "matrix_singular_values": [
+      1.0266820776131105,
+      0.9874988701760256,
+      0.9863417396082933
+    ],
+    "radius_ut": 41.476999169948144
+  },
+  "calibration_samples": 5300,
+  "calibration_scatter_nt": 67.53135539052556,
+  "bootstrap_attempted": 300,
+  "bootstrap_accepted": 300,
+  "model_type": "Static ellipsoid calibration, not a dynamic Tolles-Lawson fit"
+}

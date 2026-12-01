@@ -1,0 +1,19 @@
+{
+  "description": "Same 2% body-frame ground sensor and same compass/gyro, conditioned on one observed pre-loss GNSS ground velocity with 0.2m/s per-axis noise. No post-start GNSS. Prior conditioning alone; no changes to physical sensor errors.",
+  "runs": 800,
+  "source_cohorts": [
+    "original",
+    "long"
+  ],
+  "lengths_km": [
+    5,
+    25,
+    50
+  ],
+  "sources": {
+    "ground_launch_calibration.py": "c50e6e3a80d9e53c8d9e9f9e3ddad3227f9aca72f631e82daf745f502a3b808f",
+    "ground_engine.py": "669366012bcab6c100dc1c7387c7cd963c87c289e5e100f3b923587a022d1cdf",
+    "ground_kernel.py": "aa1a9799599b20fae11c24277ceac5cceffcd74d54ff32abee7f9ebc53e8c883",
+    "ground_study.py": "3d249957c37ff767cfe1b48d95b4932f3a80b2f2fc9302fda306988ecaad5ed4"
+  }
+}

@@ -1,0 +1,1864 @@
+{
+  "created": "2026-11-27",
+  "mission_ids": [
+    1000,
+    1099
+  ],
+  "speed_ms": 25,
+  "particles": 4096,
+  "factors": {
+    "map_error": "Unresolved map + survey levelling",
+    "heading": "Initial heading uncertainty",
+    "gyro": "Gyro drift uncertainty",
+    "airspeed": "Airspeed scale uncertainty",
+    "wind": "Wind variation + launch estimate",
+    "height": "Barometer bias",
+    "temporal": "Temporal magnetic variation",
+    "sensor": "Sensor random noise",
+    "dropout": "Random lost readings"
+  },
+  "jobs": [
+    {
+      "job": "baseline",
+      "factor": "baseline",
+      "level": 1.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "map_error_00",
+      "factor": "map_error",
+      "level": 0.0,
+      "cfg": {
+        "map_error": 0.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "map_error_01",
+      "factor": "map_error",
+      "level": 0.16666666666666666,
+      "cfg": {
+        "map_error": 0.16666666666666666,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "map_error_02",
+      "factor": "map_error",
+      "level": 0.3333333333333333,
+      "cfg": {
+        "map_error": 0.3333333333333333,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "map_error_03",
+      "factor": "map_error",
+      "level": 0.5,
+      "cfg": {
+        "map_error": 0.5,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "map_error_04",
+      "factor": "map_error",
+      "level": 0.6666666666666666,
+      "cfg": {
+        "map_error": 0.6666666666666666,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "map_error_05",
+      "factor": "map_error",
+      "level": 0.8333333333333333,
+      "cfg": {
+        "map_error": 0.8333333333333333,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "map_error_07",
+      "factor": "map_error",
+      "level": 1.1666666666666665,
+      "cfg": {
+        "map_error": 1.1666666666666665,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "map_error_08",
+      "factor": "map_error",
+      "level": 1.3333333333333333,
+      "cfg": {
+        "map_error": 1.3333333333333333,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "map_error_09",
+      "factor": "map_error",
+      "level": 1.5,
+      "cfg": {
+        "map_error": 1.5,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "map_error_10",
+      "factor": "map_error",
+      "level": 1.6666666666666665,
+      "cfg": {
+        "map_error": 1.6666666666666665,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "map_error_11",
+      "factor": "map_error",
+      "level": 1.8333333333333333,
+      "cfg": {
+        "map_error": 1.8333333333333333,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "map_error_12",
+      "factor": "map_error",
+      "level": 2.0,
+      "cfg": {
+        "map_error": 2.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "heading_00",
+      "factor": "heading",
+      "level": 0.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 0.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "heading_01",
+      "factor": "heading",
+      "level": 0.16666666666666666,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 0.16666666666666666,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "heading_02",
+      "factor": "heading",
+      "level": 0.3333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 0.3333333333333333,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "heading_03",
+      "factor": "heading",
+      "level": 0.5,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 0.5,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "heading_04",
+      "factor": "heading",
+      "level": 0.6666666666666666,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 0.6666666666666666,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "heading_05",
+      "factor": "heading",
+      "level": 0.8333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 0.8333333333333333,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "heading_07",
+      "factor": "heading",
+      "level": 1.1666666666666665,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.1666666666666665,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "heading_08",
+      "factor": "heading",
+      "level": 1.3333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.3333333333333333,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "heading_09",
+      "factor": "heading",
+      "level": 1.5,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.5,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "heading_10",
+      "factor": "heading",
+      "level": 1.6666666666666665,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.6666666666666665,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "heading_11",
+      "factor": "heading",
+      "level": 1.8333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.8333333333333333,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "heading_12",
+      "factor": "heading",
+      "level": 2.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 2.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "gyro_00",
+      "factor": "gyro",
+      "level": 0.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 0.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "gyro_01",
+      "factor": "gyro",
+      "level": 0.25,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 0.25,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "gyro_02",
+      "factor": "gyro",
+      "level": 0.5,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 0.5,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "gyro_03",
+      "factor": "gyro",
+      "level": 0.75,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 0.75,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "gyro_05",
+      "factor": "gyro",
+      "level": 1.5,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.5,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "gyro_06",
+      "factor": "gyro",
+      "level": 2.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 2.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "gyro_07",
+      "factor": "gyro",
+      "level": 3.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 3.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "gyro_08",
+      "factor": "gyro",
+      "level": 4.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 4.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "gyro_09",
+      "factor": "gyro",
+      "level": 6.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 6.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "gyro_10",
+      "factor": "gyro",
+      "level": 8.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 8.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "gyro_11",
+      "factor": "gyro",
+      "level": 10.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 10.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "gyro_12",
+      "factor": "gyro",
+      "level": 15.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 15.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "airspeed_00",
+      "factor": "airspeed",
+      "level": 0.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 0.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "airspeed_01",
+      "factor": "airspeed",
+      "level": 0.16666666666666666,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 0.16666666666666666,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "airspeed_02",
+      "factor": "airspeed",
+      "level": 0.3333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 0.3333333333333333,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "airspeed_03",
+      "factor": "airspeed",
+      "level": 0.5,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 0.5,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "airspeed_04",
+      "factor": "airspeed",
+      "level": 0.6666666666666666,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 0.6666666666666666,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "airspeed_05",
+      "factor": "airspeed",
+      "level": 0.8333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 0.8333333333333333,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "airspeed_07",
+      "factor": "airspeed",
+      "level": 1.1666666666666665,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.1666666666666665,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "airspeed_08",
+      "factor": "airspeed",
+      "level": 1.3333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.3333333333333333,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "airspeed_09",
+      "factor": "airspeed",
+      "level": 1.5,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.5,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "airspeed_10",
+      "factor": "airspeed",
+      "level": 1.6666666666666665,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.6666666666666665,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "airspeed_11",
+      "factor": "airspeed",
+      "level": 1.8333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.8333333333333333,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "airspeed_12",
+      "factor": "airspeed",
+      "level": 2.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 2.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "wind_00",
+      "factor": "wind",
+      "level": 0.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 0.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "wind_01",
+      "factor": "wind",
+      "level": 0.16666666666666666,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 0.16666666666666666,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "wind_02",
+      "factor": "wind",
+      "level": 0.3333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 0.3333333333333333,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "wind_03",
+      "factor": "wind",
+      "level": 0.5,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 0.5,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "wind_04",
+      "factor": "wind",
+      "level": 0.6666666666666666,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 0.6666666666666666,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "wind_05",
+      "factor": "wind",
+      "level": 0.8333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 0.8333333333333333,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "wind_07",
+      "factor": "wind",
+      "level": 1.1666666666666665,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.1666666666666665,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "wind_08",
+      "factor": "wind",
+      "level": 1.3333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.3333333333333333,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "wind_09",
+      "factor": "wind",
+      "level": 1.5,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.5,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "wind_10",
+      "factor": "wind",
+      "level": 1.6666666666666665,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.6666666666666665,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "wind_11",
+      "factor": "wind",
+      "level": 1.8333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.8333333333333333,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "wind_12",
+      "factor": "wind",
+      "level": 2.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 2.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "height_00",
+      "factor": "height",
+      "level": 0.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 0.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "height_01",
+      "factor": "height",
+      "level": 0.16666666666666666,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 0.16666666666666666,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "height_02",
+      "factor": "height",
+      "level": 0.3333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 0.3333333333333333,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "height_03",
+      "factor": "height",
+      "level": 0.5,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 0.5,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "height_04",
+      "factor": "height",
+      "level": 0.6666666666666666,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 0.6666666666666666,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "height_05",
+      "factor": "height",
+      "level": 0.8333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 0.8333333333333333,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "height_07",
+      "factor": "height",
+      "level": 1.1666666666666665,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.1666666666666665,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "height_08",
+      "factor": "height",
+      "level": 1.3333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.3333333333333333,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "height_09",
+      "factor": "height",
+      "level": 1.5,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.5,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "height_10",
+      "factor": "height",
+      "level": 1.6666666666666665,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.6666666666666665,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "height_11",
+      "factor": "height",
+      "level": 1.8333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.8333333333333333,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "height_12",
+      "factor": "height",
+      "level": 2.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 2.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "temporal_00",
+      "factor": "temporal",
+      "level": 0.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 0.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "temporal_01",
+      "factor": "temporal",
+      "level": 0.16666666666666666,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 0.16666666666666666,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "temporal_02",
+      "factor": "temporal",
+      "level": 0.3333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 0.3333333333333333,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "temporal_03",
+      "factor": "temporal",
+      "level": 0.5,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 0.5,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "temporal_04",
+      "factor": "temporal",
+      "level": 0.6666666666666666,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 0.6666666666666666,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "temporal_05",
+      "factor": "temporal",
+      "level": 0.8333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 0.8333333333333333,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "temporal_07",
+      "factor": "temporal",
+      "level": 1.1666666666666665,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.1666666666666665,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "temporal_08",
+      "factor": "temporal",
+      "level": 1.3333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.3333333333333333,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "temporal_09",
+      "factor": "temporal",
+      "level": 1.5,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.5,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "temporal_10",
+      "factor": "temporal",
+      "level": 1.6666666666666665,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.6666666666666665,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "temporal_11",
+      "factor": "temporal",
+      "level": 1.8333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.8333333333333333,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "temporal_12",
+      "factor": "temporal",
+      "level": 2.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 2.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "sensor_00",
+      "factor": "sensor",
+      "level": 0.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 0.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "sensor_01",
+      "factor": "sensor",
+      "level": 0.16666666666666666,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 0.16666666666666666,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "sensor_02",
+      "factor": "sensor",
+      "level": 0.3333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 0.3333333333333333,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "sensor_03",
+      "factor": "sensor",
+      "level": 0.5,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 0.5,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "sensor_04",
+      "factor": "sensor",
+      "level": 0.6666666666666666,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 0.6666666666666666,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "sensor_05",
+      "factor": "sensor",
+      "level": 0.8333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 0.8333333333333333,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "sensor_07",
+      "factor": "sensor",
+      "level": 1.1666666666666665,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.1666666666666665,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "sensor_08",
+      "factor": "sensor",
+      "level": 1.3333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.3333333333333333,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "sensor_09",
+      "factor": "sensor",
+      "level": 1.5,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.5,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "sensor_10",
+      "factor": "sensor",
+      "level": 1.6666666666666665,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.6666666666666665,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "sensor_11",
+      "factor": "sensor",
+      "level": 1.8333333333333333,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.8333333333333333,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "sensor_12",
+      "factor": "sensor",
+      "level": 2.0,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 2.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "dropout_01",
+      "factor": "dropout",
+      "level": 0.049999999999999996,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.049999999999999996
+      }
+    },
+    {
+      "job": "dropout_02",
+      "factor": "dropout",
+      "level": 0.09999999999999999,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.09999999999999999
+      }
+    },
+    {
+      "job": "dropout_03",
+      "factor": "dropout",
+      "level": 0.15,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.15
+      }
+    },
+    {
+      "job": "dropout_04",
+      "factor": "dropout",
+      "level": 0.19999999999999998,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.19999999999999998
+      }
+    },
+    {
+      "job": "dropout_05",
+      "factor": "dropout",
+      "level": 0.24999999999999997,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.24999999999999997
+      }
+    },
+    {
+      "job": "dropout_06",
+      "factor": "dropout",
+      "level": 0.3,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.3
+      }
+    },
+    {
+      "job": "dropout_07",
+      "factor": "dropout",
+      "level": 0.35,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.35
+      }
+    },
+    {
+      "job": "dropout_08",
+      "factor": "dropout",
+      "level": 0.39999999999999997,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.39999999999999997
+      }
+    },
+    {
+      "job": "dropout_09",
+      "factor": "dropout",
+      "level": 0.44999999999999996,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.44999999999999996
+      }
+    },
+    {
+      "job": "dropout_10",
+      "factor": "dropout",
+      "level": 0.49999999999999994,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.49999999999999994
+      }
+    },
+    {
+      "job": "dropout_11",
+      "factor": "dropout",
+      "level": 0.5499999999999999,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.5499999999999999
+      }
+    },
+    {
+      "job": "dropout_12",
+      "factor": "dropout",
+      "level": 0.6,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.6
+      }
+    },
+    {
+      "job": "calibrated_aiding",
+      "factor": "package",
+      "level": null,
+      "cfg": {
+        "map_error": 1.0,
+        "heading": 0.25,
+        "gyro": 0.25,
+        "airspeed": 0.25,
+        "wind": 0.25,
+        "height": 0.2,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "better_map",
+      "factor": "package",
+      "level": null,
+      "cfg": {
+        "map_error": 0.25,
+        "heading": 1.0,
+        "gyro": 1.0,
+        "airspeed": 1.0,
+        "wind": 1.0,
+        "height": 1.0,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "aiding_and_map",
+      "factor": "package",
+      "level": null,
+      "cfg": {
+        "map_error": 0.25,
+        "heading": 0.25,
+        "gyro": 0.25,
+        "airspeed": 0.25,
+        "wind": 0.25,
+        "height": 0.2,
+        "temporal": 1.0,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "aiding_map_quiet_field",
+      "factor": "package",
+      "level": null,
+      "cfg": {
+        "map_error": 0.25,
+        "heading": 0.25,
+        "gyro": 0.25,
+        "airspeed": 0.25,
+        "wind": 0.25,
+        "height": 0.2,
+        "temporal": 0.2,
+        "sensor": 1.0,
+        "dropout": 0.0
+      }
+    },
+    {
+      "job": "all_varied_errors_zero",
+      "factor": "package",
+      "level": null,
+      "cfg": {
+        "map_error": 0.0,
+        "heading": 0.0,
+        "gyro": 0.0,
+        "airspeed": 0.0,
+        "wind": 0.0,
+        "height": 0.0,
+        "temporal": 0.0,
+        "sensor": 0.0,
+        "dropout": 0.0
+      }
+    }
+  ],
+  "total_runs": 22800,
+  "primary_metric": "True aircraft distance from fixed waypoint B at the first onboard arrival declaration (20 m estimated acceptance radius)",
+  "failure_policy": "All 100 missions retained; missing destination arrival scores infinity for percentiles and fails distance thresholds",
+  "filter": "Same nominal operational filter and priors for every run; no truth and no per-level retuning",
+  "sources": {
+    "destination_engine.py": "0ff548eef4d8c977b08477ec9f4fc526a0c8db921b197500bad2cba7b0fde493",
+    "destination_sensitivity.py": "41a213bed45e6070bd2168f2775700d7210807d8d2739f95f69f9b6be0834dd8",
+    "field_kernel.py": "04b0e4f257a3a89e65ab0388751e0f9382bd68102317b82500096c5278935e20",
+    "ppm_waveform.py": "3cb12fa2d632a96da41c1c4e1f75d5d6e415af2d4c8be6c39284df2119841df2",
+    "realistic_navigation/results/waveform_calibration.csv": "2a7d7c1e9f54915e59c270ffafeab445207bf33d480ef0baf2d5f7859d1e5904",
+    "realistic_navigation/results/route_manifest.csv": "d738fb953d8b4e628fe6ff97a57b56bc3ad2dd52526476262160970b6f8b869d"
+  },
+  "source_revisions": [
+    {
+      "reason": "Retain immediate unsupported-height runs instead of reducing an empty scored-time array. Physical model and valid-run calculations unchanged; completed mission files are unaffected.",
+      "previous_destination_engine_sha256": "884f44f58691e763122ef53a5de1e05e26a76ea9027bd4e6c7a1a234682e39da"
+    }
+  ]
+}

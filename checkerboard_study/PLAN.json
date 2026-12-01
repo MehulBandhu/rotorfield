@@ -1,0 +1,53 @@
+{
+  "created": "2026-11-29",
+  "fresh_initialization": true,
+  "architecture": "same U-Net G, width28 levels3, 1490581 parameters",
+  "pixels": 128,
+  "cell_km": 0.2,
+  "square_km": [
+    0.2,
+    0.4,
+    0.8,
+    1.6
+  ],
+  "train_windows": 32,
+  "validation_windows": 16,
+  "test_windows": 32,
+  "training_examples": 128,
+  "augmentation": "none: controlled exact-example replay",
+  "mask_training": "canonical fixed checkerboard, 50% missing",
+  "loss": "normalized MSE on every hidden pixel, no distance cutoff",
+  "seeds": [
+    711,
+    712
+  ],
+  "steps": 3000,
+  "batch": 16,
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "betas": [
+      0.9,
+      0.99
+    ],
+    "warmup": 100,
+    "cosine_floor": 5e-05,
+    "clip": 1.0
+  },
+  "validation_every": 100,
+  "checkpoint_selection": "minimum validation canonical-mask normalized MSE; test never used for selection",
+  "evaluation_variants": [
+    "canonical",
+    "complement",
+    "shifted (except 200 m, where it duplicates complement)"
+  ],
+  "navigation_rerun": false,
+  "data_sources": {
+    "/Users/mehulbandhu/Projects/orca-magnav-drive_removed_20261129/mappredict/data/gsi200.npz": "3fd9090b8a0f963fa27b47f40e946d399a78e88a6c64b183ec740713181165e0",
+    "/Users/mehulbandhu/Projects/orca-magnav-drive_removed_20261129/mappredict/data/split.npz": "e7dee6b6eb1047ee72658974baf2f23b073aba0f89015c69238f1cd13709fb3f",
+    "/Users/mehulbandhu/Projects/orca-magnav-drive_removed_20261129/mappredict/data/spectrum_train.npz": "d4247eff85c3fbc8a350b278be6cbce02d2eab9dd0ed4d48042f7d7be8847c98"
+  },
+  "source_sha256": "daec291aec4a91680f1c198423332c51dc6ef18ed7beb989e808c1f0bddf109a",
+  "original_checkpoint_sha256": "02767c977d0cfa901be8bedb52d9dc16d7e9c59cb0fc3fd396b40ce6034d6c93"
+}

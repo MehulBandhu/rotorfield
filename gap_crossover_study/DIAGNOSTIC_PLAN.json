@@ -1,0 +1,31 @@
+{
+  "exploratory": true,
+  "reason": "Primary NN confidence coverage was about 45-64%; a correct-field-mean control tests whether fill-value errors are necessary for harm.",
+  "utc": "2026-11-29T16:40:48.451080+00:00",
+  "cases": [
+    0,
+    3,
+    6,
+    13,
+    16
+  ],
+  "missions": 100,
+  "particles": 16384,
+  "audit_missions": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90
+  ],
+  "audit_particles": 65536,
+  "mean": "Full resolved field; still includes common unresolved 20 nT truth error.",
+  "uncertainty": "Unchanged wide NN calibrated sigma/depth/correlation, including zero extra sigma on surveyed nodes.",
+  "role": "Diagnostic oracle, not deployable navigation and not added to the frozen primary inference family.",
+  "source_sha256": "4764d180f3a8b57d7681c546e66ec5e7fc6c463a706936a523172106063afdfe"
+}

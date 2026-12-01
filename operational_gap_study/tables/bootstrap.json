@@ -1,0 +1,8 @@
+{
+  "draws": 5000,
+  "clusters": 4,
+  "comparisons": 126,
+  "lower_maxT_quantile": 2.1193523611689034,
+  "upper_maxT_quantile": 2.1029665064311445,
+  "warning": "Only four geographies: exploratory conditional uncertainty; 100 routes are not 100 independent geological fields."
+}

@@ -1,0 +1,21 @@
+{
+  "main_runs": 400,
+  "high_particle_runs": 80,
+  "existing_comparison_runs": 400,
+  "matched_missions": 100,
+  "higher_count_matched_missions": 20,
+  "all_sources_unchanged": true,
+  "all_rows_unique": true,
+  "status_counts": {
+    "('Current filter, 4096', 'destination_arrived')": 395,
+    "('Current filter, 4096', 'height_outside_map_model')": 5,
+    "('Project filter, 20000 checks', 'destination_arrived')": 80,
+    "('Project filter, 6000', 'destination_arrived')": 395,
+    "('Project filter, 6000', 'height_outside_map_model')": 4,
+    "('Project filter, 6000', 'timeout')": 1
+  },
+  "actual_adapter_likelihood_matches_direct_native": true,
+  "fractional_OU_composition": true,
+  "pdf_pages": 4,
+  "pdf_all_pages_visually_checked": true
+}

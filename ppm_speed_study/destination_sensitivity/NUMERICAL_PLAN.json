@@ -1,0 +1,29 @@
+{
+  "ids": [
+    2000,
+    2019
+  ],
+  "counts": [
+    4096,
+    16384
+  ],
+  "jobs": {
+    "baseline": {},
+    "map_error_zero": {
+      "map_error": 0.0
+    },
+    "wind_error_zero": {
+      "wind": 0.0
+    },
+    "aiding_and_map": {
+      "heading": 0.25,
+      "gyro": 0.25,
+      "airspeed": 0.25,
+      "wind": 0.25,
+      "height": 0.2,
+      "map_error": 0.25
+    }
+  },
+  "reason": "Initial four-mission checks show individual particle sensitivity; extend to 20 independent error draws at existing sites. Never select particle count by favorable result.",
+  "source_sha256": "df55e569dcc9e8c661dabb129bd80c36a6862bf8ca925657784fbf7f5e252328"
+}

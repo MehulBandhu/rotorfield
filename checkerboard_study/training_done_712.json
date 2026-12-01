@@ -1,0 +1,9 @@
+{
+  "seed": 712,
+  "steps": 3000,
+  "seconds": 316.9864525000012,
+  "best_val": 0.4485221430659294,
+  "minimum_example_presentations": 329,
+  "maximum_example_presentations": 426,
+  "all_training_examples_seen": true
+}

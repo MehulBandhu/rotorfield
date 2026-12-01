@@ -1,0 +1,11 @@
+{
+  "status": "Post-single-flight exploratory extension; motivated by single-flight extrapolation failures. Not prospectively preregistered or blind.",
+  "groups": [
+    "37+41",
+    "37+42",
+    "41+42",
+    "37+41+42"
+  ],
+  "selection": "Leave-one-training-flight-out CV chooses ridge and residual model using only source-group eligible samples. Other flights excluded from all fits and selection.",
+  "absolute_reference": "None. All results are descriptive variation, not true-field error."
+}

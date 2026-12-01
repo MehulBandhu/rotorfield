@@ -1,0 +1,74 @@
+{
+  "flight43_airborne": {
+    "n": 6320,
+    "raw_sd_nt": 1710.3503137410796,
+    "corrected_sd_nt": 249.48610680834807,
+    "scatter_reduction_percent": 85.41315747984734
+  },
+  "higher_flight": {
+    "selection": "Longest continuous valid powered interval at projected height \u22654m",
+    "start_s": 59.974601,
+    "end_s": 81.9669615,
+    "n": 936,
+    "mean_nt": 41314.372264226695,
+    "native_sd_nt": 42.114717642097474,
+    "half_second_bins": 44,
+    "averaged_series_sd_nt": 35.80902675317527,
+    "averaging": "Fixed non-overlapping 0.5s recording-clock bins; \u226515 native pairs and \u22650.35s sample span. No detrending."
+  },
+  "nearby_comparison": {
+    "window_ids": [
+      "F41_186",
+      "F42_112",
+      "F42_114",
+      "F42_116"
+    ],
+    "differences_nt": [
+      -61.15585402595025,
+      -36.26126411223231,
+      -20.92193510000652
+    ],
+    "independent_repeat_tests": false,
+    "strict_cross_flight_repeats": 0
+  },
+  "calibration": "Frozen Flight38 static ellipsoid; no test-flight fitting. Absolute gain and field truth are unverified.",
+  "layout": {
+    "individual_width_mm": 150,
+    "individual_height_mm": 90,
+    "font": "Helvetica",
+    "font_sizes_pt": [
+      8.5,
+      9,
+      10
+    ],
+    "palette": {
+      "blue": "#0072b2",
+      "vermillion": "#d55e00",
+      "grey": "#a5a5a5"
+    },
+    "standalone_figures": 4,
+    "composite": false,
+    "note": "Implementation of IOP/APS conventions; neither publisher mandates one universal colour palette."
+  },
+  "style_references": [
+    {
+      "title": "IOP: Writing your journal article \u2014 figures",
+      "url": "https://publishingsupport.iopscience.iop.org/publishing-support/authors/authoring-for-journals/writing-journal-article/#figures"
+    },
+    {
+      "title": "APS / Physical Review: Author style guide, figure guidelines",
+      "url": "https://res.cloudinary.com/apsphysics/image/upload/v1736779890/APS_Journals_Style_Guide_Authors_Nov2024_ua91lv.pdf#page=43"
+    }
+  ],
+  "captions": {
+    "01_calibration_transfer": "Flight 43 before and after fixed Flight 38 calibration; 6320 airborne pairs. Legend s denotes sample standard deviation; no test-flight refitting.",
+    "02_higher_flight_signal": "Flight 43, longest continuous segment above 4 m (60\u201382 s). Native readings and non-overlapping 0.5 s means; no detrending. This is not a strict quiet-flight interval.",
+    "03_field_distributions": "Distributions of the same Flight 43 interval; 10 nT bins and unit-area normalization. Samples are temporally correlated; these are not isolated instrument-noise distributions.",
+    "04_nearby_readings": "Nearby Flight 41\u201342 windows: mean \u00b11 standard deviation. Reported horizontal separation 0.61\u20130.74 m; GPS coincidence is unverified. All windows meet relaxed motion criteria only."
+  },
+  "source_sha256": {
+    "/Users/mehulbandhu/Documents/ChatGPT/magnav/interference_study/flights_0041_0043/results/flight_43_native.csv": "6f1ea80bab4736faebaf92962899e520b59985321a552317c58f3757705f3fa9",
+    "/Users/mehulbandhu/Documents/ChatGPT/magnav/interference_study/flights_0041_0043/results/gps_comparison/selected_windows.csv": "389befd6ea1e541750fe8593ce97f49616faa7c0cf12ec842b4f99178a246b60",
+    "/Users/mehulbandhu/Documents/ChatGPT/magnav/interference_study/flights_0041_0043/results/gps_comparison/geometry_matched_pairs.csv": "5702abf617945210b1609ebd9a9f33eb381d566fa77316495d8b4e9206fa0dad"
+  }
+}

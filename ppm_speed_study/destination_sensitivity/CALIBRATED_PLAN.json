@@ -1,0 +1,16 @@
+{
+  "jobs": [
+    "calibrated_aiding",
+    "aiding_and_map",
+    "aiding_map_quiet_field"
+  ],
+  "mission_ids": [
+    1000,
+    1099
+  ],
+  "description": "Improved heading/airspeed/height and launch wind calibration; original true weather and wind-process uncertainty unchanged. Launch wind error scale .25. Map/temporal targets follow each package. No true error is supplied to navigation.",
+  "source_hashes": {
+    "calibrated_kernel.py": "f9994e20411d63de3bcb506bbe7d22cf0d837ba9cbfd7590115fb07b5841d0c1",
+    "calibrated_destination.py": "5b321a653511fb9cb2e56fa1b3f8b8354ff27cdd6cc6636abfe71d4d8639c2e3"
+  }
+}

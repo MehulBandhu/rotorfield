@@ -1,0 +1,144 @@
+{
+  "session": "flight_0036",
+  "sensor": "MMC5983MA",
+  "mount": "about 60 cm forward on boom (user)",
+  "handling_between_runs": "not confirmed",
+  "archive_sha256": "cf660c0877382ed3972e804cb95a5f55450f928c4dbff568e1f930acbce9a1ec",
+  "input_sha256": {
+    "meta.json": "7aff5e5fe09906c01be8a4ab455ff9085971525715ff83a5ad86fb18649a6961",
+    "mag_aligned.json": "4a3b1c5ddae08a258c08bd5fafff8295f0cd0e47d02aebc58c4d299acd41810e",
+    "mag_aligned.csv": "2795c581627856185301430f1a328f5a2cf3f5c993d6e3bcbff657f1b3766ac6",
+    "mmc5983.csv": "0cb2ace6bf9649ec205d3ed41cb860b7f0dbe2522e84a281c8982e4294bfba87",
+    "ina260.csv": "0e71d67316def2303af8513e60a680ea2511e961b5f3b42b52bd7725a0ae79a0"
+  },
+  "duration_s": 290.985994,
+  "raw_samples": 24384,
+  "aligned_samples": 24383,
+  "nonoverlapping_pairs": 12192,
+  "pair_field_error_ut": 5.000000001587068e-06,
+  "pair_time_error_s": 4.5400008730211994e-07,
+  "raw_rate_hz": 81.90008190020367,
+  "disjoint_pair_rate_hz": 40.886417532079356,
+  "native_pair_max_gap_s": 0.02780799999999317,
+  "intervals": [
+    [
+      80,
+      132
+    ],
+    [
+      192,
+      234
+    ]
+  ],
+  "band_hz": [
+    0.3,
+    8
+  ],
+  "sampling_hz": 40.0,
+  "arm_edges": [
+    {
+      "t": 30.066789,
+      "armed": 1
+    },
+    {
+      "t": 40.059885,
+      "armed": 0
+    },
+    {
+      "t": 44.058519,
+      "armed": 1
+    },
+    {
+      "t": 152.064558,
+      "armed": 0
+    },
+    {
+      "t": 164.05668,
+      "armed": 1
+    },
+    {
+      "t": 261.049608,
+      "armed": 0
+    }
+  ],
+  "interval_stats": [
+    {
+      "interval": "pre",
+      "start": 5,
+      "end": 28,
+      "samples": 950,
+      "mean_ut": 37.250675492952176,
+      "std_nt": 22.147672381417348,
+      "current_mean_a": 0.3726939719058766,
+      "current_std_a": 0.015404906938059536
+    },
+    {
+      "interval": "between",
+      "start": 154,
+      "end": 163,
+      "samples": 387,
+      "mean_ut": 37.270764596042504,
+      "std_nt": 22.752923457159643,
+      "current_mean_a": 0.39549173132422927,
+      "current_std_a": 0.018866929226585748
+    },
+    {
+      "interval": "post",
+      "start": 268,
+      "end": 287,
+      "samples": 778,
+      "mean_ut": 39.07895976103177,
+      "std_nt": 21.80792587662305,
+      "current_mean_a": 0.39734349924748374,
+      "current_std_a": 0.01611520561725896
+    },
+    {
+      "interval": "hover_A",
+      "start": 80,
+      "end": 132,
+      "samples": 2186,
+      "mean_ut": 39.144276669514724,
+      "std_nt": 1552.2368203271758,
+      "current_mean_a": 18.309106473811656,
+      "current_std_a": 0.4593047941241961
+    },
+    {
+      "interval": "hover_B",
+      "start": 192,
+      "end": 234,
+      "samples": 1738,
+      "mean_ut": 40.878026170400695,
+      "std_nt": 1867.6181153018472,
+      "current_mean_a": 18.804443543134706,
+      "current_std_a": 0.5909931851507633
+    }
+  ],
+  "cross_run_summary_nt": {
+    "attitude": 120.7392644666906,
+    "attitude_current": 120.39684303028541,
+    "attitude_current_pwm": 120.30663724148211,
+    "current": 397.64833898868153
+  },
+  "scalar_raw_band_rms_nt": 399.80299503595995,
+  "ina_negative_samples": 12,
+  "ina_min_a": -6.78265,
+  "ina_max_a": 21.90704,
+  "lidar_ge179_samples": 912,
+  "software": {
+    "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1"
+  },
+  "status": "Experimental only: no absolute or DC correction validated; no prior-flight coefficients used",
+  "method": "Disjoint SET/RESET pairs; 80 Hz interpolation, 12 Hz lowpass before decimation to 40 Hz; zero-phase third-order 0.3\u20138 Hz Butterworth; train on one hover, test on the other"
+}
+ test_run  train_run                model  band    n  raw_rms_nt  residual_rms_nt  condition
+        1          2              current 0.3-8 2080  345.037700       343.428589   1.000000
+        1          2             attitude 0.3-8 2080  345.037700       114.967037   8.962080
+        1          2     attitude_current 0.3-8 2080  345.037700       114.522989   9.381776
+        1          2 attitude_current_pwm 0.3-8 2080  345.037700       115.866096  12.217191
+        2          1              current 0.3-8 1680  458.635038       455.929943   1.000000
+        2          1             attitude 0.3-8 1680  458.635038       127.524355  17.307095
+        2          1     attitude_current 0.3-8 1680  458.635038       127.294259  17.363820
+        2          1 attitude_current_pwm 0.3-8 1680  458.635038       125.587103  21.326559

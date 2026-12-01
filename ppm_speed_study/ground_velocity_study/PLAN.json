@@ -1,0 +1,58 @@
+{
+  "created": "2026-11-28",
+  "original_ids": [
+    1000,
+    1099
+  ],
+  "long_ids": [
+    3000,
+    3099
+  ],
+  "lengths_km": [
+    5,
+    25,
+    50
+  ],
+  "airspeed_ms": 25,
+  "aiding": [
+    "air",
+    "ground_body",
+    "ground_course_1pct"
+  ],
+  "particles": 4096,
+  "main_runs": 4000,
+  "magnetic_runs": 2400,
+  "controls": 1600,
+  "map_only_directions_adjusted": 22,
+  "original_5km_heading_unchanged": true,
+  "height_support_m": [
+    0,
+    40
+  ],
+  "ground_sensor": {
+    "frame": "body forward/right",
+    "scale_sigma": 0.02,
+    "noise_sigma_ms_per_axis": 0.3,
+    "sampling_hz": 10,
+    "noise_ou_tau_s": 0.5,
+    "heading": "same 2 deg initial +10 deg/h drift +.35deg/sqrt(h) ARW as airspeed case"
+  },
+  "optimistic_bridge": {
+    "model": "fl.aircraft.DRModel(0.01)",
+    "noise_sampling": "10 Hz with 0.5 s OU for same long-run diffusion as original 1 Hz white noise",
+    "speed_white_sigma_ms": 0.05,
+    "course_white_sigma_deg": 0.2
+  },
+  "sources": {
+    "ground_engine.py": "669366012bcab6c100dc1c7387c7cd963c87c289e5e100f3b923587a022d1cdf",
+    "ground_kernel.py": "aa1a9799599b20fae11c24277ceac5cceffcd74d54ff32abee7f9ebc53e8c883",
+    "ground_study.py": "3d249957c37ff767cfe1b48d95b4932f3a80b2f2fc9302fda306988ecaad5ed4",
+    "field_kernel.py": "04b0e4f257a3a89e65ab0388751e0f9382bd68102317b82500096c5278935e20",
+    "ppm_waveform.py": "3cb12fa2d632a96da41c1c4e1f75d5d6e415af2d4c8be6c39284df2119841df2",
+    "realistic_navigation/results/route_manifest.csv": "d738fb953d8b4e628fe6ff97a57b56bc3ad2dd52526476262160970b6f8b869d",
+    "realistic_navigation/results/waveform_calibration.csv": "2a7d7c1e9f54915e59c270ffafeab445207bf33d480ef0baf2d5f7859d1e5904"
+  },
+  "planned_toroid_reading_cutoff_s": 3300,
+  "lite_power_budget": "Not supplied; sufficient power assumed for the mission, not validated.",
+  "preproduction_revision": "Planned toroid 55 minute buffered battery budget stops new magnetic measurements; aircraft continues on aided propagation. Cleaned inert ground-mode wind initialization. No production runs preceded this revision."
+}

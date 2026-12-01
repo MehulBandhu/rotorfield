@@ -1,0 +1,112 @@
+{
+  "blocks": 5,
+  "block_centres_ij": [
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      5
+    ]
+  ],
+  "bootstrap_draws": 5000,
+  "family_comparisons": 42,
+  "max_t_lower_quantile": 3.333821102033492,
+  "max_t_upper_quantile": 2.8441723485697,
+  "crossovers": [
+    {
+      "method": "small",
+      "baseline": "empty",
+      "first_persistent_harm_km": 1.6,
+      "harm_widths_km": [
+        1.6,
+        2.4,
+        3.2,
+        4.8,
+        6.4,
+        8.0
+      ]
+    },
+    {
+      "method": "small",
+      "baseline": "empty_skip",
+      "first_persistent_harm_km": 1.6,
+      "harm_widths_km": [
+        1.6,
+        2.4,
+        3.2,
+        4.8,
+        6.4,
+        8.0
+      ]
+    },
+    {
+      "method": "wide",
+      "baseline": "empty",
+      "first_persistent_harm_km": 0.8,
+      "harm_widths_km": [
+        0.8,
+        1.6,
+        2.4,
+        3.2,
+        4.8,
+        6.4,
+        8.0
+      ]
+    },
+    {
+      "method": "wide",
+      "baseline": "empty_skip",
+      "first_persistent_harm_km": 1.6,
+      "harm_widths_km": [
+        1.6,
+        2.4,
+        3.2,
+        4.8,
+        6.4,
+        8.0
+      ]
+    },
+    {
+      "method": "safe",
+      "baseline": "empty",
+      "first_persistent_harm_km": 0.8,
+      "harm_widths_km": [
+        0.8,
+        1.6,
+        2.4,
+        3.2,
+        4.8,
+        6.4,
+        8.0
+      ]
+    },
+    {
+      "method": "safe",
+      "baseline": "empty_skip",
+      "first_persistent_harm_km": 1.6,
+      "harm_widths_km": [
+        1.6,
+        2.4,
+        3.2,
+        4.8,
+        6.4,
+        8.0
+      ]
+    }
+  ],
+  "geographical_claim": "conditional on one survey; centre-block resampling approximates overlapping-patch dependence"
+}

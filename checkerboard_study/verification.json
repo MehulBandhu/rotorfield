@@ -1,0 +1,22 @@
+{
+  "rows": 7040,
+  "prediction_cases": 880,
+  "methods": 8,
+  "hidden_pixels_per_case": 8192,
+  "unique_train_windows": 32,
+  "unique_validation_windows": 16,
+  "unique_test_windows": 32,
+  "exact_replay_scores_match_logged_training": true,
+  "source_unchanged": true,
+  "test_not_used_for_selection": true,
+  "both_models_fresh": true,
+  "both_seeds_completed_3000_steps_on_gpu": true,
+  "gaussian_solve_max_residual": 9.99918739873823e-06,
+  "gaussian_solves_above_tolerance": 0,
+  "all_training_examples_presented": true,
+  "original_G_one_cell_case_matches_legacy_inference_wrapper": true,
+  "report_pages": 6,
+  "all_report_pages_visually_checked": true,
+  "all_selected_and_final_checkpoints_retained": true,
+  "navigation_rerun": false
+}

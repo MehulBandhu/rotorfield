@@ -1,0 +1,7 @@
+Figure 1. Flight 43 before and after fixed Flight 38 calibration; 6320 airborne pairs. Legend s denotes sample standard deviation; no test-flight refitting.
+
+Figure 2. Flight 43, longest continuous segment above 4 m (60–82 s). Native readings and non-overlapping 0.5 s means; no detrending. This is not a strict quiet-flight interval.
+
+Figure 3. Distributions of the same Flight 43 interval; 10 nT bins and unit-area normalization. Samples are temporally correlated; these are not isolated instrument-noise distributions.
+
+Figure 4. Nearby Flight 41–42 windows: mean ±1 standard deviation. Reported horizontal separation 0.61–0.74 m; GPS coincidence is unverified. All windows meet relaxed motion criteria only.

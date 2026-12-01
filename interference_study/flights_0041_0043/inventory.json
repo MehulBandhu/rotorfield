@@ -1,0 +1,31 @@
+[
+  {
+    "flight": 43,
+    "archive": "/Users/mehulbandhu/Downloads/f450_mag_flight_0043_full.zip",
+    "sha256": "8d98903c197de10591a5a6de918ad9b55b3d2da11abed608747c7e60a9e10206",
+    "complete": true,
+    "files": 42,
+    "raw_only": true
+  },
+  {
+    "flight": 41,
+    "archive": "/Users/mehulbandhu/Downloads/f450_mag_flight_0041_full.zip",
+    "sha256": "ade7d077adadc2be22da1c2084cf169421252942af7c8df6641a43d713c15fdc",
+    "complete": true,
+    "files": 39,
+    "raw_only": true
+  },
+  {
+    "flight": 42,
+    "archive": "/Users/mehulbandhu/Downloads/f450_mag_flight_0042_full.zip",
+    "sha256": "b610ac26b89571811cd4795bf824b6e10c330f07fbf4cf20f32bb4a8806e1086",
+    "complete": false,
+    "files": 41,
+    "raw_only": true,
+    "record_duration_s": 204.33743600000003,
+    "raw_readings": 17553,
+    "maximum_valid_slant_m": 3.79,
+    "sequence_gaps": 0,
+    "status": "Inventory only; no detailed correction/quiet analysis in this pass"
+  }
+]

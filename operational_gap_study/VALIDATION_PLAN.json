@@ -1,0 +1,41 @@
+{
+  "created_utc": "2026-11-29T22:54:05.164086+00:00",
+  "validation_routes": 12,
+  "validation_geographic_patches": 3,
+  "validation_particles": 4096,
+  "validation_audit_particles": 16384,
+  "validation_audit_routes": [
+    0,
+    4,
+    8,
+    9
+  ],
+  "main_particles_rule": "8192 unless median absolute in-gap RMS change on the validation numerical audit exceeds 20 m for any operational method; then 16384, with audit at four times that count.",
+  "uncertainty_radius": "Inflation-only empirical radius factor from the 90th percentile of per-validation-mission 95th error/radius ratios, using the higher-particle validation audit. Report raw and calibrated coverage separately; this never changes position updates.",
+  "oracle_check": "Report oracle-reference mean behavior separately; do not require it to equal full-map accuracy because added epistemic uncertainty discards information.",
+  "required_invariants": [
+    "flat uncertain reference equals DR",
+    "constant covariance matches ordinary Gaussian filter",
+    "all missing equals DR",
+    "survey samples align with finer truth",
+    "no hidden-value input leakage"
+  ],
+  "main_test_never_used_for_parameter_selection": true,
+  "primary_score": "Per-mission in-gap position RMS after first 2 km, median and paired geometric ratios; all missions retained at 20 km.",
+  "primary_comparisons": "Three fillers versus both empty policies across all 21 cases; simultaneous one-sided 95% lower bootstrap bands, four geographic clusters, 5000 draws. Conditional/exploratory geography inference, not a physical cutoff.",
+  "diagnostics": "Oracle mean and position-dependent neural covariance controls on cases [0,3,6,13,16,20], all 100 routes plus selected 4x-particle repeats.",
+  "physical_truth": "Fixed 100 m GSI field plus fixed per-geography unresolved spatial field. Same observations for every map version.",
+  "main_audit_routes": [
+    0,
+    9,
+    18,
+    27,
+    36,
+    45,
+    54,
+    63,
+    72,
+    81
+  ],
+  "audit_revision_reason": "Balance all geographic patches; original arithmetic progressions would repeat only one validation patch or two final patches. Changed before audit or final outcomes."
+}

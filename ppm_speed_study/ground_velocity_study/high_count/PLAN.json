@@ -1,0 +1,23 @@
+{
+  "ids": [
+    4000,
+    4007
+  ],
+  "length_km": 50,
+  "aiding": [
+    "ground_body",
+    "ground_body_launchcal"
+  ],
+  "particles": [
+    32768,
+    65536
+  ],
+  "runs": 64,
+  "reason": "The predeclared 4,096/16,384 audit exposed material long-body-ground sensitivity. Higher counts diagnose estimator approximation; no count is selected for favorable outcomes.",
+  "sources": {
+    "ground_high_particle.py": "b62197e4109b602dd0f7cf9e444b627877bc59e354dcfd921c32d9f743d4f708",
+    "ground_engine.py": "669366012bcab6c100dc1c7387c7cd963c87c289e5e100f3b923587a022d1cdf",
+    "ground_kernel.py": "aa1a9799599b20fae11c24277ceac5cceffcd74d54ff32abee7f9ebc53e8c883",
+    "ground_launch_calibration.py": "c50e6e3a80d9e53c8d9e9f9e3ddad3227f9aca72f631e82daf745f502a3b808f"
+  }
+}

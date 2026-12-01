@@ -1,0 +1,15 @@
+{
+  "scope": "Exploratory powered-flight TL calibration on37,41,42,43; no calibration or test-flight absolute field reference. Fixed Flight38 ellipsoid remains a separate baseline.",
+  "available_flights": [37,41,42,43],
+  "window_scan": {"length_s":30,"step_s":5,"minimum_native_pairs":1000,"minimum_height_coverage":0.95,"minimum_powered_fraction":1.0,"minimum_height_p10_m":1.5,"minimum_median_height_m":2.0,"maximum_height_p90_p10_m":0.6,"maximum_median_gps_speed_m_s":0.5,"maximum_gps_radial_excursion_m":3.0,"maximum_median_reported_gps_hacc_m":3.0,"maximum_native_gap_s":0.1},
+  "window_selection": "Telemetry only. Union overlapping eligible windows before fitting; never duplicate overlapping samples. Stable height/position, not absence of attitude excitation. These criteria do not prove a magnetically uniform region.",
+  "processing": {"uniform_grid_hz":40,"lowpass_hz":8,"analysis_rate_hz":20,"tl_calibration_band_hz":[0.1,0.9],"derivative_smoothing_hz":3,"constant_field_scale_ut":40,"current_reference_a":20},
+  "models": ["raw_TL_static","raw_TL_full","residual_current","residual_TL_static","residual_TL_full","residual_TL_full_current"],
+  "full_tl_basis": "3 direction cosines,5 trace-free quadratic terms,8 tangent derivative products. A reduced constant-field18-term representation with two redundant directions removed; no variable-magnitude trace term that could reproduce the target norm tautologically.",
+  "training_minimum": {"unique_s":40,"validation_folds":2,"fold_length_s":20,"guard_s":15,"minimum_training_per_fold_s":20,"minimum_validation_per_fold_s":5},
+  "ridge_grid": [0,0.000001,0.0001,0.01,0.1,1,10,100],
+  "model_selection": "Training-flight blocked CV only. Promote a residual model only if pooled CV band RMSE is at least10% below the fixed ellipsoid baseline. Model choice and ridge are frozen before other-flight evaluation. Raw TL comparisons are diagnostic only.",
+  "evaluation": "Every other flight, at the identical valid powered height>=2m mask for all models; also report eligible steady-window subsets and direction-support subset within5degrees of training directions. Full-band SD,0.1–0.9Hz RMS and mean shifts are descriptive, not true-field error.",
+  "bootstrap": "80 moving-block resamples of band-filtered training rows,6s blocks, frozen model and ridge; conditional coefficient/transfer sensitivity only.",
+  "status": "Protocol fixed after inspecting telemetry eligibility but before inspecting fitted model performance. Data already explored in prior work; no claim of a prospectively blind validation."
+}

@@ -1,0 +1,21 @@
+{
+  "description": "50 km nominal Z path, 15/20/15 km legs with 300 m rounded corners and final-leg length correction; same geographic starts, field and weather seeds as straight long cohort. Map coverage only selects turn sign/heading; no outcome selection.",
+  "main_aiding": [
+    "ground_body",
+    "ground_body_launchcal"
+  ],
+  "runs": 600,
+  "magnetic": 400,
+  "dr": 100,
+  "oracle": 100,
+  "nominal_length_km": 50,
+  "sources": {
+    "ground_z_route.py": "23edcd0ffb67035956fccf4453d434b2b6f02749f8c5970f9aecbf1f623f49a0",
+    "ground_z_engine.py": "8a03aeabe7eb998e6874f5508924181408e32a9b011129aedce80f82c5bbdb8e",
+    "legacy_route_geometry.py": "ef772269e825cbfb19ced9e284beb6cf98262580eb06f72edbea54d9412425e2",
+    "ground_launch_calibration.py": "c50e6e3a80d9e53c8d9e9f9e3ddad3227f9aca72f631e82daf745f502a3b808f",
+    "ground_engine.py": "669366012bcab6c100dc1c7387c7cd963c87c289e5e100f3b923587a022d1cdf",
+    "ground_kernel.py": "aa1a9799599b20fae11c24277ceac5cceffcd74d54ff32abee7f9ebc53e8c883",
+    "ground_study.py": "3d249957c37ff767cfe1b48d95b4932f3a80b2f2fc9302fda306988ecaad5ed4"
+  }
+}

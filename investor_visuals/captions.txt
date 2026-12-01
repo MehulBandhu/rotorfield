@@ -1,0 +1,11 @@
+01_calibration_transfer
+A Flight 38 calibration reduced observed field spread in Flight 37 by 95%, without refitting the test flight.
+
+02_two_flight_results
+The same calibration reduced observed spread by 95% in Flight 37 and 33% in Flight 39.
+
+03_quiet_hover_distributions
+Eight independently selected quiet intervals showed 23–53 nT within-interval standard deviation.
+
+04_uncertainty
+Short-term stability exceeds current calibration certainty. Absolute accuracy requires external-reference validation.

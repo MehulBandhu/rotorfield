@@ -1,0 +1,18 @@
+{
+  "main_rows": 15300,
+  "unique_main_filter_propagations": 12100,
+  "unique_audit_filter_propagations": 1380,
+  "audit_rows": 1700,
+  "missions": 100,
+  "unique_geographic_patches": 32,
+  "spatial_centre_blocks": 5,
+  "independent_surveys": 1,
+  "full_and_dr_controls_exact_across_conditions": true,
+  "source_hashes_match": true,
+  "input_hashes_preserved_across_audit": true,
+  "finite_endpoint_errors": true,
+  "exposure_range": [
+    100,
+    100
+  ]
+}

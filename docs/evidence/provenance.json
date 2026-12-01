@@ -1,0 +1,110 @@
+{
+  "description": "Unchanged copies of selected survey figures, simulation media, flight plots, summary tables, and fitted parameters. Paths are relative to the repository root.",
+  "files": [
+    {
+      "file": "docs/figures/flight43-measurements.png",
+      "source": "investor_visuals/2026_12_01/02_higher_flight_signal.png",
+      "sha256": "b42730dce4c56ea10850b1a017da58e19babc733f33e9e1e6d6f5b9c349ec997"
+    },
+    {
+      "file": "docs/figures/tl-transfer-failure.png",
+      "source": "interference_study/airborne_tl_study/figures/flight37_full_tl_transfer.png",
+      "sha256": "54fdbcb17dbcd4d83d6b72edfc184154b1f38f34d00c22a6574ab61cca25a96e"
+    },
+    {
+      "file": "docs/figures/tl-pooled-transfer.png",
+      "source": "interference_study/airborne_tl_study/figures/pooled_candidate_transfer.png",
+      "sha256": "fb5246546682a6b6e137ce8758ebce946f23f78aa781c9068e12dc3aad6ca431"
+    },
+    {
+      "file": "docs/evidence/flight43-half-second-means.csv",
+      "source": "investor_visuals/2026_12_01/half_second_means.csv",
+      "sha256": "a63c38d5b96e4249b94013ee28aff9b61de558f81ca3052d3ba19b8bc21451b0"
+    },
+    {
+      "file": "docs/evidence/tl-cross-flight-metrics.csv",
+      "source": "interference_study/airborne_tl_study/results/cross_flight_metrics.csv",
+      "sha256": "59b1c795b9e6d4a2d30e18d4909fe7e621cc8a401260ef4ff37288a2d3968dbd"
+    },
+    {
+      "file": "docs/evidence/tl-pooled-cross-flight-metrics.csv",
+      "source": "interference_study/airborne_tl_study/results/pooled_cross_flight_metrics.csv",
+      "sha256": "4b091611105b20c0055e43851f53aaef05684e63402d4efb6cc59eff1595e09d"
+    },
+    {
+      "file": "docs/evidence/tl-pooled-training-cv.csv",
+      "source": "interference_study/airborne_tl_study/results/pooled_training_cv.csv",
+      "sha256": "28fa0a1da23660499f52cf3eb9a30649924959897a02ba823095d805526c02f4"
+    },
+    {
+      "file": "docs/evidence/tl-pooled-bootstrap-transfer.csv",
+      "source": "interference_study/airborne_tl_study/results/pooled_bootstrap_transfer.csv",
+      "sha256": "c772ba83400859c40c76189fe70fc8dda3586c435b5378f70dd70526a9855a32"
+    },
+    {
+      "file": "docs/figures/gsi-survey-tracks.png",
+      "source": "survey_reference/actual_gsi_tracks.png",
+      "sha256": "92defd983d0bd471354e6a27a2ddd81024f130a6c6be3e96917ddf7cfeec0478"
+    },
+    {
+      "file": "docs/figures/map-fill-comparison.png",
+      "source": "operational_gap_study/figures/map_versions.png",
+      "sha256": "185d9263fc149cfceeee311e9ac1a71b3871d464eac7596a3f0cc7c1a4c8a839"
+    },
+    {
+      "file": "docs/figures/short-flight-results.png",
+      "source": "short_flight_study/figures/03_known_start_vs_dead_reckoning.png",
+      "sha256": "6521959bbc1b7c5d42392a9d300d42e7a456cb21f2168796d8077f4ea5314bb6"
+    },
+    {
+      "file": "docs/figures/checkerboard-training.png",
+      "source": "checkerboard_study/figures/learning_curves.png",
+      "sha256": "0c3b892dce52e069dbcc44773951a351512490c24b80f97cbe603707862475df"
+    },
+    {
+      "file": "docs/figures/static-calibration-transfer.png",
+      "source": "interference_study/calibration_0038/results/revised_calibration/revised_flight_totals.png",
+      "sha256": "af6429e3a179d8c25475b5e5ec06350d32f985cf3c5a3657338639ccb57e8999"
+    },
+    {
+      "file": "docs/media/navigation-preview.gif",
+      "source": "ppm_speed_study/visual_audit/presentation/magnetic_navigation_preview.gif",
+      "sha256": "32d6ae95bcdbc65327951e52b9061f005eb2e2189f65f97ee4eeda2426f50f38"
+    },
+    {
+      "file": "docs/media/navigation.mp4",
+      "source": "ppm_speed_study/visual_audit/presentation/magnetic_navigation.mp4",
+      "sha256": "6a2764d8cd1f1bfedaad5bd26d0f783becf72f707344d7dc270f062f2468c879"
+    },
+    {
+      "file": "docs/evidence/flight38-static-model.json",
+      "source": "interference_study/calibration_0038/results/revised_calibration/model.json",
+      "sha256": "52950a960140257167735c04365d3bace1b4db900b1c130c33c14ecead18ee9f"
+    },
+    {
+      "file": "docs/evidence/flight38-static-validation.csv",
+      "source": "interference_study/calibration_0038/results/revised_calibration/validation.csv",
+      "sha256": "a7ebaaec8c51e021f607c54e482d3e45ddea5cbf8caee119bfbabf9312f7b0ef"
+    },
+    {
+      "file": "docs/evidence/static-calibration-flight-metrics.csv",
+      "source": "interference_study/calibration_0038/results/revised_calibration/flight_metrics.csv",
+      "sha256": "c20ab567f150339b38c0f2123ae017caf9cb8355a457f35edc26aef6a06cfd45"
+    },
+    {
+      "file": "docs/evidence/tl-candidate-coefficients.csv",
+      "source": "interference_study/airborne_tl_study/results/candidate_41_42_coefficients.csv",
+      "sha256": "4bea3b1b9415febda07502a682a32f3eb1e8a06dced4832be0787a90975c6ff9"
+    },
+    {
+      "file": "docs/evidence/map-error-calibration.json",
+      "source": "operational_gap_study/calibration.json",
+      "sha256": "8daff5c03b96e87017cfb474b3edffbe37f50d0ed9772caff02cb33f20cb746d"
+    },
+    {
+      "file": "docs/evidence/position-radius-calibration.json",
+      "source": "operational_gap_study/radius_calibration.json",
+      "sha256": "e17abea74deeaf6958aab08bff6a1eda5225f5a19c9fd3ac9d4fac80074916cd"
+    }
+  ]
+}

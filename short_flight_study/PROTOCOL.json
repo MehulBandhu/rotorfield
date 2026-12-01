@@ -1,0 +1,80 @@
+{
+  "created": "2026-12-01",
+  "seed": 2026120101,
+  "route_count": 180,
+  "lengths_m": [
+    500,
+    1000,
+    2000,
+    3000,
+    4000,
+    5000
+  ],
+  "per_length_per_regime": 10,
+  "regimes": "Terciles of 1 km-smoothed gradient at the random start; route median gradient also reported. Categories may overlap along a moving route.",
+  "speed_m_s": 5.0,
+  "ramp_s": 10.0,
+  "endurance_flag_s": 600.0,
+  "dt_s": 5.0,
+  "map_reference_agl_m": 80.0,
+  "map_grid_m": 100.0,
+  "full_survey_area_km2": 38679.81,
+  "map_source": "/Users/mehulbandhu/Projects/orca-magnav-drive/present/data/truth80.npz",
+  "map_source_sha256": "c97725fe70f7a80e9509fcc58dd8330f83fb9756b9060b35bd55891cff28fb42",
+  "map_description": "GSI Block-8 gradient-enhanced anomaly; 100 m reprojection of 37.5 m raster from 300 m flight lines. Survey draped around 80 m, not a measured surface-height map. IGRF/core-field removal assumed.",
+  "native_gsi_sha256": "36dfbe0fcd599a43e5354268005a1fa2409db0ce622c01ad77072171dcad7017",
+  "nominal_noise": "Flight37 fitted coloured variation + 500 nT flight offset prior + 100 nT fixed spatial map mismatch, 300 m correlation scale.",
+  "quiet_hypothesis": "25 nT and 50 nT OU components at 5 and 60 s: an improvement target, NOT a measured full-flight quiet noise model.",
+  "imu": {
+    "accel_white_asd_m_s2_sqrt_hz": 0.00392266,
+    "gyro_white_asd_deg_s_sqrt_hz": 0.005,
+    "residual_body_accel_bias_sigma_m_s2": 0.02,
+    "effective_gravity_leak_sigma_m_s2": 0.02,
+    "gravity_leak_tau_s": 60.0,
+    "initial_heading_sigma_deg": 3.0,
+    "residual_yaw_gyro_bias_sigma_deg_s": 0.01,
+    "initial_velocity_sigma_m_s": 0.1,
+    "known_start_sigma_m": 5.0,
+    "provenance": "MPU6000 typical datasheet white noise only; post-calibration bias, yaw error and bounded gravity leakage are explicit engineering assumptions, not measured from Flight37. Planar attitude-stabilised inertial model, not a validated full 6DOF Pixhawk emulator."
+  },
+  "priors": [
+    "known_start",
+    "10km_tile",
+    "50km_tile",
+    "full_survey"
+  ],
+  "particles": {
+    "known_start": 8192,
+    "10km_tile": 16384,
+    "50km_tile": 32768,
+    "full_survey": 131072
+  },
+  "aggregation": "Causal non-overlapping 5 s packets, made from five 1 s sub-readings. Filter uses a matching moving-path mean. No independent-sample assumption for coloured errors.",
+  "success": {
+    "endpoint_thresholds_m": [
+      25,
+      50,
+      100,
+      200
+    ],
+    "fix_radius95_m": 100,
+    "confirmation_s": 20,
+    "acquisition": "At least 20 s continuously reporting a 95% radius <=100 m, with actual error <=100 m throughout. Truth used only in scoring.",
+    "false_confidence": "Any report with radius95<=100m but actual error>100m; also evaluate 95% empirical containment."
+  },
+  "numerical_audit": "Fresh particle seed and doubled particle counts on rep=0 routes. A particle posterior can lose modes; confidence is provisional until coverage and seed stability are checked.",
+  "sensitivities": "Predeclared rep=0 routes: ideal map, low-drift quiet hypothesis, Flight39 variation, 60m lower-height first-order mismatch, and half/double IMU bias.",
+  "selection": "Choose one 1.5 km bent route from map-only minimum eigenvalue of centred 2D field gradients; freeze region before navigation outcomes. Confirm with fresh motion/noise seeds; report all seeds.",
+  "limitations": [
+    "No field-validated navigation claim",
+    "No terrain/access/permission or endurance validation",
+    "5 km at 5 m/s exceeds the assumed short-flight endurance",
+    "No truth positions or velocities are supplied to the estimator after launch",
+    "Synthetic mismatch and IMU assumptions require sensitivity analysis"
+  ],
+  "hard_limit_s": 720.0,
+  "reserve_s": 60.0,
+  "round_trip_outbound_normal_m": 1350.0,
+  "round_trip_outbound_hard_m": 1650.0,
+  "endurance_source": "User: ~10 minutes, 12 minutes maximum, 5 m/s, ideally return in same time; 60 s reserve is an explicit planning assumption."
+}

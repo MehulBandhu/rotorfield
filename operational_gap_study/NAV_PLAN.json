@@ -1,0 +1,125 @@
+{
+  "frozen_utc": "2026-11-29T23:16:54.896857+00:00",
+  "particles": 8192,
+  "audit_particles": 32768,
+  "validation_median_absolute_gap_rms_change_m": {
+    "dr": 2.515121297543743,
+    "empty": 4.344895638782624,
+    "empty_skip": 3.637064859393341,
+    "full": 3.038521000960799,
+    "gaussian": 3.981504730393965,
+    "linear": 3.8738355594676435,
+    "neural": 3.892405506123403,
+    "oracle": 4.141465599433474,
+    "pointwise_neural": 22.91361447330769
+  },
+  "main_missions": 100,
+  "cases": 21,
+  "summary_rows": 15900,
+  "unique_filter_runs": 11900,
+  "audit_missions": [
+    0,
+    9,
+    18,
+    27,
+    36,
+    45,
+    54,
+    63,
+    72,
+    81
+  ],
+  "diagnostic_cases": [
+    0,
+    3,
+    6,
+    13,
+    16,
+    20
+  ],
+  "statistical_plan": {
+    "created_utc": "2026-11-29T22:54:05.164086+00:00",
+    "validation_routes": 12,
+    "validation_geographic_patches": 3,
+    "validation_particles": 4096,
+    "validation_audit_particles": 16384,
+    "validation_audit_routes": [
+      0,
+      4,
+      8,
+      9
+    ],
+    "main_particles_rule": "8192 unless median absolute in-gap RMS change on the validation numerical audit exceeds 20 m for any operational method; then 16384, with audit at four times that count.",
+    "uncertainty_radius": "Inflation-only empirical radius factor from the 90th percentile of per-validation-mission 95th error/radius ratios, using the higher-particle validation audit. Report raw and calibrated coverage separately; this never changes position updates.",
+    "oracle_check": "Report oracle-reference mean behavior separately; do not require it to equal full-map accuracy because added epistemic uncertainty discards information.",
+    "required_invariants": [
+      "flat uncertain reference equals DR",
+      "constant covariance matches ordinary Gaussian filter",
+      "all missing equals DR",
+      "survey samples align with finer truth",
+      "no hidden-value input leakage"
+    ],
+    "main_test_never_used_for_parameter_selection": true,
+    "primary_score": "Per-mission in-gap position RMS after first 2 km, median and paired geometric ratios; all missions retained at 20 km.",
+    "primary_comparisons": "Three fillers versus both empty policies across all 21 cases; simultaneous one-sided 95% lower bootstrap bands, four geographic clusters, 5000 draws. Conditional/exploratory geography inference, not a physical cutoff.",
+    "diagnostics": "Oracle mean and position-dependent neural covariance controls on cases [0,3,6,13,16,20], all 100 routes plus selected 4x-particle repeats.",
+    "physical_truth": "Fixed 100 m GSI field plus fixed per-geography unresolved spatial field. Same observations for every map version.",
+    "main_audit_routes": [
+      0,
+      9,
+      18,
+      27,
+      36,
+      45,
+      54,
+      63,
+      72,
+      81
+    ],
+    "audit_revision_reason": "Balance all geographic patches; original arithmetic progressions would repeat only one validation patch or two final patches. Changed before audit or final outcomes."
+  },
+  "hashes": {
+    "settings.py": "240e2560c277eb51f7a927038689ce9907c992c1175aa6f68a9fdec638616076",
+    "setup.py": "00348d4aed25904ee2912f17cd4e9dd2750a1197ebfd20e289697b8764ee9a17",
+    "train.py": "0066a8b0cceec0078a0044578a13b3e0166d987e0d122ba9d3cb68c62dc80415",
+    "prepare.py": "ba6dc9105bd89d0081f17b6146d50708d68690ba8be4c4c9886efde453751bb1",
+    "calibrate.py": "dfdcc4abf37aee63ad11c97e216fed6f2a27bec156419dba51ddd024aad0ea4b",
+    "kernel.py": "b2208f3aa9c202064c10fe24001d646f16eed20af0ef28cf4250471398cc29b7",
+    "inputs.py": "036743983510dd02844d68e3968065d4f915768d1c9718a1d8069e3831dfa455",
+    "run.py": "7af5dd5231eeabbc69944eb10cf4950a33a03e2818b4f05db05301aefc9baf30",
+    "checks.py": "e55e8439a82042c9e39e9cf2c7b6571390cf8f371311ee932f8c7cf16087176a",
+    "regression.py": "5b6e781074a28bf9882456f56b3a7a3aaf232e37cff35bc5ce97e40e572e4384",
+    "freeze_plan.py": "8b2f3a90910eb8d63329446f03ae8a8e0c146855f6a66c21f35ffe5b04bc0d62",
+    "analyze.py": "8497602275b2befe9138059914f0f3e5338d61614a6ea40dfde019dbfb350c57",
+    "models/neural_best.pt": "b6a5d24730b16c64d4d9e9847f558ef679765d008202f24c7698235abf8a67db",
+    "calibration.json": "8daff5c03b96e87017cfb474b3edffbe37f50d0ed9772caff02cb33f20cb746d",
+    "radius_calibration.json": "e17abea74deeaf6958aab08bff6a1eda5225f5a19c9fd3ac9d4fac80074916cd",
+    "missions.csv": "7817194a0f2790b98660c90346d2f06a0a67b35013d5415e608469413c8cb409",
+    "data/windows.npz": "2b0e1194a7936e52197a69d5e2b1eeb5539cf566693d279bff25d23bc14dd842",
+    "PROTOCOL_REVISION.json": "b2f4db2b7eb036bee3d7145aedb58a241791b10739388aa00ce41b6d953fd4b8",
+    "VALIDATION_PLAN.json": "32520b2b20ff4346cd6cc3a7f866f0106d568dbb4595688e63811d9f20409b3a"
+  },
+  "postprocessing_revisions": [
+    {
+      "utc": "2026-11-29T23:17:39.011136+00:00",
+      "file": "analyze.py",
+      "previous_sha256": "2401232b2ae7caac6cf1ee4cf2f5432e92c1ca7d1dc9424ff8cf6c7eebf5c0d6",
+      "sha256": "291bb700d15f210eb7183e3972df1367983e8711e1d3c36311b4e5ad1cb12068",
+      "reason": "Presentation-only: use the containing 6.4 km upper bin instead of the unused 25.6 km upper bound for field-depth plots; clamp roundoff-sized negative Wilson plotting error lengths to zero. No filter, predictions, calibration, comparisons or scores changed. Applied before the first corrected reserved-route CSV existed."
+    },
+    {
+      "utc": "2026-11-29T23:23:41.407610+00:00",
+      "file": "analyze.py",
+      "previous_sha256": "291bb700d15f210eb7183e3972df1367983e8711e1d3c36311b4e5ad1cb12068",
+      "sha256": "0975f0cef8e0c2956adc07019635e276ae4e7ea355d3889333422123580a998b",
+      "reason": "Presentation only: larger plot font and multi-row chart layout for readable PDF output. AST checks confirm comparisons, field_scores, verify and main functions unchanged. All model, filtering, physical inputs, score definitions and statistical parameters unchanged."
+    },
+    {
+      "utc": "2026-11-29T23:42:42.705691+00:00",
+      "file": "analyze.py",
+      "previous_sha256": "0975f0cef8e0c2956adc07019635e276ae4e7ea355d3889333422123580a998b",
+      "sha256": "8497602275b2befe9138059914f0f3e5338d61614a6ea40dfde019dbfb350c57",
+      "reason": "Visual QA: use white text on dark heatmap cells for readable printed ratios; no numerical or scientific calculation changed."
+    }
+  ]
+}
