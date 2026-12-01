@@ -1,6 +1,16 @@
-# Simulation animation
+# Simulation videos
 
-The front-page [GIF preview](navigation-preview.gif) and [full MP4](navigation.mp4) are unchanged copies of the existing PPM visual-audit animation. This is a simulation replay over a GSI-derived magnetic map, not drone flight footage.
+## Survey-wide run
+
+[![Routes and error distributions over the GSI map](survey-simulation-poster.png)](survey-simulation.mp4)
+
+[Full video](survey-simulation.mp4), supplied as `D_all_flights_survey_final.MP4`. It shows 200 simulated flights over GSI Block-8, labels the reference height as 80 m, and builds endpoint-error histograms for dead reckoning and magnetic navigation. The video is 48 seconds long.
+
+The final displayed medians are 744 m for dead reckoning and 12 m for magnetic navigation. These are values shown in the animation; the underlying run table and configuration were not included with this upload. They are not measured flight results or directly comparable with the later short-flight scenarios. The preview is a frame extracted at 24 seconds, without changing the plot.
+
+## Earlier sensor comparison
+
+The [GIF preview](navigation-preview.gif) and [full MP4](navigation.mp4) are unchanged copies of the existing PPM visual-audit animation. This is a simulation replay over a GSI-derived magnetic map, not drone flight footage.
 
 | Property | Existing record |
 | --- | --- |

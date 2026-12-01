@@ -24,7 +24,13 @@ The proposed faster toroid sensor remained a model. Its assumed noise could outw
 
 Sources: [study overview](../studies/ppm_speed_study/README.md), [initial assumptions](../studies/ppm_speed_study/DECISIONS.md), [stress assumptions](../studies/ppm_speed_study/STRESS_DECISIONS.md).
 
-## 3. What did the aircraft actually measure?
+## 3. Building the PPM and measuring the terrace
+
+I designed a PCB for a proton precession magnetometer and used the PPM to map the magnetic field on the terrace. The supplied maps and [board photograph](hardware.md) document this part of the work.
+
+The PPM measurements agreed with the drone magnetometer readings in those tests. The paired observations and their differences will be added with the survey notes. This local comparison is separate from the GSI regional map and from the airborne TL evaluation.
+
+## 4. What did the aircraft actually measure?
 
 The flight-analysis work used real sensor and aircraft recordings. The revised static calibration came from Flight 38 and was transferred without refitting to the later evaluation recordings.
 
@@ -34,7 +40,7 @@ The recorded setup was unchanged for Flights 41–43. Flight 41 included confirm
 
 Source: [flight record](../studies/interference_study/flights_0041_0043/README.txt). The [hardware page](hardware.md) lists what is documented and what still needs to be added.
 
-## 4. Could TL compensation improve on the static calibration?
+## 5. Could TL compensation improve on the static calibration?
 
 Tolles–Lawson models describe orientation-dependent platform interference. The full model fitted on Flight 37 did not transfer well to the other recordings.
 
@@ -57,7 +63,7 @@ The mean shift matters: there is no independent field reference to decide whethe
 
 Sources: [TL study](../studies/interference_study/airborne_tl_study/README.txt), [initial protocol](../studies/interference_study/airborne_tl_study/PROTOCOL.json), [public summary tables](figures/README.md).
 
-## 5. What changes when flight variation enters the simulation?
+## 6. What changes when flight variation enters the simulation?
 
 The short-flight study used variation from the recordings to build conditional sensor scenarios. It compared known and unknown launch conditions, magnetic updates and inertial baselines, and outbound/return simulations.
 
@@ -69,7 +75,7 @@ Source: [short-flight method and assumptions](../studies/short_flight_study/READ
 
 ## The next entries
 
-The walking tests need their original dates, setup descriptions, and recordings before they can become a proper chapter here. The aircraft photographs and a flight-by-flight setup log also need to be added. No wiring changes have been inferred from differences in the plots.
+The terrace maps, PPM board photograph, and aircraft photograph are now included. The walking tests still need their dates, setup descriptions, and recordings, along with the paired PPM/drone comparison and a flight-by-flight setup log. No wiring changes have been inferred from differences in the plots.
 
 For each new experiment, use this small record:
 

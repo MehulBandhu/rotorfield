@@ -2,6 +2,23 @@
 
 These are unchanged copies of existing data plots, selected to explain the experiments. They are not generated illustrations or reconstructed hardware photographs. Source paths and hashes are recorded in [the manifest](../evidence/provenance.json).
 
+## Hardware photographs and terrace maps
+
+The following supplied files are included unchanged. The original filenames and hashes are recorded under `attachments` in the manifest.
+
+| Selected file | Original attachment | Description |
+| --- | --- | --- |
+| [drone-setup.jpg](drone-setup.jpg) | IMG_4886.jpeg | Multirotor setup with boom and wiring visible |
+| [ppm-pcb.jpg](ppm-pcb.jpg) | IMG_4676.jpeg | PCB designed for the PPM, under red lighting |
+| [terrace-ppm-route.png](terrace-ppm-route.png) | IMG_4712.PNG | PPM terrace map with numbered path and metre axes |
+| [terrace-ppm-relative-field.png](terrace-ppm-relative-field.png) | IMG_4709.PNG | Terrace view by row/station, relative to 41,905 nT |
+| [same-ground-three-ways.png](same-ground-three-ways.png) | 03_same_ground_three_ways.PNG | Satellite, terrain, and magnetic-map presentation; satellite credit retained |
+| [flight37-selected-intervals.png](flight37-selected-intervals.png) | IMG_4873.PNG | Selected Flight 37 samples and empirical distributions |
+
+The author identifies the red-lit board as their PPM PCB design, the terrace maps as PPM measurements, and reports agreement with the drone magnetometer. Quantitative paired comparisons are not supplied here. The [hardware record](../hardware.md) keeps the terrace survey separate from the regional GSI data and aircraft recordings.
+
+The triptych is a supplied presentation image. Terrain and magnetic-layer source details, extent, and rendering should be recorded with the original export; the image alone does not verify alignment or resolution.
+
 ## GSI survey tracks
 
 Source: `survey_reference/actual_gsi_tracks.png`; selected copy: [gsi-survey-tracks.png](gsi-survey-tracks.png).

@@ -106,5 +106,48 @@
       "source": "studies/operational_gap_study/radius_calibration.json",
       "sha256": "e17abea74deeaf6958aab08bff6a1eda5225f5a19c9fd3ac9d4fac80074916cd"
     }
+  ],
+  "attachments": [
+    {
+      "file": "docs/figures/drone-setup.jpg",
+      "original_filename": "IMG_4886.jpeg",
+      "sha256": "5743af62620942fed168318ab5af51625e41c520bc4e2fd0a980c1d9d73e93e0"
+    },
+    {
+      "file": "docs/figures/ppm-pcb.jpg",
+      "original_filename": "IMG_4676.jpeg",
+      "sha256": "2f2cd9e60002697bb6a077209fa1a6c10e59a47c45c7fe18ec847540dd552569"
+    },
+    {
+      "file": "docs/figures/terrace-ppm-route.png",
+      "original_filename": "IMG_4712.PNG",
+      "sha256": "74619e1d0d4f2d0960a35e0ee34345fa46b2098aec2084a7cdccad5526ca5222"
+    },
+    {
+      "file": "docs/figures/terrace-ppm-relative-field.png",
+      "original_filename": "IMG_4709.PNG",
+      "sha256": "e058fae6552febedd7dcc69a3d8c110626f3e5e75dd7820b2d207f997c3b54bb"
+    },
+    {
+      "file": "docs/figures/same-ground-three-ways.png",
+      "original_filename": "03_same_ground_three_ways.PNG",
+      "sha256": "62d5589c491d0d436d6b98c61bf3246c29cfb7d2051d8f363c4c5c4ca86b5e9d"
+    },
+    {
+      "file": "docs/figures/flight37-selected-intervals.png",
+      "original_filename": "IMG_4873.PNG",
+      "sha256": "335990420b54d5c61afb57eda7aa062cecc8b2c354130e31b72a59ca761c2382"
+    },
+    {
+      "file": "docs/media/survey-simulation.mp4",
+      "original_filename": "D_all_flights_survey_final.MP4",
+      "sha256": "4e306868ff89ea083d7e74ade2818d29e57480bfe390cb089faef464e587af12"
+    },
+    {
+      "file": "docs/media/survey-simulation-poster.png",
+      "original_filename": "D_all_flights_survey_final.MP4",
+      "frame_time_s": 24,
+      "sha256": "5efa4e9996d3ee1b831a09b03e28a032c50746708df3259d8060da37e5e8d421"
+    }
   ]
 }

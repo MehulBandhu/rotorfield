@@ -4,9 +4,40 @@
 
 Can a drone use the shape of the Earth's magnetic field to help work out where it is? I'm working through that question with survey maps, simulations, sensor experiments, and real flights.
 
-The work starts with Geological Survey of India (GSI) maps, asks what happens when the map or sensor is imperfect, and follows those assumptions into real flight recordings. Motors, wiring, orientation, height, and calibration all complicate the measurement. This repo keeps the runs and the decisions together.
+The work brings together Geological Survey of India (GSI) maps, simulations, a proton precession magnetometer, and multirotor flight recordings. Motors, wiring, orientation, height, and calibration all complicate the measurement. This repo keeps the runs and the decisions together.
 
-**Read through:** [GSI maps](#the-gsi-map) · [Simulation](#a-simulated-run-in-motion) · [Runs](#the-experiments) · [Calibration](#calibration-and-parameters) · [Flights](#real-flight-recordings)
+![Satellite imagery, terrain, and a magnetic-map view](docs/figures/same-ground-three-ways.png)
+
+Satellite imagery, terrain, and magnetic field: three views used to introduce the mapping work. The satellite credit is retained in the image.
+
+**Read through:** [Hardware and terrace survey](#hardware-and-terrace-survey) · [GSI maps](#the-gsi-map) · [Simulation](#a-simulated-run-in-motion) · [Calibration](#calibration-and-parameters) · [Flights](#real-flight-recordings)
+
+## Hardware and terrace survey
+
+I designed the PCB for a proton precession magnetometer (PPM) and used the PPM to map the magnetic field on the terrace. Its measurements agreed with the drone magnetometer readings in those tests. The paired readings and their differences still need to be added here.
+
+![The multirotor test setup, showing the boom and wiring](docs/figures/drone-setup.jpg)
+
+The multirotor test setup. The boom and wiring are visible; the flight-analysis records use an MMC5983MA magnetometer. The PPM terrace measurements are a separate set of observations.
+
+![PPM terrace field map with a numbered path and field values](docs/figures/terrace-ppm-route.png)
+
+Terrace field map from PPM measurements, with a numbered path marked over it. Distances are in metres and field values are in nT.
+
+<details>
+<summary>The PPM board and another terrace-map view</summary>
+
+![The PCB I designed for the proton precession magnetometer, under red lighting](docs/figures/ppm-pcb.jpg)
+
+PCB I designed for the PPM, photographed under red lighting.
+
+![Terrace PPM field plotted by row and station relative to 41905 nT](docs/figures/terrace-ppm-relative-field.png)
+
+Another supplied terrace-survey view, plotted by row and station. Its colours show field relative to 41,905 nT. The row and station labels are indices, rather than metre coordinates.
+
+</details>
+
+More setup details are in the [hardware record](docs/hardware.md).
 
 ## The GSI map
 
@@ -22,11 +53,18 @@ One preselected simulation route, shown over the full reference, deliberately sp
 
 ## A simulated run in motion
 
+[![Survey-wide simulation showing routes and endpoint-error distributions](docs/media/survey-simulation-poster.png)](docs/media/survey-simulation.mp4)
+
+[Watch the 48-second video](docs/media/survey-simulation.mp4). It shows 200 simulated flights over the GSI map and the endpoint-error distributions for dead reckoning and magnetic navigation. The animation labels the reference height as 80 m. This is a separate simulation from the short-flight study using measured aircraft variation below.
+
+<details>
+<summary>Earlier sensor-comparison animation</summary>
+
 [![Animated replay comparing two simulated sensor cases on the GSI map](docs/media/navigation-preview.gif)](docs/media/navigation.mp4)
 
-An earlier exploratory 10 km run at 25 m/s, comparing PPM-Lite and a proposed 1 Hz toroid. This is the first saved trial, with 10 s posterior snapshots; the path moves between snapshots while the probability weights are held. The preview is linked to the [full MP4](docs/media/navigation.mp4).
+An earlier 10 km run at 25 m/s comparing PPM-Lite with a proposed 1 Hz toroid. It ends about 297 m from truth. Its displayed “model confidence” is posterior concentration, rather than a verified probability of an accurate fix. Platform interference is excluded and the proposed toroid remains unbuilt. [Animation notes](docs/media/README.md).
 
-The displayed “model confidence” is local posterior concentration, not a verified probability of an accurate fix. This run ends about 297 m from truth. Platform interference is excluded, and the toroid has not been built. The replay is useful for seeing how the estimate evolves; the comparisons across runs below are needed to assess performance. [Animation notes](docs/media/README.md).
+</details>
 
 ## The experiments
 
@@ -80,7 +118,7 @@ Flight 43, about 60–82 seconds into the recording. Grey shows individual readi
 
 The aircraft has flown and collected data. Reliable navigation using magnetic measurements has **not** been demonstrated in flight.
 
-The [hardware record](docs/hardware.md) is where the actual aircraft photographs, sensor mounting, wiring route, and run-by-run setup versions will go. The walking tests also need their original notes and recordings before that chapter can be completed.
+The [hardware record](docs/hardware.md) includes the aircraft and PPM board photographs. Exact mounting measurements, setup versions, and the original walking-test notes still need to be recorded alongside the runs.
 
 ## Three things that changed the approach
 
@@ -112,7 +150,7 @@ studies/     Research source grouped by experiment
 | Read | What it contains |
 | --- | --- |
 | [The experiment journey](docs/journey.md) | The questions, failed approaches, and evidence behind the current direction |
-| [Hardware](docs/hardware.md) | The recorded setup and the photographs and measurements still to add |
+| [Hardware](docs/hardware.md) | PPM board, terrace measurements, and the aircraft setup |
 | [Calibration](docs/calibration.md) | Fitted parameters, validation, and simulation assumptions |
 | [Repository map](docs/repository.md) | Where each study lives and how to read it |
 | [Reproducing the work](docs/reproducing.md) | What can be inspected from this checkout and what needs the original inputs |
@@ -121,7 +159,7 @@ studies/     Research source grouped by experiment
 
 ## Next
 
-Add photographs of the actual aircraft and sensor mounting, document the walking tests, and record the setup changes between flights. Then test the frozen calibration on a fresh recording with an independent field reference. Keep the unsuccessful runs alongside the improvements.
+Add the paired PPM and drone readings, the terrace survey procedure, and the setup changes between flights. Then test the frozen calibration on a fresh recording with an independent field reference. Keep the unsuccessful runs alongside the improvements.
 
 The research source is grouped under `studies/`; `docs/` holds the story and selected evidence. Raw logs, survey snapshots, model checkpoints, and bulk generated outputs stay local by default; selected figures and summary tables are under `docs/`.
 

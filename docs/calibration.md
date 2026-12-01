@@ -27,6 +27,12 @@ The frozen model is then transferred to Flights 37 and 39. [Flight metrics](evid
 
 Source: [revised_calibration.py](../studies/interference_study/calibration_0038/revised_calibration.py).
 
+### Selected Flight 37 intervals
+
+![Flight 37 selected two-second intervals and their empirical field distributions](figures/flight37-selected-intervals.png)
+
+The supplied figure shows four selected two-second intervals and their sample distributions after correction. The displayed standard deviations are about 23–25 nT. These describe the selected observations, rather than sustained flight accuracy or isolated sensor noise. The caption states that no extra smoothing or detrending was applied.
+
 ## Exploratory TL residual fit
 
 The selected pooled candidate uses 16 reduced TL terms plus three current-direction terms after static calibration. Flights 41 and 42 supply the eligible source data. Leave-one-source-flight-out validation chooses the model and ridge value; the retained candidate uses ridge 1. Validation-band RMSE is about 36.5 nT for the baseline and 32.6 nT for the candidate.
