@@ -75,7 +75,7 @@ Source: [short-flight method and assumptions](../studies/short_flight_study/READ
 
 ## The next entries
 
-The terrace maps, PPM board photograph, and aircraft photograph are now included. The walking tests still need their dates, setup descriptions, and recordings, along with the paired PPM/drone comparison and a flight-by-flight setup log. No wiring changes have been inferred from differences in the plots.
+The terrace map, PPM board photograph, and aircraft photograph are now included. The walking tests still need their dates, setup descriptions, and recordings, along with the paired PPM/drone comparison and a flight-by-flight setup log. No wiring changes have been inferred from differences in the plots.
 
 For each new experiment, use this small record:
 

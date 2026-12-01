@@ -52,11 +52,6 @@
       "sha256": "185d9263fc149cfceeee311e9ac1a71b3871d464eac7596a3f0cc7c1a4c8a839"
     },
     {
-      "file": "docs/figures/short-flight-results.png",
-      "source": "studies/short_flight_study/figures/03_known_start_vs_dead_reckoning.png",
-      "sha256": "6521959bbc1b7c5d42392a9d300d42e7a456cb21f2168796d8077f4ea5314bb6"
-    },
-    {
       "file": "docs/figures/checkerboard-training.png",
       "source": "studies/checkerboard_study/figures/learning_curves.png",
       "sha256": "0c3b892dce52e069dbcc44773951a351512490c24b80f97cbe603707862475df"
@@ -122,11 +117,6 @@
       "file": "docs/figures/terrace-ppm-route.png",
       "original_filename": "IMG_4712.PNG",
       "sha256": "74619e1d0d4f2d0960a35e0ee34345fa46b2098aec2084a7cdccad5526ca5222"
-    },
-    {
-      "file": "docs/figures/terrace-ppm-relative-field.png",
-      "original_filename": "IMG_4709.PNG",
-      "sha256": "e058fae6552febedd7dcc69a3d8c110626f3e5e75dd7820b2d207f997c3b54bb"
     },
     {
       "file": "docs/figures/same-ground-three-ways.png",

@@ -20,22 +20,13 @@ I designed the PCB for a proton precession magnetometer (PPM) and used the PPM t
 
 The multirotor test setup. The boom and wiring are visible; the flight-analysis records use an MMC5983MA magnetometer. The PPM terrace measurements are a separate set of observations.
 
-![PPM terrace field map with a numbered path and field values](docs/figures/terrace-ppm-route.png)
-
-Terrace field map from PPM measurements, with a numbered path marked over it. Distances are in metres and field values are in nT.
-
-<details>
-<summary>The PPM board and another terrace-map view</summary>
-
 ![The PCB I designed for the proton precession magnetometer, under red lighting](docs/figures/ppm-pcb.jpg)
 
 PCB I designed for the PPM, photographed under red lighting.
 
-![Terrace PPM field plotted by row and station relative to 41905 nT](docs/figures/terrace-ppm-relative-field.png)
+![PPM terrace field map with a numbered path and field values](docs/figures/terrace-ppm-route.png)
 
-Another supplied terrace-survey view, plotted by row and station. Its colours show field relative to 41,905 nT. The row and station labels are indices, rather than metre coordinates.
-
-</details>
+Terrace field map from PPM measurements, with a numbered path marked over it. Distances are in metres and field values are in nT.
 
 More setup details are in the [hardware record](docs/hardware.md).
 
@@ -78,10 +69,6 @@ An earlier 10 km run at 25 m/s comparing PPM-Lite with a proposed 1 Hz toroid. I
 | [Physical recordings](docs/hardware.md) | Calibration, flight comparisons, and retrospective TL fits | Does a fitted correction still help on another recording? |
 
 Counts describe different experiment designs, not independent surveys or the number of physical flights.
-
-![Short-flight simulation endpoint errors for IMU-only and magnetic-plus-IMU estimates](docs/figures/short-flight-results.png)
-
-Known-launch short-flight simulations: median endpoint error and the 10–90% range across ten routes per category. Both estimates accumulate substantial error under this scenario. The shaded distance indicates the approximate normal out-and-back allowance; longer routes are stress tests. These simulations did not establish reliable 100 m navigation and return.
 
 <details>
 <summary>Training curves and the overfitting check</summary>

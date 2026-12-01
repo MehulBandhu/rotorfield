@@ -14,10 +14,6 @@ The board I designed for the PPM. This photograph records the build; a well-lit 
 
 The terrace map was measured using the PPM. The numbered figure uses metre axes and shows a path over the mapped field.
 
-![Terrace PPM field relative to 41905 nT](figures/terrace-ppm-relative-field.png)
-
-The second supplied view uses row and station indices, with field plotted relative to 41,905 nT. Its colour scale and coordinate labels differ from the numbered map.
-
 The PPM measurements agreed with the drone magnetometer readings in these tests. The original paired readings, their positions and heights, and a plot of the differences will make that comparison explicit. No numerical agreement threshold is claimed here.
 
 The survey height, timing, grid spacing, interpolation method, and meaning of the map markers should accompany the original survey notes. These local terrace measurements are separate from the GSI regional survey used by the navigation simulations.
