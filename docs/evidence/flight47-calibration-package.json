@@ -1,0 +1,151 @@
+{
+  "status": "Exploratory frozen candidate; no absolute-field validation",
+  "source_flight": 47,
+  "heldout_transfer_flights": [
+    44,
+    45
+  ],
+  "protocol_file": "../CALIBRATION_PROTOCOL.json",
+  "input_units": "ADC-paired sensor-frame vectors in microtesla; total output in nT",
+  "processing": "Interpolate to 40 Hz, sixth-order 8 Hz Butterworth sosfiltfilt on vector/current, decimate to 20 Hz; offline only.",
+  "baseline_38": {
+    "offset_ut": [
+      14.341315339760442,
+      6.999650564900396,
+      -1.6482807988996109
+    ],
+    "matrix": [
+      [
+        1.017177890342056,
+        0.017460701593238172,
+        0.029046493700753632
+      ],
+      [
+        0.0,
+        0.9900190384071423,
+        0.008201172433051478
+      ],
+      [
+        0.0,
+        0.0,
+        0.9930235361004206
+      ]
+    ],
+    "radius_ut": 41.476999169948144,
+    "parameters": [
+      14.341315339760442,
+      6.999650564900396,
+      -1.6482807988996109,
+      0.017032018527454527,
+      -0.010031105324124035,
+      0.017460701593238172,
+      0.029046493700753632,
+      0.008201172433051478,
+      3.7251390367219064
+    ],
+    "scale_convention": "det(matrix)=1; nominal raw overall gain retained; not absolute calibration",
+    "calibration": "Flight38 only, 2<=t<124.5, 3D gyro magnitude<60deg/s, globally disjoint SET/RESET pairs, no added filtering",
+    "fit_status": {
+      "accepted": true,
+      "optimizer_success": true,
+      "nfev": 5,
+      "scaled_jacobian_rank": 9,
+      "scaled_jacobian_condition": 88.33618713541533,
+      "matrix_singular_values": [
+        1.0266820776131105,
+        0.9874988701760256,
+        0.9863417396082933
+      ],
+      "radius_ut": 41.476999169948144
+    },
+    "calibration_samples": 5300,
+    "calibration_scatter_nt": 67.53135539052556,
+    "bootstrap_attempted": 300,
+    "bootstrap_accepted": 300,
+    "model_type": "Static ellipsoid calibration, not a dynamic Tolles-Lawson fit"
+  },
+  "selected_residual_47": {
+    "model": "residual_TL_static47",
+    "source_flight": 47,
+    "ridge": 0.0001,
+    "cv_band_rmse_nt": 18.04071645245881,
+    "baseline_cv_band_rmse_nt": 109.69811162086785,
+    "improvement_pct": 83.55421421035025,
+    "coefficients": [
+      -378.50139946673795,
+      -344.90639604754114,
+      92.6402811520897,
+      4.67555262125053,
+      8.77572227713503,
+      2.7379885209402826,
+      17.150255054056988,
+      4.845568268305646
+    ],
+    "reference_feature_mean": [
+      0.011573430749834863,
+      0.8507025763696846,
+      0.08029214060896088,
+      3.588908858739997,
+      32.38524594543431,
+      -1.2626428965099257,
+      -3.509830232161209,
+      4.690354289149639
+    ],
+    "diagnostic": {
+      "columns": 8,
+      "numerical_rank": 8,
+      "effective_rank_1pct": 8,
+      "standardized_condition": 20.183030510179986,
+      "normalized_singular_values": [
+        1.0,
+        0.8656938375664548,
+        0.7544665366764685,
+        0.6721846477303712,
+        0.5101906206630639,
+        0.2628244518806258,
+        0.0827477926972938,
+        0.04954657327082851
+      ]
+    },
+    "raw_tl_training_anchor_nt": null
+  },
+  "features": [
+    "ux",
+    "uy",
+    "uz",
+    "40*(ux^2-uz^2)",
+    "40*(uy^2-uz^2)",
+    "80*ux*uy",
+    "80*ux*uz",
+    "80*uy*uz"
+  ],
+  "formula": "v38=L38*(v-b38); u=v38/|v38|; F=1000*|v38|-(X-reference_feature_mean) dot coefficients.",
+  "gauge": "Mean-zero residual correction on the Flight 47 training features. Field level inherits the Flight 38 determinant-one gain convention.",
+  "powered_ellipsoid_47": {
+    "offset_ut": [
+      13.976335863376306,
+      6.659155486391158,
+      -1.5419717478436894
+    ],
+    "matrix": [
+      [
+        1.0127371627305888,
+        0.012325717072402462,
+        -0.004059087818459565
+      ],
+      [
+        0.0,
+        0.9820426139399167,
+        -0.0003106577879371898
+      ],
+      [
+        0.0,
+        0.0,
+        1.0054788031997932
+      ]
+    ],
+    "radius_ut": 41.89266343585574,
+    "formula": "F=1000*|L47*(v-b47)|",
+    "gauge": "det(L47)=1; nominal sensor gain retained; independent overall gain unknown."
+  }
+}

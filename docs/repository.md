@@ -7,6 +7,7 @@ rotorfield/
 ├── README.md                  Visual project introduction
 ├── docs/
 │   ├── journey.md             Experiments and decisions
+│   ├── clean-site.md          Latest off-terrace results and animation
 │   ├── hardware.md            Aircraft and sensor setup
 │   ├── calibration.md         Parameters and validation
 │   ├── reproducing.md         Inputs and reproduction requirements

@@ -1,0 +1,34 @@
+{
+  "source_model_sha256": "82744c8081c9858b1843447539ae2f412332124de75fe420a937339be5bcc6d7",
+  "bootstrap_source": "/Users/mehulbandhu/Documents/ChatGPT/magnav/studies/interference_study/flights_0044_0047/results/flight47_selected_bootstrap.npz",
+  "bootstrap_sha256": "2bb2e6e007c647b956af29f8d7a90fc38664568c26f58123d5e874899e77de21",
+  "render": "3840x2160,12s,20fps. Objective-surface search replay plus actual resampled coefficient fits and existing held-out SDs.",
+  "surface": "Original measured two-direction slice through an8-parameter regularized least-squares objective. Height is square root of penalized fitting objective divided by fixed display scale. It is neither a geographical surface nor a probability density.",
+  "search": "The original calibration used ridge regression. Gold paths are newly computed illustrative gradient-descent replays on that actual objective, not original optimizer logs or Bayesian particles.",
+  "bootstrap": "160 existing moving-block refits (80each6s/12s), conditional on fixed Flight38 baseline, model, regularisation and feature reference. All8 coefficients varied in those fits; shown coordinates are their least-squares projection onto the displayed two directions, not a joint8D confidence region.",
+  "contours": "Scott-bandwidth Gaussian KDE of the projected bootstrap refits, for visualisation. No credible-level or probability-calibration claim. Points are not MCMC samples or Bayesian posterior draws.",
+  "heldout_metric": "Within-flight SD on identical powered height>=10m masks,20Hz after8Hz vector low-pass. No test mean alignment, offset fitting or candidate selection on test outcomes.",
+  "heldout_results": [
+    {
+      "flight": 44,
+      "baseline_sd_nt": 52.83981003870638,
+      "fitted_sd_nt": 16.190657776613637,
+      "duration_s": 19.65
+    },
+    {
+      "flight": 45,
+      "baseline_sd_nt": 14.475371133519083,
+      "fitted_sd_nt": 13.008059051613326,
+      "duration_s": 55.05
+    }
+  ],
+  "limitations": [
+    "Source47required declared relaxed height stability and has no independent scalar reference.",
+    "Baseline38was calibrated approximately2m above terrace; ambient uniformity unverified.",
+    "All recordings were previously examined; no prospectively blind experiment claimed.",
+    "Narrow fitting valleys do not establish absolute calibration confidence. Source/score noise and real-field variation are confounded.",
+    "Known vector filtering transient risk: recent audit found1.17nT RMS effect in retained source fit samples; heldout high windows have small order effects. Animation reproduces frozen fitting convention."
+  ],
+  "bayesian_inference_performed": false,
+  "original_data_or_parameters_modified": false
+}

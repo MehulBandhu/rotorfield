@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-03",
+  "source": "Explicit user clarification in this chat",
+  "user_statement": "All flights except44,45,46,47 were done on the terrace of a four-floor building. Flight38 was props-off at roughly2m height.",
+  "terrace_flights": "Earlier recorded flights through43; specifically38,41,42,43 confirmed.",
+  "not_terrace_flights": [
+    44,
+    45,
+    46,
+    47
+  ],
+  "flight38": {
+    "props": "off",
+    "approx_sensor_clearance_above_terrace_m": 2,
+    "external_field_uniformity": "Not demonstrated"
+  },
+  "roof_height_above_surrounding_ground_m": null,
+  "building_construction_and_magnetic_sources": "Not surveyed; nearby ferrous material/roof gradient plausible but not proven.",
+  "height_reference": "Downward lidar measures projected clearance to the surface viewed, often roof for terrace flights. No floor-count height added. Existing IGRF calculations use GPS ellipsoid altitude.",
+  "calibration_status": "Frozen38 static and terrace-trained residual candidates remain exploratory. Spatial field variation during rotations may bias parameters; a uniform local field alone does not invalidate ellipsoid calibration. No coefficients or recorded values changed."
+}

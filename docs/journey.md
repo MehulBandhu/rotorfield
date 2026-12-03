@@ -63,7 +63,17 @@ The mean shift matters: there is no independent field reference to decide whethe
 
 Sources: [TL study](../studies/interference_study/airborne_tl_study/README.txt), [initial protocol](../studies/interference_study/airborne_tl_study/PROTOCOL.json), [public summary tables](figures/README.md).
 
-## 6. What changes when flight variation enters the simulation?
+## 6. Moving the flights off the terrace
+
+On 3 December, Flights 44–47 moved the tests away from the terrace with the hardware unchanged. Flight 47 supplied an eight-term residual TL correction, while the Flight 38 static baseline remained fixed. The correction was then applied to Flights 44 and 45 without refitting or aligning their means.
+
+On identical powered samples above 10 m with the same processing, observed SD changed from 52.8 to 16.2 nT on Flight 44 and from 14.5 to 13.0 nT on Flight 45. This is a stronger transfer result than the earlier pooled residual, though it still does not independently establish absolute field accuracy.
+
+The [results and animation](clean-site.md) keep the source-only selection, relaxed training gate, processing convention, and site context together. Flights 48–49 returned to the terrace and remain a separate follow-up. The animation's search paths illustrate the fitting objective; they are not original optimizer logs.
+
+**Decision carried forward:** freeze the candidate and evaluate a fresh recording with an independent field reference, rather than choosing another model from the existing evaluation flights.
+
+## 7. What changes when flight variation enters the simulation?
 
 The short-flight study used variation from the recordings to build conditional sensor scenarios. It compared known and unknown launch conditions, magnetic updates and inertial baselines, and outbound/return simulations.
 

@@ -1,4 +1,14 @@
-# Simulation videos
+# Calibration and simulation videos
+
+## Flight 47 calibration
+
+[![Fitting cost and coefficient stability](tl-calibration-preview.gif)](tl-calibration.mp4)
+
+[4K video](tl-calibration.mp4), 12 seconds at 20 fps. The preview is a reduced-size GIF of the same video. The original poster is also [included](tl-calibration-poster.jpg).
+
+The left panel is a two-dimensional slice through the eight-parameter TL fitting objective. Gold search paths replay gradient descent for illustration; the actual fit used ridge regression. The right panel shows 160 existing conditional bootstrap refits projected onto those directions, with a visual density contour. It is not a Bayesian posterior.
+
+The displayed reductions, 52.8 to 16.2 nT on Flight 44 and 14.5 to 13.0 nT on Flight 45, are within-flight SDs on the same powered samples above 10 m under the 8 Hz convention. These are flights excluded from the fit, not absolute field-reference errors. [Results and method](../clean-site.md).
 
 ## Survey-wide run
 

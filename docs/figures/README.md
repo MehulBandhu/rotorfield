@@ -2,6 +2,14 @@
 
 These are unchanged copies of existing data plots, selected to explain the experiments. They are not generated illustrations or reconstructed hardware photographs. Source paths and hashes are recorded in [the manifest](../evidence/provenance.json).
 
+## Latest off-terrace flights
+
+[flight47-transfer.png](flight47-transfer.png) copies `studies/interference_study/flights_0044_0047/figures/heldout_high_sd.png`. It compares three fixed candidates on the same powered samples above 10 m in Flights 44 and 45. Grey is the Flight 38 baseline, orange is the eight-term residual fitted on Flight 47, and blue is a separate Flight 47 powered ellipsoid. The height gate refers to projected lidar clearance. These are within-flight SDs after 8 Hz vector filtering, not independent field errors.
+
+[flight45-field-height.png](flight45-field-height.png) copies `studies/interference_study/flights_0044_0047/height_averages/flight_45_field_height.png`. It applies the frozen residual to native sample pairs, then forms scalar means. Error bars are within-bin sample SD, not mean uncertainty. This processing differs from the transfer bars.
+
+The [latest results](../clean-site.md) link the tables, source-only model selection, exploratory height gate, and site clarification. The [animation notes](../media/README.md) distinguish the fitting-cost replay from the actual ridge fit and bootstrap refits.
+
 ## Hardware photographs and terrace maps
 
 The following supplied files are included unchanged. The original filenames and hashes are recorded under `attachments` in the manifest.

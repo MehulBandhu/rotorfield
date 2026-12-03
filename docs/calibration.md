@@ -2,9 +2,17 @@
 
 The work contains physical sensor calibration, fitted uncertainty models, model selection, and assumed simulation parameters. Keep those categories visible when comparing results.
 
+## Current candidate: Flight 47
+
+The latest candidate uses eight static residual TL terms fitted on Flight 47, after the fixed Flight 38 ellipsoid calibration. Flights 44–47 were off the terrace; hardware was unchanged. On the evaluation samples above 10 m, Flight 44 SD changes from 52.8 to 16.2 nT and Flight 45 from 14.5 to 13.0 nT, using identical processing and no evaluation-flight mean alignment.
+
+The [off-terrace results](clean-site.md) include the animation, complete comparisons, and processing details. The [calibration package](evidence/flight47-calibration-package.json) preserves the actual coefficients and reference convention. The fit uses Flight 47 alone, but the evaluation is retrospective and absolute field accuracy remains unverified.
+
 ## Static calibration from Flight 38
 
 The revised ellipsoid fit uses 5,300 globally disjoint SET/RESET pairs from Flight 38, with `2 <= t < 124.5 s` and 3D angular rate below 60 degrees/s. No additional filtering is used for this fit.
+
+The later site clarification identifies Flight 38 as props-off, roughly 2 m above the terrace. The external field's spatial uniformity was not demonstrated. This matters because the current residual fit still inherits that fixed baseline.
 
 For a raw vector in microtesla:
 
@@ -33,7 +41,7 @@ Source: [revised_calibration.py](../studies/interference_study/calibration_0038/
 
 The supplied figure shows four selected two-second intervals and their sample distributions after correction. The displayed standard deviations are about 23–25 nT. These describe the selected observations, rather than sustained flight accuracy or isolated sensor noise. The caption states that no extra smoothing or detrending was applied.
 
-## Exploratory TL residual fit
+## Earlier pooled TL residual fit
 
 The selected pooled candidate uses 16 reduced TL terms plus three current-direction terms after static calibration. Flights 41 and 42 supply the eligible source data. Leave-one-source-flight-out validation chooses the model and ridge value; the retained candidate uses ridge 1. Validation-band RMSE is about 36.5 nT for the baseline and 32.6 nT for the candidate.
 

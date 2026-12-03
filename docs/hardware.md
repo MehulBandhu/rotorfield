@@ -26,6 +26,8 @@ The short-flight study identifies an F450 platform. The flight-analysis records 
 
 The Flight 41–43 record states that the hardware was unchanged from Flights 37–39. It also records confirmed landings during Flight 41. These facts matter when interpreting changes between runs: the analysis should not invent a hardware revision to explain a better-looking signal.
 
+Flights 44–47 moved off the terrace, with the hardware unchanged. Flight 47 supplied the latest residual calibration, checked on Flights 44 and 45. Flights 48–49 returned to the terrace. Flight 38's static calibration was props-off at roughly 2 m clearance above the terrace; no building-height offset is added to the lidar readings. See the [latest results](clean-site.md).
+
 | Item | What is recorded |
 | --- | --- |
 | Aircraft | F450 platform; detailed build and parts list still to document |

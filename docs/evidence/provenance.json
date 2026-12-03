@@ -100,6 +100,71 @@
       "file": "docs/evidence/position-radius-calibration.json",
       "source": "studies/operational_gap_study/radius_calibration.json",
       "sha256": "e17abea74deeaf6958aab08bff6a1eda5225f5a19c9fd3ac9d4fac80074916cd"
+    },
+    {
+      "file": "docs/media/tl-calibration.mp4",
+      "source": "studies/interference_study/flights_0044_0047/tl_animation/explained_4k/tl-calibration-explained-4k.mp4",
+      "sha256": "30229847796aeb47c5b3b913ee4ab3f0bddd44176bca730d3bd6426ac91d5fd6"
+    },
+    {
+      "file": "docs/media/tl-calibration-poster.jpg",
+      "source": "studies/interference_study/flights_0044_0047/tl_animation/explained_4k/tl-calibration-poster-4k.jpg",
+      "sha256": "2dc483ed4bbac25b3d3b751c63e434118641453fb5b23d194ee97611593d86bc"
+    },
+    {
+      "file": "docs/figures/flight47-transfer.png",
+      "source": "studies/interference_study/flights_0044_0047/figures/heldout_high_sd.png",
+      "sha256": "26dc550c16299138323bef4deb53034c8de4eb9f7b843dab08b5c32a7a3255b5"
+    },
+    {
+      "file": "docs/figures/flight45-field-height.png",
+      "source": "studies/interference_study/flights_0044_0047/height_averages/flight_45_field_height.png",
+      "sha256": "e42c2fb23c8e3dd305de477226e1c0ac5670f23cee8fa723ac872c5c5c56f300"
+    },
+    {
+      "file": "docs/evidence/flight47-training-cv.csv",
+      "source": "studies/interference_study/flights_0044_0047/results/flight47_training_cv.csv",
+      "sha256": "65c5144c36f138ee38d0395259a3862b588710e30937cb374399131b72b38819"
+    },
+    {
+      "file": "docs/evidence/flight47-transfer-metrics.csv",
+      "source": "studies/interference_study/flights_0044_0047/results/transfer_metrics.csv",
+      "sha256": "9d35aea34415cd8a9aa259bfdf3877bbb63cdbeba6493672157d7913bf468607"
+    },
+    {
+      "file": "docs/evidence/flight47-heldout-metrics.csv",
+      "source": "studies/interference_study/flights_0044_0047/tl_animation/heldout_metrics.csv",
+      "sha256": "d23cc06a662d944931fbe5341806f293117d1c0285d5eae334cb493c08caa327"
+    },
+    {
+      "file": "docs/evidence/flight45-scalar-1s.csv",
+      "source": "studies/interference_study/flights_0044_0047/height_averages/flight_45_1s.csv",
+      "sha256": "07b03e749de8c9a9aaffab35e4072e76892cc77229983f48066c23543cbdfb64"
+    },
+    {
+      "file": "docs/evidence/flight45-scalar-5s.csv",
+      "source": "studies/interference_study/flights_0044_0047/height_averages/flight_45_5s.csv",
+      "sha256": "0eb15aa74f8efb469c732ecec32168ebb5487e0dc4ec24bb42f164778967d663"
+    },
+    {
+      "file": "docs/evidence/flight47-calibration-protocol.json",
+      "source": "studies/interference_study/flights_0044_0047/CALIBRATION_PROTOCOL.json",
+      "sha256": "0e9519811c5c519cb594bdbb86796ac24741e237e38f62dcfc1f3ab5ba130e1e"
+    },
+    {
+      "file": "docs/evidence/flight47-calibration-package.json",
+      "source": "studies/interference_study/flights_0044_0047/results/calibration_package.json",
+      "sha256": "32df6ec78c609a67f0d5a1c619d1d909c4cc9ba1dcebdcce5fc7e35ba1c803ee"
+    },
+    {
+      "file": "docs/evidence/flight47-animation-method.json",
+      "source": "studies/interference_study/flights_0044_0047/tl_animation/explained_4k/METHOD.json",
+      "sha256": "b94418de96f766696a84ead8a8ef6099c64b54c65de74ebd8822612077954b6f"
+    },
+    {
+      "file": "docs/evidence/flight-site-context.json",
+      "source": "studies/interference_study/TERRACE_CONTEXT_2026_12_03.json",
+      "sha256": "f529cfa3dab810bfe606e939cfab470b935cca574ba6ea01b68b0db3205fc3d9"
     }
   ],
   "attachments": [
@@ -138,6 +203,15 @@
       "original_filename": "D_all_flights_survey_final.MP4",
       "frame_time_s": 24,
       "sha256": "5efa4e9996d3ee1b831a09b03e28a032c50746708df3259d8060da37e5e8d421"
+    }
+  ],
+  "derived": [
+    {
+      "file": "docs/media/tl-calibration-preview.gif",
+      "source": "docs/media/tl-calibration.mp4",
+      "source_sha256": "30229847796aeb47c5b3b913ee4ab3f0bddd44176bca730d3bd6426ac91d5fd6",
+      "sha256": "d148c697b54de51cde9d79c687bb421fc20ff6ea9fde37547e832d66b8aeab4c",
+      "processing": "Full 12 s clip; 10 fps, 960 x 540, 160-colour palette, Bayer dithering; no crop, content changes, or added overlays."
     }
   ]
 }

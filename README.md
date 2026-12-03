@@ -10,7 +10,24 @@ The work brings together Geological Survey of India (GSI) maps, simulations, a p
 
 Satellite imagery, terrain, and magnetic field: three views used to introduce the mapping work. The satellite credit is retained in the image.
 
-**Read through:** [Hardware and terrace survey](#hardware-and-terrace-survey) · [GSI maps](#the-gsi-map) · [Simulation](#a-simulated-run-in-motion) · [Calibration](#calibration-and-parameters) · [Flights](#real-flight-recordings)
+**Read through:** [Latest results](#latest-off-terrace-flights--3-december-2026) · [Hardware and terrace survey](#hardware-and-terrace-survey) · [GSI maps](#the-gsi-map) · [Simulation](#a-simulated-run-in-motion) · [Calibration](#calibration-and-parameters)
+
+## Latest off-terrace flights — 3 December 2026
+
+Flights 44–47 moved the tests off the terrace, with the hardware unchanged. I fitted an eight-term residual Tolles–Lawson correction on Flight 47, keeping the Flight 38 static calibration fixed, then checked it on Flights 44 and 45 without refitting or aligning their means.
+
+| Evaluation flight | Static baseline SD | With the Flight 47 correction |
+| --- | --- | --- |
+| Flight 44 | 52.8 nT | **16.2 nT** |
+| Flight 45 | 14.5 nT | **13.0 nT** |
+
+These comparisons use the same powered samples above 10 m, with the same offline 8 Hz filtering. They show reduced within-flight scatter, not independently measured absolute accuracy. The recordings had already been examined, so this is a retrospective transfer check.
+
+[![Animation of the TL fitting objective and coefficient stability](docs/media/tl-calibration-preview.gif)](docs/media/tl-calibration.mp4)
+
+[Watch the 12-second calibration animation in 4K](docs/media/tl-calibration.mp4). The surface shows a two-dimensional slice through the fitting cost; the points on the right are 160 conditional bootstrap refits. The gold search paths are an illustrative replay—the coefficients were fitted by ridge regression.
+
+[Results, field traces, and methods](docs/clean-site.md). Earlier terrace experiments remain below and in the journey.
 
 ## Hardware and terrace survey
 
@@ -86,7 +103,7 @@ There are several different kinds of parameter here. A fitted sensor offset, a m
 | Parameter group | Where it comes from | How it is checked |
 | --- | --- | --- |
 | Static sensor offset and shape matrix | 5,300 paired samples from Flight 38 | Blocked time validation, orientation splits, and transfer to other recordings |
-| TL residual and current terms | Eligible portions of Flights 41 and 42 | Source-flight validation; Flights 37 and 43 excluded from fitting |
+| Current eight-term TL residual | Eligible portions of Flight 47 | Source-only validation; transfer checked on Flights 44 and 45 |
 | Map-fill error scales and correlations | Six separate development patches | Geographic residual checks; navigation validation remains separate |
 | Neural checkpoint | Validation loss | Geographic test data do not choose the checkpoint |
 | Sensor noise, IMU residuals, and some priors | A mixture of recordings, specifications, and explicit engineering scenarios | Sensitivity studies; assumptions stay labelled |
@@ -95,13 +112,22 @@ There are several different kinds of parameter here. A fitted sensor offset, a m
 
 The static calibration is frozen before applying it to Flights 37 and 39. It changes the field traces substantially, but remaining variation and mean shifts require investigation. The green Flight 39 interval is a descriptive plateau, not a motion-qualified quiet measurement. The calibration retains the nominal overall gain; it does not establish absolute field accuracy.
 
-The [calibration record](docs/calibration.md) includes the actual offset vector, matrix, validation results, and links to the saved model and parameter tables.
+The [calibration record](docs/calibration.md) includes the current Flight 47 candidate, earlier fits, offset vector, matrix, and validation results.
 
 ## Real flight recordings
+
+![Flight 45 corrected scalar field averages and measured lidar clearance](docs/figures/flight45-field-height.png)
+
+Flight 45 at the off-terrace site. The field is corrected sample by sample with the frozen Flight 47 residual model, then averaged into non-overlapping 1 s and 5 s bins. Blue bars show within-bin sample SD; they are not accuracy bounds. The lower panel keeps the measured lidar clearance visible. This native-scalar averaging differs from the 8 Hz convention in the transfer table above.
+
+<details>
+<summary>Earlier terrace recording: Flight 43</summary>
 
 ![Flight 43 magnetic readings, showing native samples and half-second averages](docs/figures/flight43-measurements.png)
 
 Flight 43, about 60–82 seconds into the recording. Grey shows individual readings after the fixed Flight 38 static calibration; orange shows non-overlapping half-second means. The segment was selected by height and duration, without looking for low magnetic scatter. Averaging reduces the rapid variation but leaves the slower change. This is a measured flight signal, not a navigation result or an isolated sensor-noise measurement.
+
+</details>
 
 The aircraft has flown and collected data. Reliable navigation using magnetic measurements has **not** been demonstrated in flight.
 
@@ -111,7 +137,7 @@ The [hardware record](docs/hardware.md) includes the aircraft and PPM board phot
 
 **More readings did not automatically mean a better sensor.** In the timing studies, higher sample rates came with higher assumed noise. The result depended on that tradeoff, the map, and the motion estimates. There is no measured device winner.
 
-**A more complex calibration could transfer badly.** The full TL model fitted on Flight 37 increased observed scatter on other flights. A later residual model fitted on Flights 41 and 42 gave smaller changes: on Flight 43, standard deviation went from 69.5 to 62.2 nT; on Flight 37, from 99.4 to 98.1 nT. Lower scatter alone does not establish a more accurate field measurement.
+**Calibration has to transfer.** The earlier full TL model fitted on Flight 37 increased scatter on other flights. A pooled Flight 41/42 residual made modest improvements. The newer, simpler eight-term Flight 47 residual reduced scatter on both off-terrace evaluation flights. Keeping those comparisons together makes the change in approach visible.
 
 <details>
 <summary>Compare the unsuccessful full TL transfer with the pooled residual candidate</summary>
@@ -136,6 +162,7 @@ studies/     Research source grouped by experiment
 
 | Read | What it contains |
 | --- | --- |
+| [Latest off-terrace results](docs/clean-site.md) | Flight 47 calibration, transfer checks, and the new animation |
 | [The experiment journey](docs/journey.md) | The questions, failed approaches, and evidence behind the current direction |
 | [Hardware](docs/hardware.md) | PPM board, terrace measurements, and the aircraft setup |
 | [Calibration](docs/calibration.md) | Fitted parameters, validation, and simulation assumptions |
@@ -146,7 +173,7 @@ studies/     Research source grouped by experiment
 
 ## Next
 
-Add the paired PPM and drone readings, the terrace survey procedure, and the setup changes between flights. Then test the frozen calibration on a fresh recording with an independent field reference. Keep the unsuccessful runs alongside the improvements.
+Add a prospective test of the frozen Flight 47 calibration with an independent field reference, alongside the paired PPM/drone readings and the terrace survey procedure. Keep the unsuccessful runs alongside the improvements.
 
 The research source is grouped under `studies/`; `docs/` holds the story and selected evidence. Raw logs, survey snapshots, model checkpoints, and bulk generated outputs stay local by default; selected figures and summary tables are under `docs/`.
 
