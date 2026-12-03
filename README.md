@@ -14,7 +14,15 @@ Satellite imagery, terrain, and magnetic field: three views used to introduce th
 
 ## Latest off-terrace flights — 3 December 2026
 
-Flights 44–47 moved the tests off the terrace, with the hardware unchanged. I fitted an eight-term residual Tolles–Lawson correction on Flight 47, keeping the Flight 38 static calibration fixed, then checked it on Flights 44 and 45 without refitting or aligning their means.
+Flights 44–47 moved the tests off the terrace. I fitted an eight-term residual Tolles–Lawson correction on Flight 47, keeping the Flight 38 static calibration fixed, then checked it on Flights 44 and 45 without refitting or aligning their means.
+
+![Two-kilometre square map showing four flight sites and their selected high-altitude corrected field averages](docs/figures/flight44-47-site-map.png)
+
+One marker per site, positioned by GPS. The labels give the average corrected field in the highest stable two-second window for Flights 44, 45, and 47. Flight 46 uses its highest candidate, marked with a diamond because the aircraft was moving. Red is higher field; blue is lower. The full-square colour fill estimates between and beyond these four averages, collected at different heights. [Values and method](docs/clean-site.md#four-locations-with-gps).
+
+![Four flight comparisons showing raw readings, static-plus-TL corrected readings, and their distributions at the selected altitude](docs/figures/flight44-47-high-altitude.png)
+
+Each flight has raw readings above and static-plus-TL corrected readings below, with distributions on the right. The axes retain the actual field values; each row has its own scale. Flight 46 shows its highest candidate, which failed the motion screen. The blue readings include both calibration steps, so this raw-to-corrected change is not the effect of TL alone.
 
 | Evaluation flight | Static baseline SD | With the Flight 47 correction |
 | --- | --- | --- |
@@ -162,7 +170,7 @@ studies/     Research source grouped by experiment
 
 | Read | What it contains |
 | --- | --- |
-| [Latest off-terrace results](docs/clean-site.md) | Flight 47 calibration, transfer checks, and the new animation |
+| [Latest off-terrace results](docs/clean-site.md) | Four GPS locations, field averages at the highest usable altitude, calibration, and animation |
 | [The experiment journey](docs/journey.md) | The questions, failed approaches, and evidence behind the current direction |
 | [Hardware](docs/hardware.md) | PPM board, terrace measurements, and the aircraft setup |
 | [Calibration](docs/calibration.md) | Fitted parameters, validation, and simulation assumptions |

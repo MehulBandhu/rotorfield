@@ -1,5 +1,5 @@
 {
-  "description": "Unchanged copies of selected survey figures, simulation media, flight plots, summary tables, and fitted parameters. Paths are relative to the repository root.",
+  "description": "Selected unchanged survey figures, media, tables, and parameters, plus derived site-map and altitude-comparison figures. Paths are relative to the repository root.",
   "files": [
     {
       "file": "docs/figures/flight43-measurements.png",
@@ -112,11 +112,6 @@
       "sha256": "2dc483ed4bbac25b3d3b751c63e434118641453fb5b23d194ee97611593d86bc"
     },
     {
-      "file": "docs/figures/flight47-transfer.png",
-      "source": "studies/interference_study/flights_0044_0047/figures/heldout_high_sd.png",
-      "sha256": "26dc550c16299138323bef4deb53034c8de4eb9f7b843dab08b5c32a7a3255b5"
-    },
-    {
       "file": "docs/figures/flight45-field-height.png",
       "source": "studies/interference_study/flights_0044_0047/height_averages/flight_45_field_height.png",
       "sha256": "e42c2fb23c8e3dd305de477226e1c0ac5670f23cee8fa723ac872c5c5c56f300"
@@ -212,6 +207,181 @@
       "source_sha256": "30229847796aeb47c5b3b913ee4ab3f0bddd44176bca730d3bd6426ac91d5fd6",
       "sha256": "d148c697b54de51cde9d79c687bb421fc20ff6ea9fde37547e832d66b8aeab4c",
       "processing": "Full 12 s clip; 10 fps, 960 x 540, 160-colour palette, Bayer dithering; no crop, content changes, or added overlays."
+    },
+    {
+      "file": "docs/evidence/flight44-47-sites.csv",
+      "sha256": "97749c1e291e24e69548ac46c7cc62498d5223e296ed8b5021223ba75f91f8ed",
+      "sources": [
+        {
+          "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_44_2s_windows.csv",
+          "sha256": "d6436ada62792108bf0a0493ae92ddf3f31fbc40902ddeab6b53f84dc7e4b5fc"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_44_native_gps_field.csv",
+          "sha256": "3aba266b7dd99fc4b59361ec7033ac4358b21094a9eb7e8e3e4ed68eaecf7c3c"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_45_2s_windows.csv",
+          "sha256": "d205e93accec85d576a62b0d0f6f37199d26399ad599f68a18e8942491a574b1"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_45_native_gps_field.csv",
+          "sha256": "70d27cd9009c11984f7856e61ca9b413bbb61a1f756c3321b341d85fff1a9b90"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_46_2s_windows.csv",
+          "sha256": "9b158cd8b3b71cb4ca5bb933d9ae58ca617f49ef0c148126a5a8f3ca0050f607"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_46_native_gps_field.csv",
+          "sha256": "57f042766fad30dc79f5c6a69b25780cce8333129fa230d2185b730fdadaae87"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_47_2s_windows.csv",
+          "sha256": "7af909e13a26eb785dcd1f708d87a82166a7c3c01149b0b20e200aa6faf0135e"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_47_native_gps_field.csv",
+          "sha256": "d0f820bea66df81e9d1822e9b02786206d15076383defb20ad9720069862f0df"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/height_comparison_all/PROTOCOL.json",
+          "sha256": "2e2bea2754dc14c89f4144ad707097529c2a1c600477a62f43a23dd258c5fb40"
+        }
+      ],
+      "processing": "Highest 2s window passing the existing relaxed telemetry screen, ordered by window median height then earliest start time. Native samples use start <= t < end. No selection on magnetic maximum or scatter. Flight46 has no passing window; its highest screened candidate (80\u201382s) is included as a moving-interval reading in both figures, explicitly marked as failing the GPS-speed gate."
+    },
+    {
+      "file": "docs/evidence/flight44-47-high-altitude-samples.csv",
+      "sha256": "2469281963378a3e777ce3cc8e45f4e12b89c63de0a44b13db41fac9ba639f73",
+      "sources": [
+        {
+          "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_44_2s_windows.csv",
+          "sha256": "d6436ada62792108bf0a0493ae92ddf3f31fbc40902ddeab6b53f84dc7e4b5fc"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_44_native_gps_field.csv",
+          "sha256": "3aba266b7dd99fc4b59361ec7033ac4358b21094a9eb7e8e3e4ed68eaecf7c3c"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_45_2s_windows.csv",
+          "sha256": "d205e93accec85d576a62b0d0f6f37199d26399ad599f68a18e8942491a574b1"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_45_native_gps_field.csv",
+          "sha256": "70d27cd9009c11984f7856e61ca9b413bbb61a1f756c3321b341d85fff1a9b90"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_46_2s_windows.csv",
+          "sha256": "9b158cd8b3b71cb4ca5bb933d9ae58ca617f49ef0c148126a5a8f3ca0050f607"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_46_native_gps_field.csv",
+          "sha256": "57f042766fad30dc79f5c6a69b25780cce8333129fa230d2185b730fdadaae87"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_47_2s_windows.csv",
+          "sha256": "7af909e13a26eb785dcd1f708d87a82166a7c3c01149b0b20e200aa6faf0135e"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_47_native_gps_field.csv",
+          "sha256": "d0f820bea66df81e9d1822e9b02786206d15076383defb20ad9720069862f0df"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/height_comparison_all/PROTOCOL.json",
+          "sha256": "2e2bea2754dc14c89f4144ad707097529c2a1c600477a62f43a23dd258c5fb40"
+        }
+      ],
+      "processing": "Highest 2s window passing the existing relaxed telemetry screen, ordered by window median height then earliest start time. Native samples use start <= t < end. No selection on magnetic maximum or scatter. Flight46 has no passing window; its highest screened candidate (80\u201382s) is included as a moving-interval reading in both figures, explicitly marked as failing the GPS-speed gate."
+    },
+    {
+      "file": "docs/evidence/flight44-47-gps-method.json",
+      "sha256": "9b445afb35013e036fc87218f212d8860e4f415bde1e91505feb808201f24039",
+      "sources": [
+        {
+          "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_44_2s_windows.csv",
+          "sha256": "d6436ada62792108bf0a0493ae92ddf3f31fbc40902ddeab6b53f84dc7e4b5fc"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_44_native_gps_field.csv",
+          "sha256": "3aba266b7dd99fc4b59361ec7033ac4358b21094a9eb7e8e3e4ed68eaecf7c3c"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_45_2s_windows.csv",
+          "sha256": "d205e93accec85d576a62b0d0f6f37199d26399ad599f68a18e8942491a574b1"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_45_native_gps_field.csv",
+          "sha256": "70d27cd9009c11984f7856e61ca9b413bbb61a1f756c3321b341d85fff1a9b90"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_46_2s_windows.csv",
+          "sha256": "9b158cd8b3b71cb4ca5bb933d9ae58ca617f49ef0c148126a5a8f3ca0050f607"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_46_native_gps_field.csv",
+          "sha256": "57f042766fad30dc79f5c6a69b25780cce8333129fa230d2185b730fdadaae87"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_47_2s_windows.csv",
+          "sha256": "7af909e13a26eb785dcd1f708d87a82166a7c3c01149b0b20e200aa6faf0135e"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_47_native_gps_field.csv",
+          "sha256": "d0f820bea66df81e9d1822e9b02786206d15076383defb20ad9720069862f0df"
+        },
+        {
+          "path": "studies/interference_study/flights_0044_0047/height_comparison_all/PROTOCOL.json",
+          "sha256": "2e2bea2754dc14c89f4144ad707097529c2a1c600477a62f43a23dd258c5fb40"
+        }
+      ],
+      "processing": "Selection, motion-screen limits, plotting method, and original source hashes."
+    },
+    {
+      "file": "docs/figures/flight44-47-site-map.png",
+      "sha256": "54bed4f946a5cd1b6801362ad67bc842a02dd54e68fffd1079d5a2c6774ed4e1",
+      "sources": [
+        {
+          "path": "docs/evidence/flight44-47-sites.csv",
+          "sha256": "97749c1e291e24e69548ac46c7cc62498d5223e296ed8b5021223ba75f91f8ed"
+        },
+        {
+          "path": "docs/evidence/flight44-47-high-altitude-samples.csv",
+          "sha256": "2469281963378a3e777ce3cc8e45f4e12b89c63de0a44b13db41fac9ba639f73"
+        },
+        {
+          "path": "docs/evidence/flight44-47-gps-method.json",
+          "sha256": "9b445afb35013e036fc87218f212d8860e4f415bde1e91505feb808201f24039"
+        },
+        {
+          "path": "studies/investor_visuals/build_gps_maps.py",
+          "sha256": "dce186da97454c9928778bc4a23d17bb9f6476f61682e000521c8c1ea4898b68"
+        }
+      ],
+      "processing": "2 km square GPS overview; full-square red-blue inverse-distance estimate from four selected high-altitude means. Flight46 is explicitly marked as a moving interval that failed the speed gate."
+    },
+    {
+      "file": "docs/figures/flight44-47-high-altitude.png",
+      "sha256": "0bf962f09934f901d472e874d51d2755792d898d11f357b7b51d302c8a45ab18",
+      "sources": [
+        {
+          "path": "docs/evidence/flight44-47-sites.csv",
+          "sha256": "97749c1e291e24e69548ac46c7cc62498d5223e296ed8b5021223ba75f91f8ed"
+        },
+        {
+          "path": "docs/evidence/flight44-47-high-altitude-samples.csv",
+          "sha256": "2469281963378a3e777ce3cc8e45f4e12b89c63de0a44b13db41fac9ba639f73"
+        },
+        {
+          "path": "docs/evidence/flight44-47-gps-method.json",
+          "sha256": "9b445afb35013e036fc87218f212d8860e4f415bde1e91505feb808201f24039"
+        },
+        {
+          "path": "studies/investor_visuals/build_gps_maps.py",
+          "sha256": "dce186da97454c9928778bc4a23d17bb9f6476f61682e000521c8c1ea4898b68"
+        }
+      ],
+      "processing": "Four raw/static+TL native trace comparisons and ten-bin distributions, including the failed-screen Flight46 diagnostic."
     }
   ]
 }

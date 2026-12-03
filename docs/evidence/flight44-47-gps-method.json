@@ -1,0 +1,67 @@
+{
+  "flights": [
+    44,
+    45,
+    46,
+    47
+  ],
+  "selection": "Highest 2s window passing the existing relaxed telemetry screen, ordered by window median height then earliest start time. Native samples use start <= t < end. No selection on magnetic maximum or scatter. Flight46 has no passing window; its highest screened candidate (80\u201382s) is included as a moving-interval reading in both figures, explicitly marked as failing the GPS-speed gate.",
+  "screen": {
+    "window_s": 2,
+    "min_native_pairs": 65,
+    "min_median_height_m": 0.5,
+    "min_range_valid_fraction": 0.9,
+    "armed": true,
+    "min_discharge_a": 12,
+    "gyro_rms_deg_s": 20,
+    "roll_sd_deg": 2.5,
+    "pitch_sd_deg": 2.5,
+    "yaw_sd_deg": 3,
+    "current_sd_a": 0.8,
+    "height_p90_p10_m": 0.2,
+    "gps_speed_m_s": 0.35
+  },
+  "raw": "raw_total_nt: 1000 times the norm of the uncalibrated bx_ut/by_ut/bz_ut native SET/RESET pair.",
+  "corrected": "native_corrected_total_nt: frozen Flight38 static ellipsoid plus eight-term residual TL47 applied per native pair. Flight47 supplied the residual calibration. Both static and TL correction are included in the blue trace.",
+  "map": "One point per flight at the median GPS coordinates of the displayed 2s window. 2 x 2 km square in UTM43N centred on the bounding-box midpoint of the four sites. All four TL means supply a full-square inverse-distance-squared estimate, softened by 1m. Flight46 is a diamond to distinguish its moving-interval measurement; the other three are circles for passing windows. Dashed outline joins the four supporting sites; the fill outside it is extrapolation. Shared absolute nT red-blue scale, blue low and red high.",
+  "comparisons": "Four flight groups. Uncalibrated raw and static+TL scalar traces use separate labelled absolute-field axes, with all native samples shown, no smoothing and no mean alignment. Each trace has a matching distribution at the right. The fourth flight46 group is the highest candidate, explicitly labelled as failing the GPS-speed gate; no stable average is claimed.",
+  "limits": "Only four site averages, at different heights and times. Flight46 is a moving-interval measurement that fails the speed gate; the other three pass the existing relaxed motion screen. The background is an illustrative spatial estimate, not a regional ground magnetic survey or a validated prediction. GPS uncertainty is metre-class. No prospective independent accuracy reference. Same hardware confirmed for44,45,47; equality assumed for46 in the original diagnostic.",
+  "sources": [
+    {
+      "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_44_2s_windows.csv",
+      "sha256": "d6436ada62792108bf0a0493ae92ddf3f31fbc40902ddeab6b53f84dc7e4b5fc"
+    },
+    {
+      "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_44_native_gps_field.csv",
+      "sha256": "3aba266b7dd99fc4b59361ec7033ac4358b21094a9eb7e8e3e4ed68eaecf7c3c"
+    },
+    {
+      "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_45_2s_windows.csv",
+      "sha256": "d205e93accec85d576a62b0d0f6f37199d26399ad599f68a18e8942491a574b1"
+    },
+    {
+      "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_45_native_gps_field.csv",
+      "sha256": "70d27cd9009c11984f7856e61ca9b413bbb61a1f756c3321b341d85fff1a9b90"
+    },
+    {
+      "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_46_2s_windows.csv",
+      "sha256": "9b158cd8b3b71cb4ca5bb933d9ae58ca617f49ef0c148126a5a8f3ca0050f607"
+    },
+    {
+      "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_46_native_gps_field.csv",
+      "sha256": "57f042766fad30dc79f5c6a69b25780cce8333129fa230d2185b730fdadaae87"
+    },
+    {
+      "path": "studies/interference_study/flights_0044_0047/height_comparison_all/flight_47_2s_windows.csv",
+      "sha256": "7af909e13a26eb785dcd1f708d87a82166a7c3c01149b0b20e200aa6faf0135e"
+    },
+    {
+      "path": "studies/interference_study/flights_0044_0047/gps_diagnostic/flight_47_native_gps_field.csv",
+      "sha256": "d0f820bea66df81e9d1822e9b02786206d15076383defb20ad9720069862f0df"
+    },
+    {
+      "path": "studies/interference_study/flights_0044_0047/height_comparison_all/PROTOCOL.json",
+      "sha256": "2e2bea2754dc14c89f4144ad707097529c2a1c600477a62f43a23dd258c5fb40"
+    }
+  ]
+}

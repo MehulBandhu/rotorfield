@@ -14,6 +14,16 @@ python3 -m json.tool docs/evidence/provenance.json
 
 The manifest identifies the selected copies. It does not independently validate the measurements, fits, or claims.
 
+## Rebuild the site map and altitude comparisons
+
+These two figures use the published [site summaries](evidence/flight44-47-sites.csv) and [selected native samples](evidence/flight44-47-high-altitude-samples.csv). With NumPy, pandas, SciPy, Matplotlib, and pyproj available, run from the repository root:
+
+```sh
+python studies/investor_visuals/build_gps_maps.py
+```
+
+This rebuilds the 2 km site overview and the four raw/calibrated comparisons. Recomputing the window selection and calibration still needs the excluded original inputs. The [method record](evidence/flight44-47-gps-method.json) preserves the screen limits, source hashes, and Flight 46's moving-interval exception.
+
 ## Study inputs and environments
 
 | Study | Additional inputs needed |
