@@ -45,6 +45,14 @@ I designed the PCB for a proton precession magnetometer (PPM) and used the PPM t
 
 The multirotor test setup. The boom and wiring are visible; the flight-analysis records use an MMC5983MA magnetometer. The PPM terrace measurements are a separate set of observations.
 
+![PPM-Lite Rev A board I designed](docs/figures/ppm-board.jpg)
+
+The PPM-Lite Rev A board I designed for the instrument.
+
+![The complete PPM, with its sensor assembly and control box](docs/figures/ppm-complete.jpg)
+
+The complete PPM, with the sensor assembly and control box.
+
 ![The PCB I designed for the proton precession magnetometer, under red lighting](docs/figures/ppm-pcb.jpg)
 
 PCB I designed for the PPM, photographed under red lighting.

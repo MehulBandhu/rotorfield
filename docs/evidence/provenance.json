@@ -198,6 +198,16 @@
       "original_filename": "D_all_flights_survey_final.MP4",
       "frame_time_s": 24,
       "sha256": "5efa4e9996d3ee1b831a09b03e28a032c50746708df3259d8060da37e5e8d421"
+    },
+    {
+      "file": "docs/figures/ppm-board.jpg",
+      "original_filename": "311B7686-EF8D-4CD0-95B8-EDD1469B8610.JPG",
+      "sha256": "1edab56a5f31d83b597fc4cda80e1860e9b71ef8ed0461280ea479abe641f3f7"
+    },
+    {
+      "file": "docs/figures/ppm-complete.jpg",
+      "original_filename": "IMG_4517.jpeg",
+      "sha256": "919575a94a9d0ecdc9a0c33ce0fc0f6011ba8777e0eac8abfa64010f8b588a56"
     }
   ],
   "derived": [

@@ -22,6 +22,8 @@ The following supplied files are included unchanged. The original filenames and 
 | --- | --- | --- |
 | [drone-setup.jpg](drone-setup.jpg) | IMG_4886.jpeg | Multirotor setup with boom and wiring visible |
 | [ppm-pcb.jpg](ppm-pcb.jpg) | IMG_4676.jpeg | PCB designed for the PPM, under red lighting |
+| [ppm-board.jpg](ppm-board.jpg) | 311B7686-EF8D-4CD0-95B8-EDD1469B8610.JPG | PPM-Lite Rev A board designed for the instrument |
+| [ppm-complete.jpg](ppm-complete.jpg) | IMG_4517.jpeg | Complete PPM with sensor assembly and control box |
 | [terrace-ppm-route.png](terrace-ppm-route.png) | IMG_4712.PNG | PPM terrace map with numbered path and metre axes |
 | [same-ground-three-ways.png](same-ground-three-ways.png) | 03_same_ground_three_ways.PNG | Satellite, terrain, and magnetic-map presentation; satellite credit retained |
 | [flight37-selected-intervals.png](flight37-selected-intervals.png) | IMG_4873.PNG | Selected Flight 37 samples and empirical distributions |

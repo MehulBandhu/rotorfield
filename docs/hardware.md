@@ -4,9 +4,17 @@
 
 I designed the PCB for a proton precession magnetometer (PPM) and used the PPM for a magnetic survey on the terrace.
 
+![PPM-Lite Rev A PCB](figures/ppm-board.jpg)
+
+PPM-Lite Rev A, the board I designed for the instrument.
+
+![Complete PPM with sensor assembly and control box](figures/ppm-complete.jpg)
+
+The complete PPM, with the sensor assembly and control box.
+
 ![PPM PCB photographed under red lighting](figures/ppm-pcb.jpg)
 
-The board I designed for the PPM. This photograph records the build; a well-lit component view can be added later.
+The PPM board under red lighting during the build.
 
 ## Terrace measurements
 
