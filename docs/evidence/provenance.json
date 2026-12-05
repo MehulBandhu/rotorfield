@@ -208,6 +208,16 @@
       "file": "docs/figures/ppm-complete.jpg",
       "original_filename": "IMG_4517.jpeg",
       "sha256": "919575a94a9d0ecdc9a0c33ce0fc0f6011ba8777e0eac8abfa64010f8b588a56"
+    },
+    {
+      "file": "docs/media/how-it-works.mp4",
+      "original_filename": "how_it_works.MP4",
+      "sha256": "87ce9b7f95665c89a891322dc379a4973d91873d72bd75e69e6369b7115719c1"
+    },
+    {
+      "file": "docs/media/lost-start.mp4",
+      "original_filename": "C_lost_start_v2.MP4",
+      "sha256": "ad920b7d3d67de65fca5b3ab6ae844500df7688a708d3718a62134bf1785c532"
     }
   ],
   "derived": [
@@ -392,6 +402,20 @@
         }
       ],
       "processing": "Four raw/static+TL native trace comparisons and ten-bin distributions, including the failed-screen Flight46 diagnostic."
+    },
+    {
+      "file": "docs/media/how-it-works-preview.gif",
+      "source": "docs/media/how-it-works.mp4",
+      "source_sha256": "87ce9b7f95665c89a891322dc379a4973d91873d72bd75e69e6369b7115719c1",
+      "sha256": "d79dcd10ea6faabb9df41c2bc1e7a0868f02bc31702246a7dc6b02f05da954a6",
+      "processing": "Full 40 s clip; 4 fps, 720 x 405, 128-colour palette, no dithering. No crop, content edits, added overlays, or playback-speed change."
+    },
+    {
+      "file": "docs/media/lost-start-preview.gif",
+      "source": "docs/media/lost-start.mp4",
+      "source_sha256": "ad920b7d3d67de65fca5b3ab6ae844500df7688a708d3718a62134bf1785c532",
+      "sha256": "cfd0f02bfee21d98df7141895ed851d3e8db5d795a37975093fcfd91b3886f9c",
+      "processing": "Full 30 s clip; 6 fps, 800 x 450, 128-colour palette, no dithering. No crop, content edits, added overlays, or playback-speed change."
     }
   ]
 }

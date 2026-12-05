@@ -1,4 +1,26 @@
-# Calibration and simulation videos
+# Animations
+
+## How magnetic matching works
+
+[![Magnetic matching explained over real survey data](how-it-works-preview.gif)](how-it-works.mp4)
+
+[Full video](how-it-works.mp4), 40 seconds, 1920 × 1080 at 30 fps. Supplied as `how_it_works.MP4`, included unchanged. The preview shows the full clip at reduced resolution and frame rate.
+
+The animation moves from satellite imagery to a magnetic-field surface, then follows a simulated aircraft collecting a sequence of readings. Candidate places narrow as more of the pattern is available. Its overlay identifies real survey data and a simulated flight. Surface height shows magnetic field strength, not terrain elevation. The satellite credit is retained in the original clip.
+
+The displayed “places that fit” percentage illustrates search narrowing. It is not a measured flight accuracy or a calibrated probability of a correct fix. This clip explains the idea; it does not establish an operating envelope.
+
+## Finding position after a lost start
+
+[![Three simulated lost-start searches and tracking replays](lost-start-preview.gif)](lost-start.mp4)
+
+[Full video](lost-start.mp4), 30 seconds, 1920 × 1080 at 30 fps. Supplied as `C_lost_start_v2.MP4`, included unchanged. The preview retains the full clip.
+
+Three simulated flights on the GSI Block-8 magnetic map begin with large position errors. The overview and close-up show true position, dead reckoning, the magnetic estimate, and the search probability per 200 m cell. The lower panels show search/tracking events and position error against simulated time. The overlay labels the reference height as 80 m above ground. Playback is compressed relative to the minutes shown on the plot.
+
+These are selected simulation replays, not measured flights or a closed-loop return demonstration. The run IDs, full configuration, and scoring tables were not supplied with these clips. The displayed errors describe the selected replays; they are not a new aggregate performance result or evidence that the proposed aircraft sensor has achieved that accuracy.
+
+Both original files and derived GIF hashes are recorded in the [evidence manifest](../evidence/provenance.json).
 
 ## Flight 47 calibration
 
