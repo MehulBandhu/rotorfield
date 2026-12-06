@@ -1,4 +1,3 @@
-"""Export source provenance, route/tuning/rotation checks and particle sensitivity."""
 import sys,json,hashlib,platform
 import study as s
 with s.np.load(s.ROOT/'results/prepared.npz') as ar:data={k:ar[k] for k in ar.files}

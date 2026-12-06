@@ -1,10 +1,7 @@
-"""Unchanged fillet/length helpers from the earlier presentation route.py."""
 import numpy as np
 FILLET_KM=.3
 
 def fillet_path(v, R=FILLET_KM, step=0.005):
-    """Straight legs through vertices v (n x 2, km) with circular arcs of radius R at the
-    corners. Returns x, y and cumulative length, sampled about every `step` km."""
     v = np.asarray(v, float)
     pts = [v[0]]
     for i in range(1, len(v) - 1):

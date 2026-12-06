@@ -1,4 +1,3 @@
-"""Extend cloud-size checks to 20 paired missions; no favorable count selection."""
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1');os.environ.setdefault('OMP_NUM_THREADS','1')
 import json,hashlib

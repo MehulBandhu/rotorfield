@@ -1,4 +1,3 @@
-"""Post-test diagnostic only: never refits the navigation covariance."""
 import json
 import numpy as np,pandas as pd
 import matplotlib

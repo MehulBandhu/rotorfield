@@ -1,4 +1,3 @@
-"""Freeze inputs and route sampling before observing any navigation outcomes."""
 from pathlib import Path
 import hashlib, json
 import numpy as np
@@ -29,7 +28,6 @@ def noise_fit(flight, start, end):
                 ou_sigma_nt=np.sqrt(variance).tolist(), ou_tau_s=[5.,60.])
 
 def path(length, theta, phase, bend, step=5.):
-    """Smooth bent paths of exactly the requested arc length; no preferred map direction."""
     s = np.linspace(0,length,int(np.ceil(length/step))+1)
     angle = theta + bend*np.sin(2*np.pi*s/max(length,1)+phase)
     ds = np.diff(s)

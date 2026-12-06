@@ -1,4 +1,3 @@
-"""Powered-flight TL feasibility, training-only selection, and cross-flight transfer."""
 from pathlib import Path
 import hashlib,json,itertools,zipfile
 import numpy as np

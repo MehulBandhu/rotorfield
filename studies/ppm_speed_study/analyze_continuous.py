@@ -1,4 +1,3 @@
-"""Summaries and figures for the frozen continuous-navigation evaluation."""
 import os
 os.environ.setdefault('MPLCONFIGDIR','/private/tmp/ppm_mpl')
 from pathlib import Path

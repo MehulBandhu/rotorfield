@@ -1,4 +1,3 @@
-"""Recompute headline tables independently from the saved checkpoint CSVs."""
 import json,csv,math,statistics
 from pathlib import Path
 import numpy as np

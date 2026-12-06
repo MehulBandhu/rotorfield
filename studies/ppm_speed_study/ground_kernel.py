@@ -1,4 +1,3 @@
-"""Ground velocity propagation; inherited magnetic likelihood. No wind state."""
 import numpy as np
 from numba import njit
 from field_kernel import estimate,at_height,update

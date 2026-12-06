@@ -1,4 +1,3 @@
-"""Geometry and four-way data split for a prospective crossover experiment."""
 import os
 os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
 from pathlib import Path
@@ -42,7 +41,6 @@ def setup():
  (R/'DESIGN.json').write_text(json.dumps(design,indent=2));print(json.dumps(design,indent=2),flush=True)
 
 def final_geography():
- """Keep calibration unseen even by the previously trained small-gap network."""
  if (R/'data/navigation_windows.npz').exists():return
  d=split.load();z=d['z'];reg=d['region'];test=reg==split.TEST;cols=np.nonzero(test)[1];left=int(cols.min());calmask=test&(np.arange(z.shape[1])[None,:]<left+160);finalmask=test&(np.arange(z.shape[1])[None,:]>=left+210)
  cand=eligible(calmask);selected=[]

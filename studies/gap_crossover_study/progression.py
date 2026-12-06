@@ -1,4 +1,3 @@
-"""Many-point within-gap sensitivity, aligned to each actual entry, not final recovery."""
 from pathlib import Path
 import numpy as np,pandas as pd
 import matplotlib

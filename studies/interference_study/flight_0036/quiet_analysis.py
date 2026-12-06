@@ -1,4 +1,3 @@
-"""Quiet-window selection independent of magnetics; conditional heading normalization."""
 from pathlib import Path
 import json,base64
 import numpy as np

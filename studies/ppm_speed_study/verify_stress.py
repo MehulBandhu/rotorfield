@@ -1,4 +1,3 @@
-"""Independent arithmetic checks of final 100-trial tables, by the same author."""
 from pathlib import Path
 import csv,json,math,statistics
 

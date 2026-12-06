@@ -1,4 +1,3 @@
-"""Pre-test numerical exercise on calibration geography only."""
 import json,time
 import numpy as np,pandas as pd
 from design import R

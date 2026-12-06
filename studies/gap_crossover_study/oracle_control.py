@@ -1,4 +1,3 @@
-"""Exploratory oracle-mean control: isolate uncertainty effects from fill-value error."""
 import argparse,json,time,concurrent.futures,subprocess,os,hashlib,datetime
 import numpy as np,pandas as pd
 from design import R,CASES

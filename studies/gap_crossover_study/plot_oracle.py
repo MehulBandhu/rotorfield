@@ -1,4 +1,3 @@
-"""Display the predeclared exploratory oracle-mean diagnostic separately."""
 import numpy as np,pandas as pd
 from analyze import R,plt,COL,NAMES,save
 D=pd.read_csv(R/'mission_metrics.csv');O=pd.read_csv(R/'oracle_metrics.csv');O=O[O.particles.eq(16384)];ids=[0,3,6,13,16];labels=['Checker 0.8','Checker 3.2','Checker 8','Square 8','Corridor 8'];names=['full','empty','wide','oracle_mean'];colors=[COL['full'],COL['empty'],COL['wide'],'#7952a1'];rows=[]

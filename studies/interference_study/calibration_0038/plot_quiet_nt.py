@@ -1,4 +1,3 @@
-"""Individual native samples and empirical distributions in full nT units."""
 import json
 import numpy as np
 import pandas as pd

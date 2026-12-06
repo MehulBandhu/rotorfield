@@ -1,4 +1,3 @@
-"""Finalize only when all fixed evaluation and convergence runs are complete."""
 import os,time,subprocess
 from pathlib import Path
 P=Path(__file__).resolve().parent;R=P/'field_operation';env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MPLCONFIGDIR='/private/tmp/ppm_mpl');python='/Users/mehulbandhu/Projects/orca-magnav-drive/.venv/bin/python';reportpython='/Users/mehulbandhu/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3';last=None

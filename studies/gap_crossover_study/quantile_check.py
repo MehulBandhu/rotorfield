@@ -1,4 +1,3 @@
-"""Exact weighted order statistic to avoid sorting the full particle cloud each second."""
 import numpy as np,time,json
 from numba import njit
 from pathlib import Path

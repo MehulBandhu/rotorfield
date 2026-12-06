@@ -44,13 +44,13 @@ Source: [flight record](../studies/interference_study/flights_0041_0043/README.t
 
 Tolles–Lawson models describe orientation-dependent platform interference. The full model fitted on Flight 37 did not transfer well to the other recordings.
 
-![The full Flight 37 TL fit increases observed scatter on the other flights](figures/tl-transfer-failure.png)
+![The full Flight 37 TL fit increases observed scatter on the other flights](assets/tl-transfer-failure.png)
 
 Each pair compares the fixed static calibration with the full Flight 37 TL candidate on the same evaluation samples. The vertical axis is logarithmic. The large increase on Flight 42 is retained in the comparison.
 
 A later extension fitted residual corrections using combinations of source flights. A candidate trained on Flights 41 and 42 reduced observed scatter modestly on Flights 37 and 43, which were excluded from its fit.
 
-![The pooled residual candidate makes modest changes on Flights 37 and 43](figures/tl-pooled-transfer.png)
+![The pooled residual candidate makes modest changes on Flights 37 and 43](assets/tl-pooled-transfer.png)
 
 | Evaluation recording | Static baseline SD | Residual candidate SD | Mean shift from baseline |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ The mean shift matters: there is no independent field reference to decide whethe
 
 **Decision carried forward:** keep the static calibration as the working baseline. Treat the pooled residual fit as an exploratory candidate requiring a fresh test.
 
-Sources: [TL study](../studies/interference_study/airborne_tl_study/README.txt), [initial protocol](../studies/interference_study/airborne_tl_study/PROTOCOL.json), [public summary tables](figures/README.md).
+Sources: [TL study](../studies/interference_study/airborne_tl_study/README.txt), [initial protocol](../studies/interference_study/airborne_tl_study/PROTOCOL.json), [public summary tables](assets/README.md).
 
 ## 6. Moving the flights off the terrace
 

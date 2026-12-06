@@ -1,4 +1,3 @@
-"""Visible-only references; neural predictions are added after training is frozen."""
 import os
 os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
 import argparse,json,time

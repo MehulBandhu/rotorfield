@@ -1,4 +1,3 @@
-"""Higher-count diagnostic after material 50 km sensitivity; preserve every count."""
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1');os.environ.setdefault('OMP_NUM_THREADS','1')
 import argparse,json,hashlib

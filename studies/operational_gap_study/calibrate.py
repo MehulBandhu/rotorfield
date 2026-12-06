@@ -1,6 +1,3 @@
-"""Absolute-nT uncertainty learned on six independent development patches.
-The calibration uses only available survey features; no final-test residual enters it.
-"""
 import os
 os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
 import json,argparse

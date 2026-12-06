@@ -2,9 +2,9 @@
 
 **GSI magnetic maps, navigation simulations, and experiments on a small drone.**
 
-[![How magnetic matching works, animated over real survey data](docs/media/how-it-works-preview.gif)](docs/media/how-it-works.mp4)
+[![How magnetic matching works, animated over real survey data](docs/assets/how-it-works-preview.gif)](docs/assets/how-it-works.mp4)
 
-[Watch the 40-second explanation](docs/media/how-it-works.mp4). A few magnetic readings can fit many places; a longer pattern can narrow the search. The animation uses real survey data with a simulated flight. Surface height represents magnetic field strength, not terrain elevation.
+[Watch the 40-second explanation](docs/assets/how-it-works.mp4). A few magnetic readings can fit many places; a longer pattern can narrow the search. The animation uses real survey data with a simulated flight. Surface height represents magnetic field strength, not terrain elevation.
 
 Can a drone use the shape of the Earth's magnetic field to help work out where it is? I'm working through that question with survey maps, simulations, sensor experiments, and real flights.
 
@@ -14,16 +14,16 @@ The work brings together Geological Survey of India (GSI) maps, simulations, a p
 
 ## Finding position after a lost start
 
-[![Three simulated flights finding position after a lost start](docs/media/lost-start-preview.gif)](docs/media/lost-start.mp4)
+[![Three simulated flights finding position after a lost start](docs/assets/lost-start-preview.gif)](docs/assets/lost-start.mp4)
 
-[Watch the 30-second animation](docs/media/lost-start.mp4). Three simulated flights start with a large position error. The animation follows the magnetic search, the position estimate, and dead reckoning over the GSI Block-8 map. These are selected simulation replays, not measured flight results. [Animation notes](docs/media/README.md#finding-position-after-a-lost-start).
+[Watch the 30-second animation](docs/assets/lost-start.mp4). Three simulated flights start with a large position error. The animation follows the magnetic search, the position estimate, and dead reckoning over the GSI Block-8 map. These are selected simulation replays, not measured flight results. [Animation notes](docs/assets/README.md#finding-position-after-a-lost-start).
 
 <details>
 <summary>Earlier survey-wide simulation</summary>
 
-[![Survey-wide simulation showing routes and endpoint-error distributions](docs/media/survey-simulation-poster.png)](docs/media/survey-simulation.mp4)
+[![Survey-wide simulation showing routes and endpoint-error distributions](docs/assets/survey-simulation-poster.png)](docs/assets/survey-simulation.mp4)
 
-[Watch the 48-second video](docs/media/survey-simulation.mp4). It shows 200 simulated flights over the GSI map and the endpoint-error distributions for dead reckoning and magnetic navigation. The animation labels the reference height as 80 m. This is a separate simulation from the short-flight study using measured aircraft variation below.
+[Watch the 48-second video](docs/assets/survey-simulation.mp4). It shows 200 simulated flights over the GSI map and the endpoint-error distributions for dead reckoning and magnetic navigation. The animation labels the reference height as 80 m. This is a separate simulation from the short-flight study using measured aircraft variation below.
 
 
 </details>
@@ -31,9 +31,9 @@ The work brings together Geological Survey of India (GSI) maps, simulations, a p
 <details>
 <summary>Earlier sensor-comparison animation</summary>
 
-[![Animated replay comparing two simulated sensor cases on the GSI map](docs/media/navigation-preview.gif)](docs/media/navigation.mp4)
+[![Animated replay comparing two simulated sensor cases on the GSI map](docs/assets/navigation-preview.gif)](docs/assets/navigation.mp4)
 
-An earlier 10 km run at 25 m/s comparing PPM-Lite with a proposed 1 Hz toroid. It ends about 297 m from truth. Its displayed “model confidence” is posterior concentration, rather than a verified probability of an accurate fix. Platform interference is excluded and the proposed toroid remains unbuilt. [Animation notes](docs/media/README.md).
+An earlier 10 km run at 25 m/s comparing PPM-Lite with a proposed 1 Hz toroid. It ends about 297 m from truth. Its displayed “model confidence” is posterior concentration, rather than a verified probability of an accurate fix. Platform interference is excluded and the proposed toroid remains unbuilt. [Animation notes](docs/assets/README.md).
 
 </details>
 
@@ -41,23 +41,23 @@ An earlier 10 km run at 25 m/s comparing PPM-Lite with a proposed 1 Hz toroid. I
 
 I designed the PCB for a proton precession magnetometer (PPM) and used the PPM to map the magnetic field on the terrace. Its measurements agreed with the drone magnetometer readings in those tests. The paired readings and their differences still need to be added here.
 
-<img src="docs/figures/drone-setup.jpg" alt="The multirotor test setup, showing the boom and wiring" width="480">
+<img src="docs/assets/drone-setup.jpg" alt="The multirotor test setup, showing the boom and wiring" width="480">
 
 The multirotor test setup. The boom and wiring are visible; the flight-analysis records use an MMC5983MA magnetometer. The PPM terrace measurements are a separate set of observations.
 
-![PPM-Lite Rev A board I designed](docs/figures/ppm-board.jpg)
+![PPM-Lite Rev A board I designed](docs/assets/ppm-board.jpg)
 
 The PPM-Lite Rev A board I designed for the instrument.
 
-<img src="docs/figures/ppm-complete.jpg" alt="The complete PPM, with its sensor assembly and control box" width="480">
+<img src="docs/assets/ppm-complete.jpg" alt="The complete PPM, with its sensor assembly and control box" width="480">
 
 The complete PPM, with the sensor assembly and control box.
 
-![The PCB I designed for the proton precession magnetometer, under red lighting](docs/figures/ppm-pcb.jpg)
+![The PCB I designed for the proton precession magnetometer, under red lighting](docs/assets/ppm-pcb.jpg)
 
 PCB I designed for the PPM, photographed under red lighting.
 
-![PPM terrace field map with a numbered path and field values](docs/figures/terrace-ppm-route.png)
+![PPM terrace field map with a numbered path and field values](docs/assets/terrace-ppm-route.png)
 
 Terrace field map from PPM measurements, with a numbered path marked over it. Distances are in metres and field values are in nT.
 
@@ -67,11 +67,11 @@ More setup details are in the [hardware record](docs/hardware.md).
 
 Flights 44–47 moved the tests off the terrace. I fitted an eight-term residual Tolles–Lawson correction on Flight 47, keeping the Flight 38 static calibration fixed, then checked it on Flights 44 and 45 without refitting or aligning their means.
 
-![Two-kilometre square map showing four flight sites and their selected high-altitude corrected field averages](docs/figures/flight44-47-site-map.png)
+![Two-kilometre square map showing four flight sites and their selected high-altitude corrected field averages](docs/assets/flight44-47-site-map.png)
 
 One marker per site, positioned by GPS. The labels give the average corrected field in the highest stable two-second window for Flights 44, 45, and 47. Flight 46 uses its highest candidate, marked with a diamond because the aircraft was moving. Red is higher field; blue is lower. The full-square colour fill estimates between and beyond these four averages, collected at different heights. [Values and method](docs/clean-site.md#four-locations-with-gps).
 
-![Four flight comparisons showing raw readings, static-plus-TL corrected readings, and their distributions at the selected altitude](docs/figures/flight44-47-high-altitude.png)
+![Four flight comparisons showing raw readings, static-plus-TL corrected readings, and their distributions at the selected altitude](docs/assets/flight44-47-high-altitude.png)
 
 Each flight has raw readings above and static-plus-TL corrected readings below, with distributions on the right. The axes retain the actual field values; each row has its own scale. Flight 46 shows its highest candidate, which failed the motion screen. The blue readings include both calibration steps, so this raw-to-corrected change is not the effect of TL alone.
 
@@ -86,14 +86,14 @@ These comparisons use the same powered samples above 10 m, with the same offline
 
 ## Real flight recordings
 
-![Flight 45 corrected scalar field averages and measured lidar clearance](docs/figures/flight45-field-height.png)
+![Flight 45 corrected scalar field averages and measured lidar clearance](docs/assets/flight45-field-height.png)
 
 Flight 45 at the off-terrace site. The field is corrected sample by sample with the frozen Flight 47 residual model, then averaged into non-overlapping 1 s and 5 s bins. Blue bars show within-bin sample SD; they are not accuracy bounds. The lower panel keeps the measured lidar clearance visible. This native-scalar averaging differs from the 8 Hz convention in the transfer table above.
 
 <details>
 <summary>Earlier terrace recording: Flight 43</summary>
 
-![Flight 43 magnetic readings, showing native samples and half-second averages](docs/figures/flight43-measurements.png)
+![Flight 43 magnetic readings, showing native samples and half-second averages](docs/assets/flight43-measurements.png)
 
 Flight 43, about 60–82 seconds into the recording. Grey shows individual readings after the fixed Flight 38 static calibration; orange shows non-overlapping half-second means. The segment was selected by height and duration, without looking for low magnetic scatter. Averaging reduces the rapid variation but leaves the slower change. This is a measured flight signal, not a navigation result or an isolated sensor-noise measurement.
 
@@ -105,13 +105,13 @@ The [hardware record](docs/hardware.md) includes the aircraft and PPM board phot
 
 ## The GSI map
 
-![GSI Block-8 survey coverage and an eight-kilometre detail of recorded survey tracks](docs/figures/gsi-survey-tracks.png)
+![GSI Block-8 survey coverage and an eight-kilometre detail of recorded survey tracks](docs/assets/gsi-survey-tracks.png)
 
 The reference is the GSI Block-8 magnetic survey. The saved survey notes describe main lines about 300 m apart, tie lines about 3 km apart, and a nominal survey height of 80 m above ground. These are the survey aircraft's tracks, not the drone's flights.
 
 The native gradient-enhanced grid has 37.5 m cells. Different experiments use different working grids: the short-flight study uses a 100 m reprojection and the checkerboard study uses 200 m cells. Cell spacing does not establish independent measurement resolution. The survey is not a validated map at the drone's low flight height.
 
-![A survey patch, sparse samples, three map fills, and assigned neural-fill uncertainty](docs/figures/map-fill-comparison.png)
+![A survey patch, sparse samples, three map fills, and assigned neural-fill uncertainty](docs/assets/map-fill-comparison.png)
 
 One preselected simulation route, shown over the full reference, deliberately sparse observations, linear fill, Gaussian fill, neural fill, and assigned fill uncertainty. This asks two separate questions: how well can missing field values be predicted, and does using those predictions help position tracking? The full field is available for scoring, not supplied to a navigator using a sparse map.
 
@@ -131,7 +131,7 @@ Counts describe different experiment designs, not independent surveys or the num
 <details>
 <summary>Training curves and the overfitting check</summary>
 
-![Training and geographic validation loss for two fresh checkerboard networks](docs/figures/checkerboard-training.png)
+![Training and geographic validation loss for two fresh checkerboard networks](docs/assets/checkerboard-training.png)
 
 The fixed-bank training loss keeps improving after the best validation checkpoint. Both seeds show late overfitting in this controlled experiment. Checkpoints were selected on validation rather than on the geographic test scores. This does not retrospectively diagnose every earlier model.
 
@@ -149,7 +149,7 @@ There are several different kinds of parameter here. A fitted sensor offset, a m
 | Neural checkpoint | Validation loss | Geographic test data do not choose the checkpoint |
 | Sensor noise, IMU residuals, and some priors | A mixture of recordings, specifications, and explicit engineering scenarios | Sensitivity studies; assumptions stay labelled |
 
-![Measured and static-calibrated field traces using parameters fitted only on Flight 38](docs/figures/static-calibration-transfer.png)
+![Measured and static-calibrated field traces using parameters fitted only on Flight 38](docs/assets/static-calibration-transfer.png)
 
 The static calibration is frozen before applying it to Flights 37 and 39. It changes the field traces substantially, but remaining variation and mean shifts require investigation. The green Flight 39 interval is a descriptive plateau, not a motion-qualified quiet measurement. The calibration retains the nominal overall gain; it does not establish absolute field accuracy.
 
@@ -164,11 +164,11 @@ The [calibration record](docs/calibration.md) includes the current Flight 47 can
 <details>
 <summary>Compare the unsuccessful full TL transfer with the pooled residual candidate</summary>
 
-![Full Flight 37 TL candidate transfers poorly](docs/figures/tl-transfer-failure.png)
+![Full Flight 37 TL candidate transfers poorly](docs/assets/tl-transfer-failure.png)
 
-![Pooled residual candidate makes modest changes on Flights 37 and 43](docs/figures/tl-pooled-transfer.png)
+![Pooled residual candidate makes modest changes on Flights 37 and 43](docs/assets/tl-pooled-transfer.png)
 
-These use identical samples within each comparison. They show observed scatter, not error against an independent field reference. The full-model plot uses a logarithmic vertical axis. The pooled error bars are conditional resampling sensitivity. [Methods and tables](docs/figures/README.md).
+These use identical samples within each comparison. They show observed scatter, not error against an independent field reference. The full-model plot uses a logarithmic vertical axis. The pooled error bars are conditional resampling sensitivity. [Methods and tables](docs/assets/README.md).
 
 </details>
 
@@ -177,9 +177,11 @@ These use identical samples within each comparison. They show observed scatter, 
 ## Start here
 
 ```text
-README.md    Project overview
-docs/        Journey, hardware, calibration, figures, and evidence
-studies/     Research source grouped by experiment
+README.md       Project overview
+studies/        Research code grouped by experiment
+docs/           Journey, hardware, calibration, and repository guide
+  assets/       Photos, plots, and animations
+  evidence/     Result tables and fitted parameters
 ```
 
 | Read | What it contains |
@@ -188,10 +190,8 @@ studies/     Research source grouped by experiment
 | [The experiment journey](docs/journey.md) | The questions, failed approaches, and evidence behind the current direction |
 | [Hardware](docs/hardware.md) | PPM board, terrace measurements, and the aircraft setup |
 | [Calibration](docs/calibration.md) | Fitted parameters, validation, and simulation assumptions |
-| [Repository map](docs/repository.md) | Where each study lives and how to read it |
-| [Reproducing the work](docs/reproducing.md) | What can be inspected from this checkout and what needs the original inputs |
-| [Figure sources](docs/figures/README.md) | Captions, source files, processing differences, and hashes |
-| [GitHub setup](docs/github.md) | Initial setup, visibility, and future updates |
+| [Repository guide](docs/README.md) | Folder layout, reproduction requirements, and GitHub updates |
+| [Visual sources](docs/assets/README.md) | Captions, animation notes, processing, and hashes |
 
 ## Next
 

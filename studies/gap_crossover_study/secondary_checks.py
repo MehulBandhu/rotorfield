@@ -1,4 +1,3 @@
-"""Descriptive stability checks; do not replace the frozen primary test."""
 import json
 import numpy as np,pandas as pd
 from design import R

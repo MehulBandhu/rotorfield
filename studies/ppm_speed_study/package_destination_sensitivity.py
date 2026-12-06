@@ -1,4 +1,3 @@
-"""Offline report, every sensitivity run, sources and provenance; omit large map caches."""
 from pathlib import Path
 import hashlib,json,zipfile
 P=Path(__file__).resolve().parent;R=P/'destination_sensitivity';v=json.loads((R/'verification.json').read_text());assert v['software_checks_passed']

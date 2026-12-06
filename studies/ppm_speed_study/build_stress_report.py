@@ -1,4 +1,3 @@
-"""Build the stress-study addendum with the bundled reportlab/pypdf runtime."""
 from pathlib import Path
 import json,csv,html,statistics
 from reportlab.platypus import SimpleDocTemplate,Paragraph,Table,TableStyle,Spacer,PageBreak

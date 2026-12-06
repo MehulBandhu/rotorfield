@@ -1,4 +1,3 @@
-"""Package the verified operating-scenario results without large survey caches."""
 from pathlib import Path
 import hashlib,json,zipfile
 P=Path(__file__).resolve().parent;R=P/'field_operation';out=P/'field_operation_package.zip';verification=json.loads((R/'results/verification.json').read_text());assert verification['software_and_data_checks_passed']

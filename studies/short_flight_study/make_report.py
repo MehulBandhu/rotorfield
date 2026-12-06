@@ -1,4 +1,3 @@
-"""Publish complete results, including failures, with reproducible figures and audit tables."""
 from pathlib import Path
 import hashlib,html,json,zipfile
 import numpy as np

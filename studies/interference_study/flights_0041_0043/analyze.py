@@ -1,4 +1,3 @@
-"""Audit new raw flights independently; transfer the fixed Flight38 model without refitting."""
 from pathlib import Path
 import argparse, hashlib, json
 import numpy as np

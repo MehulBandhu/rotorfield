@@ -1,4 +1,3 @@
-"""Field-use replay with an ensemble results card; fixed example ID, no outcome selection."""
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
 from pathlib import Path

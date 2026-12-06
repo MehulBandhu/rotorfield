@@ -1,4 +1,3 @@
-"""Package figures, normalized replays, raw simulation outputs and source."""
 from pathlib import Path
 import zipfile,json,hashlib,re,subprocess
 P=Path(__file__).resolve().parent;R=P/'visual_audit';out=P/'visual_audit_package.zip'

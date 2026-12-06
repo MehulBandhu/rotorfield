@@ -1,7 +1,7 @@
 {
   "original_commit": "da796d1ed45f3c36300617811fce7359cf52e04e",
   "original_root": "/Users/mehulbandhu/Documents/ChatGPT/magnav",
-  "scope": "Python comments removed; frozen-hash comparisons recognize only the exact recorded before/after source bytes. Scientific calculations are unchanged.",
+  "scope": "Python comments and docstrings removed; command-line help retained as ordinary strings. Scientific calculations are unchanged. Selected assets share docs/assets/. Frozen-hash checks recognize only the exact original, intermediate, and current source bytes recorded here.",
   "files": {
     "studies/checkerboard_study/analyze.py": {
       "original_path": "checkerboard_study/analyze.py",
@@ -27,9 +27,10 @@
     "studies/checkerboard_study/experiment.py": {
       "original_path": "checkerboard_study/experiment.py",
       "before_sha256": "daec291aec4a91680f1c198423332c51dc6ef18ed7beb989e808c1f0bddf109a",
-      "after_sha256": "daec291aec4a91680f1c198423332c51dc6ef18ed7beb989e808c1f0bddf109a",
+      "after_sha256": "ec30571833548826cae2eefa5adf9168da3bb3328ecf75b2724a17b7d335ecd2",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/checkerboard_study/report.py": {
       "original_path": "checkerboard_study/report.py",
@@ -48,65 +49,80 @@
     "studies/gap_crossover_study/analyze.py": {
       "original_path": "gap_crossover_study/analyze.py",
       "before_sha256": "118cb48eed35ac722e74d2537ae075f4dadaaf4eaff9a7152f15ee0438ec289b",
-      "after_sha256": "e4c888c42373a3d18adda9156b5714276dd5c5953f16991f975f358243c6e55e",
+      "after_sha256": "4e2d471e0ff7bdf0f2bc5b9543bfc9021787f4b35be15e6c205fdace042e4173",
       "comments_removed": 5,
-      "hash_checks_updated": 2
+      "hash_checks_updated": 2,
+      "intermediate_sha256": [
+        "e4c888c42373a3d18adda9156b5714276dd5c5953f16991f975f358243c6e55e"
+      ],
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/calibrate.py": {
       "original_path": "gap_crossover_study/calibrate.py",
       "before_sha256": "0506559418f2999280f6813097ada0fa41541f5a341dc8a1715c9ed02488693d",
-      "after_sha256": "0506559418f2999280f6813097ada0fa41541f5a341dc8a1715c9ed02488693d",
+      "after_sha256": "00a215a4fa043af3aa3b4b9d060bcc2e4267395cab7baf36261088ba4421513f",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/calibration_diagnostics.py": {
       "original_path": "gap_crossover_study/calibration_diagnostics.py",
       "before_sha256": "650ff37c3dfe188466407c39a4e242c3abec158b1e23dfe91115d6191a299cfa",
-      "after_sha256": "650ff37c3dfe188466407c39a4e242c3abec158b1e23dfe91115d6191a299cfa",
+      "after_sha256": "a2a3312d0229452ae4b6c5d7c408ad0e61ec6fc5eb83f9291292b6b3b7b45f9f",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/checks.py": {
       "original_path": "gap_crossover_study/checks.py",
       "before_sha256": "4512b0a7b3cc528fcc219717deef908862f408baac4df9a526568fa0121b8e9d",
-      "after_sha256": "4512b0a7b3cc528fcc219717deef908862f408baac4df9a526568fa0121b8e9d",
+      "after_sha256": "006c03fb5096ff35e06ae4a0d862ad2a5e392978f86e8f3920f88a71f7d42de7",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/design.py": {
       "original_path": "gap_crossover_study/design.py",
       "before_sha256": "0e92fd99ea51b617596c5f76710e07238c254a333d9d12b320337eb5cae9387b",
-      "after_sha256": "8ec4ef486cc02ab5c1c17c10d47bd264604e24679a911db6e15ca2430ad18989",
+      "after_sha256": "1b21c6035aa2d9e08d53f0efd4dc76df2c3f0a6301a1a6eee2f0d509db4be126",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "8ec4ef486cc02ab5c1c17c10d47bd264604e24679a911db6e15ca2430ad18989"
+      ],
+      "docstrings_removed": 2
     },
     "studies/gap_crossover_study/fingerprint_inputs.py": {
       "original_path": "gap_crossover_study/fingerprint_inputs.py",
       "before_sha256": "dc2c1103c45d2d10a9eb25e67489fa283d0e1933d3dfcb54560b1d8b98b29e8a",
-      "after_sha256": "dc2c1103c45d2d10a9eb25e67489fa283d0e1933d3dfcb54560b1d8b98b29e8a",
+      "after_sha256": "f8cc53007ecbe4be6b1c5831565fec1a3889a838f7d7f13016c01617c76993fb",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/finish_pipeline.py": {
       "original_path": "gap_crossover_study/finish_pipeline.py",
       "before_sha256": "72f1048026aadfc419377b2ceef7900039e90fcdc5a7f6088561b0852bbaf303",
-      "after_sha256": "72f1048026aadfc419377b2ceef7900039e90fcdc5a7f6088561b0852bbaf303",
+      "after_sha256": "5bfcb02007e766d8f118cf7a35f88a4639c6d464e8cb36cb6ea46a4ce62bf76c",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/freeze_plan.py": {
       "original_path": "gap_crossover_study/freeze_plan.py",
       "before_sha256": "337b3d2383b02fd3d0fda67d082fcb792d5f588c511e85eee6e550ca0559ee51",
-      "after_sha256": "337b3d2383b02fd3d0fda67d082fcb792d5f588c511e85eee6e550ca0559ee51",
+      "after_sha256": "3d13f4feead4c597f4e3798497ac2e5504d58ad8ca4fe8cdafbbc9b05489d6c5",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/geography.py": {
       "original_path": "gap_crossover_study/geography.py",
       "before_sha256": "12f0bf6ddfe8459373f57217300f4c97da8fc7659743849c1fe2d8f5f8b94497",
-      "after_sha256": "12f0bf6ddfe8459373f57217300f4c97da8fc7659743849c1fe2d8f5f8b94497",
+      "after_sha256": "cef4c69f23cfbb6ee2c41b33791f20426cef7020c71b0f84602c12f106684a54",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/kernel.py": {
       "original_path": "gap_crossover_study/kernel.py",
@@ -132,23 +148,26 @@
     "studies/gap_crossover_study/oracle_control.py": {
       "original_path": "gap_crossover_study/oracle_control.py",
       "before_sha256": "4764d180f3a8b57d7681c546e66ec5e7fc6c463a706936a523172106063afdfe",
-      "after_sha256": "4764d180f3a8b57d7681c546e66ec5e7fc6c463a706936a523172106063afdfe",
+      "after_sha256": "9c873b3c193d84f5f6bf51d10a392aeec2b038193def21ed06ee086a0b6d3735",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/pilot.py": {
       "original_path": "gap_crossover_study/pilot.py",
       "before_sha256": "27f6d5f2e26344121953b0af9ae5f87be565246863336933c9fb932d187626af",
-      "after_sha256": "27f6d5f2e26344121953b0af9ae5f87be565246863336933c9fb932d187626af",
+      "after_sha256": "88d5815eb11557aba46bce39647afb016b1deda26a7d164119225356e82fe29c",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/plot_oracle.py": {
       "original_path": "gap_crossover_study/plot_oracle.py",
       "before_sha256": "3b4768df70638ef8813b572155ec273bcc95860855171770b653bb656281379f",
-      "after_sha256": "3b4768df70638ef8813b572155ec273bcc95860855171770b653bb656281379f",
+      "after_sha256": "f855e5230fe4f941329f269c9400d80cbecab09f53b3e21e3d6e7bbd86c954b4",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/plot_uncertainty_transfer.py": {
       "original_path": "gap_crossover_study/plot_uncertainty_transfer.py",
@@ -160,485 +179,659 @@
     "studies/gap_crossover_study/prepare_maps.py": {
       "original_path": "gap_crossover_study/prepare_maps.py",
       "before_sha256": "9746b5a18b384e7289759a8f896ac17bab490449370298be027f55357bb93471",
-      "after_sha256": "9746b5a18b384e7289759a8f896ac17bab490449370298be027f55357bb93471",
+      "after_sha256": "11fd8aa2fd6a90a4d838419842b741936b87993d6e7fe104da9305bb6178445a",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/progression.py": {
       "original_path": "gap_crossover_study/progression.py",
       "before_sha256": "ce8f8eedae3064db10b73b43352bd0badc46c867186e24550ab13a13452f86ac",
-      "after_sha256": "ce8f8eedae3064db10b73b43352bd0badc46c867186e24550ab13a13452f86ac",
+      "after_sha256": "212b174dcc6f2fb9c81b0a0b09bc66b1e5cc0b0f5c3a8878911f52d62ca03cf2",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/quantile_check.py": {
       "original_path": "gap_crossover_study/quantile_check.py",
       "before_sha256": "85617fe549410ddecc63785d92b430e47b93ce4be8839a05d5609a62cd50fd5e",
-      "after_sha256": "85617fe549410ddecc63785d92b430e47b93ce4be8839a05d5609a62cd50fd5e",
+      "after_sha256": "a0761118c4966d7dfa77a06155f41fb099f29e5cb68e9a504f89bf3c2f469d03",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/report.py": {
       "original_path": "gap_crossover_study/report.py",
       "before_sha256": "2d08c6585529ca8e0b9c295dbdad06fa22ac5d65a96cca902f7098565d277524",
-      "after_sha256": "628071c0c792831278f0ab25ec85053a4ecfbbc09725121255e70878d7aaffb8",
+      "after_sha256": "63a21ed044edd628e4b51ad68755da0454e33079984dc5b9c24243c8e7d16dc4",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "628071c0c792831278f0ab25ec85053a4ecfbbc09725121255e70878d7aaffb8"
+      ],
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/run.py": {
       "original_path": "gap_crossover_study/run.py",
       "before_sha256": "dd24df621da1c5ee8e23ff6324826ec155dcf49cba0808dddf5b7e63a5abbb35",
-      "after_sha256": "8b6a33acd229b04510dfac0c1090b942bd54bb5f5bfd13b29eb195d4c2ad8e31",
+      "after_sha256": "f95cc652ce1e888840d5efd00be90c2895fcb1551852216136cd67ac72b6aaec",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "8b6a33acd229b04510dfac0c1090b942bd54bb5f5bfd13b29eb195d4c2ad8e31"
+      ],
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/run_fast.py": {
       "original_path": "gap_crossover_study/run_fast.py",
       "before_sha256": "85215cd9d905a35a9b7683f4821268baeaf589adaa00f6c5ed93c755bf02a321",
-      "after_sha256": "85215cd9d905a35a9b7683f4821268baeaf589adaa00f6c5ed93c755bf02a321",
+      "after_sha256": "49e23fbf6738abb742b7f22df4c9a646db6ec9ede44369d4f19bc01ffdbdd85c",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/run_references.py": {
       "original_path": "gap_crossover_study/run_references.py",
       "before_sha256": "1811c5754b52def7463030e3867750d25846e0112419935f09f72b8a0a39efdb",
-      "after_sha256": "1811c5754b52def7463030e3867750d25846e0112419935f09f72b8a0a39efdb",
+      "after_sha256": "cce67ba6241a3ec94b1266c02d638ef900f29a6cd75283d430c7a2ab483cb02f",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/secondary_checks.py": {
       "original_path": "gap_crossover_study/secondary_checks.py",
       "before_sha256": "195e5ff0fd984340e7e8c35570d16452ef7f90d633ada674641139ec2902edd7",
-      "after_sha256": "195e5ff0fd984340e7e8c35570d16452ef7f90d633ada674641139ec2902edd7",
+      "after_sha256": "424c7218de40a75ad8a93ae71c9ea65ed623d4c2f413daca25e6d2d95e5aa383",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/train.py": {
       "original_path": "gap_crossover_study/train.py",
       "before_sha256": "773ac445cc97ea9a1361510f8d6695e3ca61be4b47ed3fcea3aaebd3ed7175b2",
-      "after_sha256": "e1dc546da66834454ca25662ac566c000ef40d3a7bb97a36cbabdf8e29f56a21",
+      "after_sha256": "a1a997cc452bddccdf5e94556b8cf5cbe165100001ef4055540ac1bf0f5b6332",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "e1dc546da66834454ca25662ac566c000ef40d3a7bb97a36cbabdf8e29f56a21"
+      ],
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/training_audit.py": {
       "original_path": "gap_crossover_study/training_audit.py",
       "before_sha256": "fa14d748449c9111c5dcb5da28c3f12644b31f87381c72dc5d36fb4d615190a1",
-      "after_sha256": "fa14d748449c9111c5dcb5da28c3f12644b31f87381c72dc5d36fb4d615190a1",
+      "after_sha256": "59731067f487e801fcd6ef6c9098d0b220c54e0b20a334f899b33da3f161ea97",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/gap_crossover_study/trig_check.py": {
       "original_path": "gap_crossover_study/trig_check.py",
       "before_sha256": "a771bb979f6d1d82aa7925eb16b06eb4a019af1b71e6a30729e1784a1ae96ef4",
-      "after_sha256": "a771bb979f6d1d82aa7925eb16b06eb4a019af1b71e6a30729e1784a1ae96ef4",
+      "after_sha256": "736c9b794e7c31f3a84c6b4cae6c6b2cee044f808fd9455b0aa5d92e0532a7d8",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/interference_study/airborne_tl_study/analyze_airborne_tl.py": {
       "original_path": "interference_study/airborne_tl_study/analyze_airborne_tl.py",
       "before_sha256": "1c9909dd9627e9e213554cc3c2cd08825ca7d89e159ad555e8e6ba1468aa63aa",
-      "after_sha256": "367073f7e40431eeda765a72e0857551a3513fd824c804f6cdccbf530ac5b7d9",
+      "after_sha256": "939b69c60d119a6c174cb7ef569ff83ccd90bdb19c9b522bf97ab14686c64328",
       "comments_removed": 3,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "367073f7e40431eeda765a72e0857551a3513fd824c804f6cdccbf530ac5b7d9"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/airborne_tl_study/compare_quiet_fields.py": {
       "original_path": "interference_study/airborne_tl_study/compare_quiet_fields.py",
       "before_sha256": "6b4c42178e10c2044242c1fa877338b04475a431f20ed3230b6e1b0198621752",
-      "after_sha256": "204b33591d85befdc16d5070f5db8c7c7b61dadc735b7c6cd30ce24deb821464",
+      "after_sha256": "ecede12257235b9189c9d1d69bd5d72040cdb27586f05b7769bd6fb32f013d52",
       "comments_removed": 7,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "204b33591d85befdc16d5070f5db8c7c7b61dadc735b7c6cd30ce24deb821464"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/airborne_tl_study/export_individual_quiet_plots.py": {
       "original_path": "interference_study/airborne_tl_study/export_individual_quiet_plots.py",
       "before_sha256": "44df55974ade146b7398bb35452888b90ba1c39725aea066eb60f6acd4707c34",
-      "after_sha256": "0d0a4b9498cd2ae2786db3bc3e1b1351c416f6a251464cd06e73c958867b0c10",
+      "after_sha256": "2e4c0fa218159d4448a8fadb34fee243308c4b9a14ec0a33ec92cb23e60db42d",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "0d0a4b9498cd2ae2786db3bc3e1b1351c416f6a251464cd06e73c958867b0c10"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/airborne_tl_study/pooled_analysis.py": {
       "original_path": "interference_study/airborne_tl_study/pooled_analysis.py",
       "before_sha256": "a6a30be0c8d6ec3a814a71f722b5fed3f3949e2685b7daf3a9c294ac85c0e6d4",
-      "after_sha256": "de07bac47fdb2b43cb9651c1c531dea769caf44257f7e780fe742d83864dcf4e",
+      "after_sha256": "1d75258bec95cbfcfd2050fdc53db0fae986242dbc26103a0f1037a7c5171755",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "de07bac47fdb2b43cb9651c1c531dea769caf44257f7e780fe742d83864dcf4e"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/airborne_tl_study/publish.py": {
       "original_path": "interference_study/airborne_tl_study/publish.py",
       "before_sha256": "3454bea4a63a9cfac20b4ae47a7b051a06a5c00fbaa3b687685569ca29915641",
-      "after_sha256": "3454bea4a63a9cfac20b4ae47a7b051a06a5c00fbaa3b687685569ca29915641",
+      "after_sha256": "95956c64b8c3fddca713df4e068d0f53928a54e7f165b10e28291e2e6082ed89",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/interference_study/airborne_tl_study/publish_quiet_comparison.py": {
       "original_path": "interference_study/airborne_tl_study/publish_quiet_comparison.py",
       "before_sha256": "c3a19f2f2b8f5de40200a8207a738486045e5c9905fa06b0f04953a53756110e",
-      "after_sha256": "c3a19f2f2b8f5de40200a8207a738486045e5c9905fa06b0f04953a53756110e",
+      "after_sha256": "0a4f28e0f003d8808a2e98bf067967bf254849c2d232a65f9a4a2a13d24e928b",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/interference_study/airborne_tl_study/verify.py": {
       "original_path": "interference_study/airborne_tl_study/verify.py",
       "before_sha256": "876f3ae678b3f5338bfba3f1eac20477791cae9db3e606cefd9df5fce7b3e7c1",
-      "after_sha256": "d3ff5b31164eea2dfb34c3c78715b115a0482b4772c928c05af49b46e6b008a2",
+      "after_sha256": "e4d6f3098c6ee79d14407468503571c6f19f365872f62ba41515c66cc3c19c37",
       "comments_removed": 2,
-      "hash_checks_updated": 1
+      "hash_checks_updated": 1,
+      "intermediate_sha256": [
+        "d3ff5b31164eea2dfb34c3c78715b115a0482b4772c928c05af49b46e6b008a2"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/airborne_tl_study/verify_quiet_comparison.py": {
       "original_path": "interference_study/airborne_tl_study/verify_quiet_comparison.py",
       "before_sha256": "3a779978557c0c0923662f1e09b697be99326609f1cd4ba1310c2163c1a6857f",
-      "after_sha256": "3b3348ba69d56ad05022b3ef053308d6856afb0c8eee51aff6ccb261af97110e",
+      "after_sha256": "ce0f6180570f581413bc9071d842542602184950fa9084f33b6e973d73b4def0",
       "comments_removed": 2,
-      "hash_checks_updated": 1
+      "hash_checks_updated": 1,
+      "intermediate_sha256": [
+        "3b3348ba69d56ad05022b3ef053308d6856afb0c8eee51aff6ccb261af97110e"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/analyze.py": {
       "original_path": "interference_study/analyze.py",
       "before_sha256": "f3c8a520bd1efc7810d08c63994e95ac38e31998befd37f9b4a0c5bd4fc1ecc4",
-      "after_sha256": "5d059a3f50f85b1724369a1a3c17d91f8a56b17e234402c1cf3bfb9251d0f676",
+      "after_sha256": "8ef43cba8c39489158e95a5e8e0bc2b0a1ace74fb1cb118bd8f27c21e6987f4a",
       "comments_removed": 10,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "5d059a3f50f85b1724369a1a3c17d91f8a56b17e234402c1cf3bfb9251d0f676"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/build_report.py": {
       "original_path": "interference_study/build_report.py",
       "before_sha256": "04425d19ad8cf3895e7adebdff1a0978e69bed3e24e7b0e59025d045f5625e7f",
-      "after_sha256": "04425d19ad8cf3895e7adebdff1a0978e69bed3e24e7b0e59025d045f5625e7f",
+      "after_sha256": "6bbdd653dff6f4a5f70192bbcf4c1e7c5b3898b6d2cc4da48a9f5c87b4a7f694",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/interference_study/calibration_0038/analyze.py": {
       "original_path": "interference_study/calibration_0038/analyze.py",
       "before_sha256": "e499b92744999c02bcce6b5c927a26f9afc8116ec07e6ba3456765524635f18e",
-      "after_sha256": "5b898b8aa5eb01506f92cad9d36d3b2ebbf3ba42ea5f572c8296f3d60bd4e0a8",
+      "after_sha256": "688d195e92c999deec23019dc999e5f9ee43ffe344e0e080f2703f5179fd2c18",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "5b898b8aa5eb01506f92cad9d36d3b2ebbf3ba42ea5f572c8296f3d60bd4e0a8"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/calibration_0038/check_current_and_tl.py": {
       "original_path": "interference_study/calibration_0038/check_current_and_tl.py",
       "before_sha256": "8fbb466b8d0fcdbed9a9b4aeec377f04db25124791ea57d40b2163c2e7e934e9",
-      "after_sha256": "3a76f1d92a65baf2f813e50f34131e9cb2908f8ac1ccbab0ea793cf49c7f0426",
+      "after_sha256": "0d931f9207d154b7fbc8519c5d49e5dc34e96b7a9bf17dd9b78e51184871274c",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "3a76f1d92a65baf2f813e50f34131e9cb2908f8ac1ccbab0ea793cf49c7f0426"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/calibration_0038/check_flight39.py": {
       "original_path": "interference_study/calibration_0038/check_flight39.py",
       "before_sha256": "e9fa38d44f03e419c5c774db65c1bf2be067c4ff4e5e185c2d251caa60d3dc58",
-      "after_sha256": "e9fa38d44f03e419c5c774db65c1bf2be067c4ff4e5e185c2d251caa60d3dc58",
+      "after_sha256": "fde6253068dd2e8f3f216a59d9902024c96a2a780728dc73798542f770de1dc6",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/interference_study/calibration_0038/plot_altitude.py": {
       "original_path": "interference_study/calibration_0038/plot_altitude.py",
       "before_sha256": "3c2e1b71ce14117b2b667da8dec96e4dd93eded1841926275f8150c629c6f259",
-      "after_sha256": "3c2e1b71ce14117b2b667da8dec96e4dd93eded1841926275f8150c629c6f259",
+      "after_sha256": "e398511f217fcc3c2852e4c1bd84549ae41446c0b885ace8845c789744b92157",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/interference_study/calibration_0038/plot_quiet_nt.py": {
       "original_path": "interference_study/calibration_0038/plot_quiet_nt.py",
       "before_sha256": "bec45548413f063311a655bb8473fe2ea3dc2ab682d38fe660b8f29c17765e7c",
-      "after_sha256": "bec45548413f063311a655bb8473fe2ea3dc2ab682d38fe660b8f29c17765e7c",
+      "after_sha256": "edad2565019f63ad3675d8ad1a29f7133b9ccd20fdb3e29b5bb6702eae0cae98",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/interference_study/calibration_0038/prove_high_hover.py": {
       "original_path": "interference_study/calibration_0038/prove_high_hover.py",
       "before_sha256": "65b57b6371025b488a145773b23aff215f44891f592090b469165c8252b54c79",
-      "after_sha256": "65b57b6371025b488a145773b23aff215f44891f592090b469165c8252b54c79",
+      "after_sha256": "456b8fb12dd2c4e8a4abd811f05b093807c7dc911d4d081d8395e02f7cf87736",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/interference_study/calibration_0038/quiet_summary.py": {
       "original_path": "interference_study/calibration_0038/quiet_summary.py",
       "before_sha256": "2a99a3b9ed6a3774e057dd25aeb9246f6f299d97f0db971fff69f2e145d51e68",
-      "after_sha256": "2a99a3b9ed6a3774e057dd25aeb9246f6f299d97f0db971fff69f2e145d51e68",
+      "after_sha256": "70112b24c71d7e417efd84dc3dd29c70600300f9b13224b9fbeb950919237485",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/interference_study/calibration_0038/review_other_calibration.py": {
       "original_path": "interference_study/calibration_0038/review_other_calibration.py",
       "before_sha256": "8b066d77ee1b111f42d20b265a700049ae81369f4d995d608f749b4ecae0826d",
-      "after_sha256": "8b066d77ee1b111f42d20b265a700049ae81369f4d995d608f749b4ecae0826d",
+      "after_sha256": "49576e508e2c843a1f74c0ff80c570382a581273b3a1489582f395783bedcd76",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/interference_study/calibration_0038/revised_calibration.py": {
       "original_path": "interference_study/calibration_0038/revised_calibration.py",
       "before_sha256": "0339576c637a2923c063d7d7f6e34bee5d1cd30db0d633036ba14a89c04cbe11",
-      "after_sha256": "707c0b105444a53efcb58c90a6b696eed8b5ecd45f3417450f7bbd96fe1d076a",
+      "after_sha256": "58ff11fc53ee06ab1c9e039bd757e5554a298cb905ae0dfbdf6a8f5e6a809ab7",
       "comments_removed": 5,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "707c0b105444a53efcb58c90a6b696eed8b5ecd45f3417450f7bbd96fe1d076a"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/diagnostics.py": {
       "original_path": "interference_study/diagnostics.py",
       "before_sha256": "b0aacfdedfc91b4057d33c348f1fc8f0e762c02fc4b8276db921a8650cc2691f",
-      "after_sha256": "2347c05cb878d4ad39ea5163f24041bbecf7691d0d40a807dc9ef66ab4108d9f",
+      "after_sha256": "b4c66d29431cc4db12b32cb698d54c57105fe0901ecad0e98c78b55c9b13a424",
       "comments_removed": 3,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "2347c05cb878d4ad39ea5163f24041bbecf7691d0d40a807dc9ef66ab4108d9f"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/flight_0036/process.py": {
       "original_path": "interference_study/flight_0036/process.py",
       "before_sha256": "5fdfec2ac94e354ff421aeb139a20c06b04ccd19ccaadfe927b653e7cf48c193",
-      "after_sha256": "4a918baeef86cf819f715ac9496d42d63e94120822e6b1dd992b2208baff2c46",
+      "after_sha256": "7e64eae2b9597d053fccfbc0c747320366257f3a8b6f83e7bcc3078cdb7a1e5a",
       "comments_removed": 3,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "4a918baeef86cf819f715ac9496d42d63e94120822e6b1dd992b2208baff2c46"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/flight_0036/quiet_analysis.py": {
       "original_path": "interference_study/flight_0036/quiet_analysis.py",
       "before_sha256": "c8b8fcec6d4d15527d03d47656e59138407d6f3950225e4a3a761d08b192d201",
-      "after_sha256": "55049e1d12fc0c4267eed3f3501a1a538d97e508bff9cd6ca7edab2f06c74721",
+      "after_sha256": "1bd6c438d5716d4027ff4cfa6aec956199a0fdc86b910a422b57ea62ed73ce59",
       "comments_removed": 4,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "55049e1d12fc0c4267eed3f3501a1a538d97e508bff9cd6ca7edab2f06c74721"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/flight_0036/yaw_regression.py": {
       "original_path": "interference_study/flight_0036/yaw_regression.py",
       "before_sha256": "58dff0e8bc74a003b44fb44453f61e5c002a0a36ef34c09250f3145be4c33894",
-      "after_sha256": "318adb8d4e525485103557801bcb52b041ed296cbdc7441b8a18d390bb744d1c",
+      "after_sha256": "1fb124391d4f3c11a02915aa50a2dc89d0c6f1ed794cc019dc8d7c262fdbeaa6",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "318adb8d4e525485103557801bcb52b041ed296cbdc7441b8a18d390bb744d1c"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/flights_0041_0043/analyze.py": {
       "original_path": "interference_study/flights_0041_0043/analyze.py",
       "before_sha256": "c31818732b3b25ff056257f016b00d5908a49184732d23a050e5b3ac1d167410",
-      "after_sha256": "fcb95f810c77e528e1b594d745a468ddfd46bb987a2fe77c02c7e89d3b489659",
+      "after_sha256": "044f83565a58d87f7fec241346fbb35b1d7014412c2c6f4b9996505226aee89a",
       "comments_removed": 5,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "fcb95f810c77e528e1b594d745a468ddfd46bb987a2fe77c02c7e89d3b489659"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/flights_0041_0043/compare_gps_windows.py": {
       "original_path": "interference_study/flights_0041_0043/compare_gps_windows.py",
       "before_sha256": "87dd53336c5a63089008c2d069def52b32a5480a16483d735aee2acd9bd24e14",
-      "after_sha256": "320072647fac40e38e8e97cc1165faa1600c189057e08e7707953abde5ef0e42",
+      "after_sha256": "a16bcfc13a1d276b535e4d289c8a25ab7ac1b0d9ef061affecce41fd153be86e",
       "comments_removed": 3,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "320072647fac40e38e8e97cc1165faa1600c189057e08e7707953abde5ef0e42"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/flights_0041_0043/plot_flight41_sections.py": {
       "original_path": "interference_study/flights_0041_0043/plot_flight41_sections.py",
       "before_sha256": "2030d27439a078ce033601bbfbe8a8102f2939c41f692955028f11579c65f96e",
-      "after_sha256": "1621755ade4fff599068c6609654dd15f7cb4aa13b2c6b493b26ee621dfb28ed",
+      "after_sha256": "32dbc413ee6007250a02725760a69722ac043117cbd86f2b12ec444db716ce2b",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "1621755ade4fff599068c6609654dd15f7cb4aa13b2c6b493b26ee621dfb28ed"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/flights_0041_0043/plot_raw_high_segments.py": {
       "original_path": "interference_study/flights_0041_0043/plot_raw_high_segments.py",
       "before_sha256": "b413b089ffa989d0501b3ad6a7e91cae94ea9583d9a2e67b13793007a7568998",
-      "after_sha256": "262a86cdf684d34ddebbe9da3f770c71a528d018062a22b5246cfb3eb7410110",
+      "after_sha256": "bfc3815de190ebb76ce80d016cbe10f0892396e490e4ececa6f59cb41bd0cd34",
       "comments_removed": 2,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "262a86cdf684d34ddebbe9da3f770c71a528d018062a22b5246cfb3eb7410110"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/flights_0041_0043/plot_topdown_takeoff.py": {
       "original_path": "interference_study/flights_0041_0043/plot_topdown_takeoff.py",
       "before_sha256": "a2e0f68962b5111db460b95a35289d02b1bed848a3639e10d710a4c245b4a935",
-      "after_sha256": "d8c3bfdfa7bb4af71b79a0486c302c8c6ddd7c7b9dbbcb1833142745e19f12d8",
+      "after_sha256": "fb59441e80fafbfffd02509c94892697ccc2eecb6d51e30294da6d3e5261a932",
       "comments_removed": 2,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "d8c3bfdfa7bb4af71b79a0486c302c8c6ddd7c7b9dbbcb1833142745e19f12d8"
+      ],
+      "docstrings_removed": 1
     },
     "studies/interference_study/flights_0041_0043/publish.py": {
       "original_path": "interference_study/flights_0041_0043/publish.py",
       "before_sha256": "e13cb452564da0d81345105e9c3213ab07ec46c3d22cab741bb01c215ecb7fcc",
-      "after_sha256": "e13cb452564da0d81345105e9c3213ab07ec46c3d22cab741bb01c215ecb7fcc",
+      "after_sha256": "a76e013677a542901af89a4ba1d1425a3101d6c6f71eda5bd1475989ed29f912",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/interference_study/flights_0041_0043/spectral_check.py": {
       "original_path": "interference_study/flights_0041_0043/spectral_check.py",
       "before_sha256": "821be24a1260ee9d89dba6b71fa78b01d2247fb6c264fa579eb4667970ecbb1f",
-      "after_sha256": "016b68e20888079d1cf6ffaa406f999fc2b0750e1ed1c4cfc934c5550397cc6a",
+      "after_sha256": "bd5af24d034022c5037b4a1446312b9cc5b3be8a584a2c4cb79c9c96f5158954",
       "comments_removed": 3,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "016b68e20888079d1cf6ffaa406f999fc2b0750e1ed1c4cfc934c5550397cc6a"
+      ],
+      "docstrings_removed": 1
     },
     "studies/investor_visuals/build.py": {
       "original_path": "investor_visuals/build.py",
       "before_sha256": "8a748359061ca078c29d38ed872d4623186aa1668685d3c04abcb39fbf361455",
-      "after_sha256": "8a748359061ca078c29d38ed872d4623186aa1668685d3c04abcb39fbf361455",
+      "after_sha256": "c270726061cd75fdb4ba478caeae21fa1abf7d31e6b15874009af74341619106",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/investor_visuals/build_latest.py": {
       "original_path": "investor_visuals/build_latest.py",
       "before_sha256": "5eecf8025f41cfd9b98bf7c968fd76c4ac75876ac6ffa3a45600387c4e9ae546",
-      "after_sha256": "1c6b218cb03a81848f6ea999edf008cd5964ce0fb92240155d9cbf92213841e3",
+      "after_sha256": "34f00b06cf734af08b0e0914b3f5fb3048c522c1b0fc1c9a63ea13867bfd24b7",
       "comments_removed": 3,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "1c6b218cb03a81848f6ea999edf008cd5964ce0fb92240155d9cbf92213841e3"
+      ],
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/analyze.py": {
       "original_path": "operational_gap_study/analyze.py",
       "before_sha256": "8497602275b2befe9138059914f0f3e5338d61614a6ea40dfde019dbfb350c57",
-      "after_sha256": "f4899af9aaf80f435a618137c7623812fc42acb8b1dbd2cb5ad44668ccbc47c9",
+      "after_sha256": "67dfa1d9324b8b070b5c158c4c6ece8201e96331845ecbb61902886a9b217e90",
       "comments_removed": 1,
-      "hash_checks_updated": 1
+      "hash_checks_updated": 1,
+      "intermediate_sha256": [
+        "f4899af9aaf80f435a618137c7623812fc42acb8b1dbd2cb5ad44668ccbc47c9"
+      ],
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/audit_interpret.py": {
       "original_path": "operational_gap_study/audit_interpret.py",
       "before_sha256": "aa24f0ecced168b36022f481949fd169ed252a1d79b218b1af88a81d61d9720a",
-      "after_sha256": "aa24f0ecced168b36022f481949fd169ed252a1d79b218b1af88a81d61d9720a",
+      "after_sha256": "47db6593109b3c01741af1bb226a3eeea2366e2c0b286fd5a4c48038e6293732",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/calibrate.py": {
       "original_path": "operational_gap_study/calibrate.py",
       "before_sha256": "dfdcc4abf37aee63ad11c97e216fed6f2a27bec156419dba51ddd024aad0ea4b",
-      "after_sha256": "ce72bbed25cfea16646b31b70ed5d18bfe6e666023da888013143f020a15efcc",
+      "after_sha256": "442582991dcd80e5bcb02ae0b36dbf1f00f112db293044a0de83a597a8c72eb5",
       "comments_removed": 2,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "ce72bbed25cfea16646b31b70ed5d18bfe6e666023da888013143f020a15efcc"
+      ],
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/checks.py": {
       "original_path": "operational_gap_study/checks.py",
       "before_sha256": "e55e8439a82042c9e39e9cf2c7b6571390cf8f371311ee932f8c7cf16087176a",
-      "after_sha256": "e55e8439a82042c9e39e9cf2c7b6571390cf8f371311ee932f8c7cf16087176a",
+      "after_sha256": "67cb05371348cf51cf9895a6826922707f59d292650acf386f94fed7c042454a",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/cleanup.py": {
       "original_path": "operational_gap_study/cleanup.py",
       "before_sha256": "02fc7eda3ccf5e7544c16fe51fa4375e6633525bffe7b321e2ee63b83b1a2ae6",
-      "after_sha256": "14f00b873a7f90968a47ff8b9918a0b41316ab0ef492d6e7ab9f77782880c1d1",
+      "after_sha256": "d05837130b76c6aa9aaf82c92adbd06f7dc181dda9d76b76fb39f87cc0d41455",
       "comments_removed": 3,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "14f00b873a7f90968a47ff8b9918a0b41316ab0ef492d6e7ab9f77782880c1d1"
+      ],
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/correlation_check.py": {
       "original_path": "operational_gap_study/correlation_check.py",
       "before_sha256": "ff75c81fcaa352deaa88bfc210c3120e31d5be0ae52a5bd685a10057737220eb",
-      "after_sha256": "ff75c81fcaa352deaa88bfc210c3120e31d5be0ae52a5bd685a10057737220eb",
+      "after_sha256": "211713eba7fb0b5fb47a528005e608d460a9d2ec5a22ae63c5d23efdb76d9881",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/evolution_compare.py": {
       "original_path": "operational_gap_study/evolution_compare.py",
       "before_sha256": "17a3564402aabc6680bfa2c482f2f67c423e888898235832124f9a871715900e",
-      "after_sha256": "17a3564402aabc6680bfa2c482f2f67c423e888898235832124f9a871715900e",
+      "after_sha256": "11c4ddfe10a4a1680b4d2715c972906be302e17fe1e0faae605d4a205448ae4f",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/final_cleanup.py": {
       "original_path": "operational_gap_study/final_cleanup.py",
       "before_sha256": "2e226a9d0f616e09b885e13e334eff3a4a8cba5fb5eb904d351a8602a445dfc2",
-      "after_sha256": "2e226a9d0f616e09b885e13e334eff3a4a8cba5fb5eb904d351a8602a445dfc2",
+      "after_sha256": "524c467e39436f7e0d942de150cfeb67d7632dca2d30ec987f035c97e203343e",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/finish.py": {
       "original_path": "operational_gap_study/finish.py",
       "before_sha256": "bf27d7c3eef9675f242470972c8fb9108e780dbe7583f3835dc7e8ffaba39e9b",
-      "after_sha256": "bf27d7c3eef9675f242470972c8fb9108e780dbe7583f3835dc7e8ffaba39e9b",
+      "after_sha256": "cb8a164d67987e53bbe93ce490da4e0989270e1d4d88e9d692b5c9f2ea19f853",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/freeze_plan.py": {
       "original_path": "operational_gap_study/freeze_plan.py",
       "before_sha256": "8b2f3a90910eb8d63329446f03ae8a8e0c146855f6a66c21f35ffe5b04bc0d62",
-      "after_sha256": "8b2f3a90910eb8d63329446f03ae8a8e0c146855f6a66c21f35ffe5b04bc0d62",
+      "after_sha256": "a0da5cd51b68cb2dd7bb520b896c7f537de4f9a74991402a2cc4d14669aaa71c",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/inputs.py": {
       "original_path": "operational_gap_study/inputs.py",
       "before_sha256": "036743983510dd02844d68e3968065d4f915768d1c9718a1d8069e3831dfa455",
-      "after_sha256": "036743983510dd02844d68e3968065d4f915768d1c9718a1d8069e3831dfa455",
+      "after_sha256": "8f6363a4079d20d3821c2cf73717662be3f10684d2d2866086c91da30d7d8e5c",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/kernel.py": {
       "original_path": "operational_gap_study/kernel.py",
       "before_sha256": "b2208f3aa9c202064c10fe24001d646f16eed20af0ef28cf4250471398cc29b7",
-      "after_sha256": "b2208f3aa9c202064c10fe24001d646f16eed20af0ef28cf4250471398cc29b7",
+      "after_sha256": "3938a42f576161010570217134787fa4a94c4a4c9a4d944430f2f7df05703978",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 3
     },
     "studies/operational_gap_study/prepare.py": {
       "original_path": "operational_gap_study/prepare.py",
       "before_sha256": "ba6dc9105bd89d0081f17b6146d50708d68690ba8be4c4c9886efde453751bb1",
-      "after_sha256": "ba6dc9105bd89d0081f17b6146d50708d68690ba8be4c4c9886efde453751bb1",
+      "after_sha256": "f58f3e0d681ad7200565a5a99f864dbf82d33ec3198216f8c447ccb18cbbee4f",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/preserve_regressions.py": {
       "original_path": "operational_gap_study/preserve_regressions.py",
       "before_sha256": "e7a813f7bedd1fee0e81f99aafd98e6365227a6d8204d3067bcd79b11756fcfa",
-      "after_sha256": "a1c75c73d5a295dcd19befa4beda3fa42a0d916cf102657462017ce952bf1569",
+      "after_sha256": "b06b2ff403307d9f9d4a2a8db794547e0e8f69270d0eca4a4ea04c1aa4d928b6",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "a1c75c73d5a295dcd19befa4beda3fa42a0d916cf102657462017ce952bf1569"
+      ],
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/regression.py": {
       "original_path": "operational_gap_study/regression.py",
       "before_sha256": "5b6e781074a28bf9882456f56b3a7a3aaf232e37cff35bc5ce97e40e572e4384",
-      "after_sha256": "5b6e781074a28bf9882456f56b3a7a3aaf232e37cff35bc5ce97e40e572e4384",
+      "after_sha256": "26175693ac75896702a74f00861fc1fb3722dc4368b4085510baba1f78a8c8be",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/report.py": {
       "original_path": "operational_gap_study/report.py",
       "before_sha256": "953fb2977da3812131504aca4ce35782c66a3150d1376892393b5d0f97624662",
-      "after_sha256": "953fb2977da3812131504aca4ce35782c66a3150d1376892393b5d0f97624662",
+      "after_sha256": "88d4a18f757e2514b8dd25ae7b22eb02b2c918d9e85b2481bb072ed0971565c1",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/run.py": {
       "original_path": "operational_gap_study/run.py",
       "before_sha256": "7af5dd5231eeabbc69944eb10cf4950a33a03e2818b4f05db05301aefc9baf30",
-      "after_sha256": "7af5dd5231eeabbc69944eb10cf4950a33a03e2818b4f05db05301aefc9baf30",
+      "after_sha256": "6ac58126517faaa81847610df20f4998357a3565eca548317c968d2b19c50e35",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/settings.py": {
       "original_path": "operational_gap_study/settings.py",
       "before_sha256": "240e2560c277eb51f7a927038689ce9907c992c1175aa6f68a9fdec638616076",
-      "after_sha256": "240e2560c277eb51f7a927038689ce9907c992c1175aa6f68a9fdec638616076",
+      "after_sha256": "f41402983ef8d412a960facbb3a9f7cb5638d3dfbd62def93453041291fe7416",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/setup.py": {
       "original_path": "operational_gap_study/setup.py",
       "before_sha256": "00348d4aed25904ee2912f17cd4e9dd2750a1197ebfd20e289697b8764ee9a17",
-      "after_sha256": "00348d4aed25904ee2912f17cd4e9dd2750a1197ebfd20e289697b8764ee9a17",
+      "after_sha256": "9811dd34678365056df4a8bf938193b4b67e94a813eb0382b4581e8983b5745a",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/train.py": {
       "original_path": "operational_gap_study/train.py",
       "before_sha256": "0066a8b0cceec0078a0044578a13b3e0166d987e0d122ba9d3cb68c62dc80415",
-      "after_sha256": "09f4c238e741722197fe1a1d4033ac49d8549970b7007b2570db35f2dae77cb7",
+      "after_sha256": "57d795bf8fceb66962a37571a3916c16cc5c302c3028e00d20f300e9ab946806",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "09f4c238e741722197fe1a1d4033ac49d8549970b7007b2570db35f2dae77cb7"
+      ],
+      "docstrings_removed": 1
     },
     "studies/operational_gap_study/verify_outputs.py": {
       "original_path": "operational_gap_study/verify_outputs.py",
       "before_sha256": "f6561ae4be107ece4cc98c1121f9a5291b7fdfc72afc50461b63761fa904cd77",
-      "after_sha256": "81e306d8cbe3c0da890de5863bb86e1ae93e9a7f3ae5545fc6b150a8b6531e77",
+      "after_sha256": "a2dc8df2677e9483cd89f2b1750c1193ec7cbf80abe54f331165fda1459adf4f",
       "comments_removed": 0,
-      "hash_checks_updated": 1
+      "hash_checks_updated": 1,
+      "intermediate_sha256": [
+        "81e306d8cbe3c0da890de5863bb86e1ae93e9a7f3ae5545fc6b150a8b6531e77"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/analyze.py": {
       "original_path": "ppm_speed_study/analyze.py",
       "before_sha256": "3695b5f1802a6c6f3e2bf81d59f1cede5e64a9be639ca1fec33de25e93ac3eab",
-      "after_sha256": "c83f342648f4ea5b0c847fd88f3a2f5cbff318cadad5e806dcf23e651c324c35",
+      "after_sha256": "f063c79ccbe7096a611d55e3274962f7a28c71b040a614c7214067b3b91324b7",
       "comments_removed": 7,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "c83f342648f4ea5b0c847fd88f3a2f5cbff318cadad5e806dcf23e651c324c35"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/analyze_continuous.py": {
       "original_path": "ppm_speed_study/analyze_continuous.py",
       "before_sha256": "d23f03d59cc617a540a565d5b60246c375557ef52da092f7cad8c22a78cd242f",
-      "after_sha256": "56e2d173f637003f497aced33fe6e035e2a8a813de978e5c04e28cdf2c332310",
+      "after_sha256": "b96cdc0f76acd5cf403e39b40ddf105e11a110c7194f1e8157c509367316829d",
       "comments_removed": 3,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "56e2d173f637003f497aced33fe6e035e2a8a813de978e5c04e28cdf2c332310"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/analyze_destination_sensitivity.py": {
       "original_path": "ppm_speed_study/analyze_destination_sensitivity.py",
       "before_sha256": "d8d73ea3754c4e38f6bcf7d3f16888016938f65b23de7f8e47db06264d5e8f1a",
-      "after_sha256": "83400358569c2300d58e300f29bc7f45a02f06dab41bb92ae99f959c6d72c56b",
+      "after_sha256": "c39cf4ea5e8e2214dce16a0cb623ee3a95b29ddece6e0377cf1e1454e2d2d0bf",
       "comments_removed": 2,
-      "hash_checks_updated": 3
+      "hash_checks_updated": 3,
+      "intermediate_sha256": [
+        "83400358569c2300d58e300f29bc7f45a02f06dab41bb92ae99f959c6d72c56b"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/analyze_field_operation.py": {
       "original_path": "ppm_speed_study/analyze_field_operation.py",
       "before_sha256": "af80215a87f10bc4e6ecfcd1d781b42994955821d599e6058f7a7080d551f298",
-      "after_sha256": "a55b2e52084bca4681f7c1483937948a0c21dc57ab97d6be09477725f562ccdd",
+      "after_sha256": "a1e330235933063197a53c2c8319a00e1ab65cdf8d2133a0c35a274d00b4abdf",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "a55b2e52084bca4681f7c1483937948a0c21dc57ab97d6be09477725f562ccdd"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/analyze_ground_study.py": {
       "original_path": "ppm_speed_study/analyze_ground_study.py",
       "before_sha256": "606659af7d5571fe1ff94c03161fdcf8f28f3c90e0f3286bd59d0c713f9138d0",
-      "after_sha256": "3bedec668c6ce6c0907d07a20f9941b8bbbe62c5d5c6078cadb5666f67fcb014",
+      "after_sha256": "69e5cbd3a02ac13fb8ca96a43dcae6e83c77f3c93e73a031af5857f182f9e215",
       "comments_removed": 4,
-      "hash_checks_updated": 5
+      "hash_checks_updated": 5,
+      "intermediate_sha256": [
+        "3bedec668c6ce6c0907d07a20f9941b8bbbe62c5d5c6078cadb5666f67fcb014"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/analyze_project_bridge.py": {
       "original_path": "ppm_speed_study/analyze_project_bridge.py",
@@ -650,107 +843,146 @@
     "studies/ppm_speed_study/analyze_stationary.py": {
       "original_path": "ppm_speed_study/analyze_stationary.py",
       "before_sha256": "a7a25fa3acbbc12e40a942573db6f88a2ca47ab090c02689e391a8bc6bffb59b",
-      "after_sha256": "a7a25fa3acbbc12e40a942573db6f88a2ca47ab090c02689e391a8bc6bffb59b",
+      "after_sha256": "2c2dd92b77e4018864530df8f18f028c33a88891a60741d33f5fb3f59caf92ad",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/archived_ppm_estimator.py": {
       "original_path": "ppm_speed_study/archived_ppm_estimator.py",
       "before_sha256": "1cdd07aec3adaf673bc7b0c44fb4b5cffdfe40fcaf05056a9cc44c5f6189a4d5",
-      "after_sha256": "3a2d7d57553adda97cac5a225e352b2e658ef1a1b22f2a29c4cb8f06c3d4e2e9",
+      "after_sha256": "c3acaac30c566eaee69ff8e591b04e9d4a53e4d8a7dd844510633af69ef558ff",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "3a2d7d57553adda97cac5a225e352b2e658ef1a1b22f2a29c4cb8f06c3d4e2e9"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/audit_figures.py": {
       "original_path": "ppm_speed_study/audit_figures.py",
       "before_sha256": "e1c8c2b5040c01633e6a72aaa08f9c6c8be163dde8f4fa8f1ea81ff9f026967b",
-      "after_sha256": "4e2afc4538d962c259df6c8d7864680961ad042b5a700609114cef1fab58fe35",
+      "after_sha256": "85577f14c93d87848e02dc61d753af9ccc918e90f8b6eb48d682b8c6de391ca0",
       "comments_removed": 5,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "4e2afc4538d962c259df6c8d7864680961ad042b5a700609114cef1fab58fe35"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/audit_ppm_records.py": {
       "original_path": "ppm_speed_study/audit_ppm_records.py",
       "before_sha256": "980af2629c02e269d60b1cec27be27d226fa3ca0b7c743a56cc770eb701af52f",
-      "after_sha256": "980af2629c02e269d60b1cec27be27d226fa3ca0b7c743a56cc770eb701af52f",
+      "after_sha256": "f001c58b97e501f37698817f82c67d6c94927d7e61f7fc11013e7d32c9b9b6f3",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/build_continuous_report.py": {
       "original_path": "ppm_speed_study/build_continuous_report.py",
       "before_sha256": "b579d7dc60e11882a02c858175edb77a7ff468182ec423dc09ecc722cf8a6932",
-      "after_sha256": "5b2a44df47303599cb76af339ba0355ef5d71ae1db4283f4fa096fcfbc6d8c4d",
+      "after_sha256": "2d8cd676d4e8bfa34395de13d0cb9e8517216e9d1f5cbae77e077c29946e35a7",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "5b2a44df47303599cb76af339ba0355ef5d71ae1db4283f4fa096fcfbc6d8c4d"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/build_destination_report.py": {
       "original_path": "ppm_speed_study/build_destination_report.py",
       "before_sha256": "0b6ace8b290426bf29321053fed913c9e51af93e0be5c23628007f059dabc9ce",
-      "after_sha256": "0b6ace8b290426bf29321053fed913c9e51af93e0be5c23628007f059dabc9ce",
+      "after_sha256": "f73c51ef1195daab63a27b40eabb182a27e8b17463e4f49dff32b25e0592bcf8",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/build_field_report.py": {
       "original_path": "ppm_speed_study/build_field_report.py",
       "before_sha256": "6e494889e09eb75c282d330b665eb3feca0883660a4f042010ba6fa5e5c2de7b",
-      "after_sha256": "6e494889e09eb75c282d330b665eb3feca0883660a4f042010ba6fa5e5c2de7b",
+      "after_sha256": "e3bd558a8b6649e23b9cc0598a583172f36f4885f916a3ae7852e152546908f2",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/build_ground_report.py": {
       "original_path": "ppm_speed_study/build_ground_report.py",
       "before_sha256": "dbcf285cdae8de767ed3a7abc5d7ba3f47b9c135d8e59119c7e3e7d858267ed5",
-      "after_sha256": "dbcf285cdae8de767ed3a7abc5d7ba3f47b9c135d8e59119c7e3e7d858267ed5",
+      "after_sha256": "f3036707b8ad3813b83c743222595214944f7cca5d0d313b701e76e6d28d3b88",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/build_report.py": {
       "original_path": "ppm_speed_study/build_report.py",
       "before_sha256": "61b162e4f75230a89ec7190b603b5385ab013721c5b656f6e588b9b5a6531e1f",
-      "after_sha256": "61b162e4f75230a89ec7190b603b5385ab013721c5b656f6e588b9b5a6531e1f",
+      "after_sha256": "b8552889506d871d9e0630bc88995aec50b52c113145a3974182d66f0a12bbed",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/build_stationary_pdf.py": {
       "original_path": "ppm_speed_study/build_stationary_pdf.py",
       "before_sha256": "9c1f7dc0b0e07e7f7648a1c4cfd6481ab9c92c011c61cd68940b2e47bc1e050a",
-      "after_sha256": "06a34631914e22eed60378644d958b952bb1b90e4f26d0470dbd76d065cc9e35",
+      "after_sha256": "546e97e82b3cc1084bde9bc180a453a6262bee08ec98be66c0220f70459b0466",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "06a34631914e22eed60378644d958b952bb1b90e4f26d0470dbd76d065cc9e35"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/build_stress_report.py": {
       "original_path": "ppm_speed_study/build_stress_report.py",
       "before_sha256": "0fe8e7ddde6d0691e92df293e54b31e85a308810c227736941cb0a83214738ef",
-      "after_sha256": "0fe8e7ddde6d0691e92df293e54b31e85a308810c227736941cb0a83214738ef",
+      "after_sha256": "7bb8195a6bb3631086ed800cc2f95dbb99235119176805de2ee5eb652b465f35",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/build_visual_report.py": {
       "original_path": "ppm_speed_study/build_visual_report.py",
       "before_sha256": "0895b05f59e875ba3df237959df6bea068ce41c07bea2199de937eb2a961b4fd",
-      "after_sha256": "a0407805c4be8751e48f19cb67ef37056b2852917b8637a4e416daaf893a12e6",
+      "after_sha256": "3e2139ba5d27e921417714304d308bc6841693b47b45e8b3d1650b04ccccb453",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "a0407805c4be8751e48f19cb67ef37056b2852917b8637a4e416daaf893a12e6"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/calibrated_destination.py": {
       "original_path": "ppm_speed_study/calibrated_destination.py",
       "before_sha256": "5b321a653511fb9cb2e56fa1b3f8b8354ff27cdd6cc6636abfe71d4d8639c2e3",
-      "after_sha256": "cfa239c8be6c684c7f69700fd86059af04fc135e59eddb3571b5be43ad5464fc",
+      "after_sha256": "1ce6de9b51c83e8eea30b69034b4c171e10cdf95ac342e27d5a6ae102369e9af",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "cfa239c8be6c684c7f69700fd86059af04fc135e59eddb3571b5be43ad5464fc"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/calibrated_kernel.py": {
       "original_path": "ppm_speed_study/calibrated_kernel.py",
       "before_sha256": "f9994e20411d63de3bcb506bbe7d22cf0d837ba9cbfd7590115fb07b5841d0c1",
-      "after_sha256": "a40297d85f784f06d1239ad7dfa7e01fcecf1cf0e8290af73d2b2869d9f66e8e",
+      "after_sha256": "d05a7b2d50fb7592c5a42b74ec7cae67cf12e14c71ccaca9f8ef9fcdcbf8bc89",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "a40297d85f784f06d1239ad7dfa7e01fcecf1cf0e8290af73d2b2869d9f66e8e"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/check_continuous.py": {
       "original_path": "ppm_speed_study/check_continuous.py",
       "before_sha256": "0ab533936c9c425164ae867b30b6fcc66ace8886a6d27cfb8ac732b3375f1963",
-      "after_sha256": "0bbebc34c21ff0e82d12d010ecab70678ce743191b90afeafaa6f8ff10de5234",
+      "after_sha256": "c16c8a7a0e6941b88fb00840bae4a5afafb3e74540d42c5d736b3eccb600f4e9",
       "comments_removed": 3,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "0bbebc34c21ff0e82d12d010ecab70678ce743191b90afeafaa6f8ff10de5234"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/check_field_operation.py": {
       "original_path": "ppm_speed_study/check_field_operation.py",
@@ -762,261 +994,352 @@
     "studies/ppm_speed_study/check_stress.py": {
       "original_path": "ppm_speed_study/check_stress.py",
       "before_sha256": "b1aab243a4510bee8d54a4611d121aa5dcc7f111c49120a57d62ee7a9dae3a03",
-      "after_sha256": "123e50daaa2fe445cd61a08a6beef03fd367f0bf75288235a73d5f16ce06bd34",
+      "after_sha256": "d2c273b4193e48b6dc7e46f3601307ed155de0e09571c392e3b228aa4adb1840",
       "comments_removed": 4,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "123e50daaa2fe445cd61a08a6beef03fd367f0bf75288235a73d5f16ce06bd34"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/continuous_animation.py": {
       "original_path": "ppm_speed_study/continuous_animation.py",
       "before_sha256": "bf13f9b885b2c21c20ee1997d84dce97eb30831c3c0ae57ce69de9d7a6e372df",
-      "after_sha256": "bf13f9b885b2c21c20ee1997d84dce97eb30831c3c0ae57ce69de9d7a6e372df",
+      "after_sha256": "bcc03d9c820a9dd9d3892872ed29ebd2e34aefd1f7347398aab603d99ffa915d",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/continuous_extras.py": {
       "original_path": "ppm_speed_study/continuous_extras.py",
       "before_sha256": "0df8671ac8651e06f764e857cbce0765ad9ffa7fdeeedc64314f9c18b08de9ba",
-      "after_sha256": "35701187d438a32b07889a4daa470f89b34089e0515442e9074da61e6b747481",
+      "after_sha256": "53ec42dbf9fb4268d3f4ddc8306208828ac2c76cc2f4784af75c00ddadf5671b",
       "comments_removed": 4,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "35701187d438a32b07889a4daa470f89b34089e0515442e9074da61e6b747481"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/continuous_kernel.py": {
       "original_path": "ppm_speed_study/continuous_kernel.py",
       "before_sha256": "13b9aed90d0bf68faf5401dbc351ac81ea34a49010ba2f916c67f3b441e24702",
-      "after_sha256": "b754660f06c597e81c20b64faf19b015db87436d2b2326229d1ce797f45223e4",
+      "after_sha256": "873b799e6b85ba4f6099cb1331323ce0e6bdfb3493c3610b90aa52635a1b4cf0",
       "comments_removed": 3,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "b754660f06c597e81c20b64faf19b015db87436d2b2326229d1ce797f45223e4"
+      ],
+      "docstrings_removed": 2
     },
     "studies/ppm_speed_study/continuous_study.py": {
       "original_path": "ppm_speed_study/continuous_study.py",
       "before_sha256": "723e9c4fcd467cc8cbb2754f368f41add6b4e54c98843f59119c4e44aa68643c",
-      "after_sha256": "91f3feb018025b44d720d6c892b14c5bf87856d94422536551fe97327947015e",
+      "after_sha256": "94a2fd43aba86c1d91b1e4d1965b22fe384742f4dffc1b920f25efb7e630d514",
       "comments_removed": 8,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "91f3feb018025b44d720d6c892b14c5bf87856d94422536551fe97327947015e"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/destination_checks.py": {
       "original_path": "ppm_speed_study/destination_checks.py",
       "before_sha256": "4d6872f1b3a38b6e7e325090000e2f3c8cd3c188047269fb39a6cab1d4601af6",
-      "after_sha256": "4d6872f1b3a38b6e7e325090000e2f3c8cd3c188047269fb39a6cab1d4601af6",
+      "after_sha256": "fce5b61623425916252f0a715bbf3d94ebabc107d72493808827d587b5695482",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/destination_checks_extended.py": {
       "original_path": "ppm_speed_study/destination_checks_extended.py",
       "before_sha256": "df55e569dcc9e8c661dabb129bd80c36a6862bf8ca925657784fbf7f5e252328",
-      "after_sha256": "df55e569dcc9e8c661dabb129bd80c36a6862bf8ca925657784fbf7f5e252328",
+      "after_sha256": "5588b809a7203547aad8f5b13f89bdd7ffb450bb5230c518ca83c4c5d086caa7",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/destination_engine.py": {
       "original_path": "ppm_speed_study/destination_engine.py",
       "before_sha256": "0ff548eef4d8c977b08477ec9f4fc526a0c8db921b197500bad2cba7b0fde493",
-      "after_sha256": "90daa42e02827e15ef16258b1d0e6ec78363114415db48b218a18d1d012e9ab2",
+      "after_sha256": "a15dfc3f7a1cab8ae412307803b9db3f86b337f9fad3d705497ce2d427ae7269",
       "comments_removed": 8,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "90daa42e02827e15ef16258b1d0e6ec78363114415db48b218a18d1d012e9ab2"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/destination_sensitivity.py": {
       "original_path": "ppm_speed_study/destination_sensitivity.py",
       "before_sha256": "41a213bed45e6070bd2168f2775700d7210807d8d2739f95f69f9b6be0834dd8",
-      "after_sha256": "87df4669aa50ccc5a278fc26d78a010e32199806571f902601b83f189cb3313f",
+      "after_sha256": "87a64c3d2f5537286ac274ba0f6a9e885076dbb7eb069767244e660d8acf3113",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "87df4669aa50ccc5a278fc26d78a010e32199806571f902601b83f189cb3313f"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/dr_reference.py": {
       "original_path": "ppm_speed_study/dr_reference.py",
       "before_sha256": "3782144d2467e5b7ce5b41f7bd2d7e6bad92df4b3b2b5a5a5bbe380639f64898",
-      "after_sha256": "1ceefbfe528e076a3994b8667e402501df2768da84df47ac1752b8f1a3d42ad0",
+      "after_sha256": "a95eba2228bcb4d2468e3a125df757b0ecd16283adec76054d00e9fb988040b0",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "1ceefbfe528e076a3994b8667e402501df2768da84df47ac1752b8f1a3d42ad0"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/extra_checks.py": {
       "original_path": "ppm_speed_study/extra_checks.py",
       "before_sha256": "2ab161d8d3e58465bfa3614bb95c43636ec13b15453a7728120db8ac8c9f2f83",
-      "after_sha256": "2ab161d8d3e58465bfa3614bb95c43636ec13b15453a7728120db8ac8c9f2f83",
+      "after_sha256": "2187cc737be35a8e423c078770d30d720f699eed9df4b66db5a1d4aa01213b36",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/field_animation.py": {
       "original_path": "ppm_speed_study/field_animation.py",
       "before_sha256": "baf39604c02c0bc9319a2c5133e2a0f90058aa998f627a59efb9f0ecf94a177c",
-      "after_sha256": "baf39604c02c0bc9319a2c5133e2a0f90058aa998f627a59efb9f0ecf94a177c",
+      "after_sha256": "41f0c0089ddccd30d92032053f0a83ae643ea177e044ea44eb93c91439f30855",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/field_convergence.py": {
       "original_path": "ppm_speed_study/field_convergence.py",
       "before_sha256": "3e07f41cc55584a91a75da0319d22c1e373ea155112c3a1e91a1da585c74584b",
-      "after_sha256": "3e07f41cc55584a91a75da0319d22c1e373ea155112c3a1e91a1da585c74584b",
+      "after_sha256": "ebdd58fdc6349896c7d28af6a61d4438df6a9d260e0d072f35259e01f33748b2",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/field_kernel.py": {
       "original_path": "ppm_speed_study/field_kernel.py",
       "before_sha256": "04b0e4f257a3a89e65ab0388751e0f9382bd68102317b82500096c5278935e20",
-      "after_sha256": "96a2cb2a09f67ad0c16583177395b859f7d95751eed5d9b269770ac8a103ead8",
+      "after_sha256": "f8068079d18f5f44a50f1a2cc14f1586039c296b0f667622c4f99402abfb5c27",
       "comments_removed": 2,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "96a2cb2a09f67ad0c16583177395b859f7d95751eed5d9b269770ac8a103ead8"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/field_operation.py": {
       "original_path": "ppm_speed_study/field_operation.py",
       "before_sha256": "0d0f61e94463202555e3b2464fee0e23faf9f5d755b7e04c0b5576bf451aaa4e",
-      "after_sha256": "0736f9d6431941899538fcc37cf5339edeaa2b1d0c3ce60d872a41c5058ba38e",
+      "after_sha256": "9c6dfcedbf1a341c14ca1eb36ccc6df7db0acb152972eb5d00770d99924a06dd",
       "comments_removed": 7,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "0736f9d6431941899538fcc37cf5339edeaa2b1d0c3ce60d872a41c5058ba38e"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/finish_continuous.py": {
       "original_path": "ppm_speed_study/finish_continuous.py",
       "before_sha256": "35b651b83cf83681bf7e5f1eb715b3cdcfd43d84d595387d5786592c5bc26f93",
-      "after_sha256": "35b651b83cf83681bf7e5f1eb715b3cdcfd43d84d595387d5786592c5bc26f93",
+      "after_sha256": "13939b897ebd24bccf2b5f79cecc26a2d99480447a44a2d158c3c4e760ed5134",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/finish_destination_sensitivity.py": {
       "original_path": "ppm_speed_study/finish_destination_sensitivity.py",
       "before_sha256": "a858945e1d09e5066603647f495ead2a66f8d6da3b2fce3e8f0df2f726c95414",
-      "after_sha256": "a858945e1d09e5066603647f495ead2a66f8d6da3b2fce3e8f0df2f726c95414",
+      "after_sha256": "fda80e531fcd31786660a358e0b4c9548773ad02f8a5945f5ea520e99954b426",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/finish_field_operation.py": {
       "original_path": "ppm_speed_study/finish_field_operation.py",
       "before_sha256": "483f8ef9f019553f5d4516b8f87bdc2ecb58c8f1a258d545f94e8d424d2d05da",
-      "after_sha256": "483f8ef9f019553f5d4516b8f87bdc2ecb58c8f1a258d545f94e8d424d2d05da",
+      "after_sha256": "41eaa61a37f8d4b01a1d38cbfa835ceddb6b2ccb2ca6541b42c2517def28b01c",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/finish_ground_study.py": {
       "original_path": "ppm_speed_study/finish_ground_study.py",
       "before_sha256": "5b5ed77c2f26252279ad00909d4e1a0c73e0df175f7358c0960c717f98a2c3a3",
-      "after_sha256": "981bb531f3609e941bff608a6ca4847bcec0da3b0c8dd8558901b1ddabc46102",
+      "after_sha256": "b38880a9978493caca263ae124556a114463dac8d55bf700cb4fc37a99a562ff",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "981bb531f3609e941bff608a6ca4847bcec0da3b0c8dd8558901b1ddabc46102"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/grid_check.py": {
       "original_path": "ppm_speed_study/grid_check.py",
       "before_sha256": "e1aa36afce9cb22357254f60d0f0bf0a8106d12cb1ea04c7c29e601efbe5efce",
-      "after_sha256": "e1aa36afce9cb22357254f60d0f0bf0a8106d12cb1ea04c7c29e601efbe5efce",
+      "after_sha256": "089f9ac56ed352ec341100c8331b1f50568017bde1330d21225a19a4a0c5e116",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/ground_engine.py": {
       "original_path": "ppm_speed_study/ground_engine.py",
       "before_sha256": "669366012bcab6c100dc1c7387c7cd963c87c289e5e100f3b923587a022d1cdf",
-      "after_sha256": "d88c788406c2c166ae690633196ffb794a37e69b12fe73a72e7ec5632c09a025",
+      "after_sha256": "5412d007b1f26deab6e8fed35519a63a1f6b9f29b559e027b1243ed049f33b84",
       "comments_removed": 8,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "d88c788406c2c166ae690633196ffb794a37e69b12fe73a72e7ec5632c09a025"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/ground_high_particle.py": {
       "original_path": "ppm_speed_study/ground_high_particle.py",
       "before_sha256": "b62197e4109b602dd0f7cf9e444b627877bc59e354dcfd921c32d9f743d4f708",
-      "after_sha256": "b62197e4109b602dd0f7cf9e444b627877bc59e354dcfd921c32d9f743d4f708",
+      "after_sha256": "30561ca6f47e846326886c353e06753e85acb391aefb8c7030b29ca64428d16c",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/ground_kernel.py": {
       "original_path": "ppm_speed_study/ground_kernel.py",
       "before_sha256": "aa1a9799599b20fae11c24277ceac5cceffcd74d54ff32abee7f9ebc53e8c883",
-      "after_sha256": "aa1a9799599b20fae11c24277ceac5cceffcd74d54ff32abee7f9ebc53e8c883",
+      "after_sha256": "77c102d5a2aac069edc6d9839951b8488b5d5f715233cb6a5ca86851c31a3734",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/ground_launch_calibration.py": {
       "original_path": "ppm_speed_study/ground_launch_calibration.py",
       "before_sha256": "c50e6e3a80d9e53c8d9e9f9e3ddad3227f9aca72f631e82daf745f502a3b808f",
-      "after_sha256": "656d7deb07e124dc73d8fb364865efc6cb3a7b92ae0923d6f65422749f73130f",
+      "after_sha256": "594de5eac703699d2d8bc831559eac41426c6388e02479d6e69a7f6c25d842fa",
       "comments_removed": 2,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "656d7deb07e124dc73d8fb364865efc6cb3a7b92ae0923d6f65422749f73130f"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/ground_numerical_checks.py": {
       "original_path": "ppm_speed_study/ground_numerical_checks.py",
       "before_sha256": "527703f1052aec2456b998a1f28e4b42e08747eff200160989cf6667b3e6fc50",
-      "after_sha256": "527703f1052aec2456b998a1f28e4b42e08747eff200160989cf6667b3e6fc50",
+      "after_sha256": "10d12035be8dfcf295e37e58986f996ca5f6a262c473bd881fefb49ee7ea5aa6",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/ground_study.py": {
       "original_path": "ppm_speed_study/ground_study.py",
       "before_sha256": "3d249957c37ff767cfe1b48d95b4932f3a80b2f2fc9302fda306988ecaad5ed4",
-      "after_sha256": "300361bea01996546babb67659fa2c572b957cd88d1964c883bc527cf14f8e2f",
+      "after_sha256": "46a9447b807092a82ca9acf51906a3bbae4216e37580e486b88be1c97f59a3cc",
       "comments_removed": 2,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "300361bea01996546babb67659fa2c572b957cd88d1964c883bc527cf14f8e2f"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/ground_z_engine.py": {
       "original_path": "ppm_speed_study/ground_z_engine.py",
       "before_sha256": "8a03aeabe7eb998e6874f5508924181408e32a9b011129aedce80f82c5bbdb8e",
-      "after_sha256": "47d205731cb97b4fe78db5561f465cd06ff6db7c88b39408084ed35c9c617b3d",
+      "after_sha256": "918e403e7513ee804d88d61367de2b7597d621d3ed3b3a7718ac0096801c75e5",
       "comments_removed": 8,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "47d205731cb97b4fe78db5561f465cd06ff6db7c88b39408084ed35c9c617b3d"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/ground_z_route.py": {
       "original_path": "ppm_speed_study/ground_z_route.py",
       "before_sha256": "23edcd0ffb67035956fccf4453d434b2b6f02749f8c5970f9aecbf1f623f49a0",
-      "after_sha256": "23edcd0ffb67035956fccf4453d434b2b6f02749f8c5970f9aecbf1f623f49a0",
+      "after_sha256": "d76a5a84633cdfb499912b5cec86a3f8146eca1afc4ff943bbbc2deb53341aef",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/legacy_route_geometry.py": {
       "original_path": "ppm_speed_study/legacy_route_geometry.py",
       "before_sha256": "ef772269e825cbfb19ced9e284beb6cf98262580eb06f72edbea54d9412425e2",
-      "after_sha256": "b14c234c7cc41ffeb60bb65273c3b6386afca15c341cbc2848737f9137a07124",
+      "after_sha256": "a3d32ad7b002ea681d8e4cd44816a3b5f1017ad80a112fe4487d5e1c4e775032",
       "comments_removed": 2,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "b14c234c7cc41ffeb60bb65273c3b6386afca15c341cbc2848737f9137a07124"
+      ],
+      "docstrings_removed": 2
     },
     "studies/ppm_speed_study/package_continuous.py": {
       "original_path": "ppm_speed_study/package_continuous.py",
       "before_sha256": "574bf114890e69eebbcacff68f00f2dd873b8035a68b68d59a4e0f327c08ccf7",
-      "after_sha256": "574bf114890e69eebbcacff68f00f2dd873b8035a68b68d59a4e0f327c08ccf7",
+      "after_sha256": "3fb0218f0fb992eabec604e0c8c3c7c9ef2ae36a62979ef89c31e7b11ee3bbcd",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/package_destination_sensitivity.py": {
       "original_path": "ppm_speed_study/package_destination_sensitivity.py",
       "before_sha256": "e40afab71911d243b4c241e3d765d218f4cc1fe66336fe203aa96c2287b275a0",
-      "after_sha256": "e40afab71911d243b4c241e3d765d218f4cc1fe66336fe203aa96c2287b275a0",
+      "after_sha256": "f9057b25e842e0320849e9cd287a57ef79509c6a19514bc7719a9d0e916ab533",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/package_field_operation.py": {
       "original_path": "ppm_speed_study/package_field_operation.py",
       "before_sha256": "4a588877512c0c5c43cb314370aaa410f870419a876837ad7a4506dd6536a374",
-      "after_sha256": "4a588877512c0c5c43cb314370aaa410f870419a876837ad7a4506dd6536a374",
+      "after_sha256": "90b27cb091704882154fa4d664854229b87e05494626ab7cd8dc74a86da7c4cf",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/package_ground_study.py": {
       "original_path": "ppm_speed_study/package_ground_study.py",
       "before_sha256": "d25adfa7b015c6474b30f2c1cdaa22b520f1e37fb57610b2b53fdebf8453b00c",
-      "after_sha256": "d25adfa7b015c6474b30f2c1cdaa22b520f1e37fb57610b2b53fdebf8453b00c",
+      "after_sha256": "ddc897a0a1d7fc2e8b0bdc49feea593eb9caf2e7ad67df35a26231f372a51e2c",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/package_visual_audit.py": {
       "original_path": "ppm_speed_study/package_visual_audit.py",
       "before_sha256": "c820bea101005c15378c17d7d50d370f964b0b77e2825769d973649bc6698c91",
-      "after_sha256": "49e79487a1edb23fd25e0aeccf6561068c24fdf6331045e2a3f0dcdf2e062e02",
+      "after_sha256": "39c60e8117b8f3e9d8b55aabcbc0c122b6b97bac15b853896ba57c9acfbfb096",
       "comments_removed": 2,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "49e79487a1edb23fd25e0aeccf6561068c24fdf6331045e2a3f0dcdf2e062e02"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/ppm_waveform.py": {
       "original_path": "ppm_speed_study/ppm_waveform.py",
       "before_sha256": "3cb12fa2d632a96da41c1c4e1f75d5d6e415af2d4c8be6c39284df2119841df2",
-      "after_sha256": "1fc5f147f204626f289b6be43fa1602926a019998af2de6ed66b7df963a29621",
+      "after_sha256": "2b14cba6f78f14a12cdcedd52a25ffbdf2e3da35119e2500f69118cfb96b4d4b",
       "comments_removed": 3,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "1fc5f147f204626f289b6be43fa1602926a019998af2de6ed66b7df963a29621"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/presentation_animation.py": {
       "original_path": "ppm_speed_study/presentation_animation.py",
       "before_sha256": "94450fdb20a5d05020aae6bcefbc18ef1b9f25b3093c872232f9d736c46d1354",
-      "after_sha256": "43584e6bac2c0d3e1d21e8382ce301d7f70c7d7e080c538c2e3242e246bb7cec",
+      "after_sha256": "f3108fe39704821119126064d96ed375524eb5ec985f90dd95e330fad26fcdd2",
       "comments_removed": 7,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "43584e6bac2c0d3e1d21e8382ce301d7f70c7d7e080c538c2e3242e246bb7cec"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/project_adapter.py": {
       "original_path": "ppm_speed_study/project_adapter.py",
       "before_sha256": "1648eab68e44c88eafc27b788230da90a45b2be1503761436fcf9ecf90c85bec",
-      "after_sha256": "1648eab68e44c88eafc27b788230da90a45b2be1503761436fcf9ecf90c85bec",
+      "after_sha256": "3592f5fcdb7c9284de3582ba6128a02e94199d617a67a8afdf049a95f9a03bbb",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/project_bridge.py": {
       "original_path": "ppm_speed_study/project_bridge.py",
@@ -1028,16 +1351,24 @@
     "studies/ppm_speed_study/project_engine.py": {
       "original_path": "ppm_speed_study/project_engine.py",
       "before_sha256": "ccce4ba8e3052c78170606922c7381b706a171608b686dc0000ebee8823e4ff0",
-      "after_sha256": "9a443399d03e637edfb731ddf9b65c8789a04361a9d23f0bd7dfb372d4879528",
+      "after_sha256": "eb08e668bda8b52fd4ef3faadfd005ff36bbeddac80e3a93f6d08122bfd19dba",
       "comments_removed": 8,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "9a443399d03e637edfb731ddf9b65c8789a04361a9d23f0bd7dfb372d4879528"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/replay_navigation_log.py": {
       "original_path": "ppm_speed_study/replay_navigation_log.py",
       "before_sha256": "e199759175fb6f531838762f0e6edb821bc21ef9729ca0afdd80ebaba07fe1cd",
-      "after_sha256": "aa8be1cd53d581986c01e6b2b0ff84851946b09b739ec31ef18e0c67c31a34da",
+      "after_sha256": "0f918b370297c61b0137140232d74a492185760ba61c57e22a941953acc48a30",
       "comments_removed": 1,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "aa8be1cd53d581986c01e6b2b0ff84851946b09b739ec31ef18e0c67c31a34da"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/report_project_bridge.py": {
       "original_path": "ppm_speed_study/report_project_bridge.py",
@@ -1049,128 +1380,197 @@
     "studies/ppm_speed_study/stationary.py": {
       "original_path": "ppm_speed_study/stationary.py",
       "before_sha256": "fcb9d2a0589fbd0e6ced1495c07b6277e8ceb70a12b0d93eeb46cdd1bea5a7ec",
-      "after_sha256": "ecf1fce5fc88d354d53c952b2faee1b70e4c977474824902e7a283ad2c0f58c1",
+      "after_sha256": "e04faaf099d4cea0989e2f6d63bbcff620e4b747e4b70f0cd5e4f1f345e872ad",
       "comments_removed": 2,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "ecf1fce5fc88d354d53c952b2faee1b70e4c977474824902e7a283ad2c0f58c1"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/stress.py": {
       "original_path": "ppm_speed_study/stress.py",
       "before_sha256": "1aea0ca0d72b7c88006743e48cbe5c5fa0ddd23094e0a2338a4155f4a77a40e4",
-      "after_sha256": "77ee76903d1c6ddfabd5378d0440a6ede2fa85df1b1f3855763886e5ab696683",
+      "after_sha256": "40288550d0aacb0d15c49389f0febf8deeec71389031ec03f794bc92ab6b50fd",
       "comments_removed": 4,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "77ee76903d1c6ddfabd5378d0440a6ede2fa85df1b1f3855763886e5ab696683"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/stress_analysis.py": {
       "original_path": "ppm_speed_study/stress_analysis.py",
       "before_sha256": "0667b79beca3ff30e735811011b9aeee1e3ae5d869ae4581e1fc5a821ddaf362",
-      "after_sha256": "c716e6652ef50b3a769c8958e43ddbd86b4cb8e1b6f23f6c97c0dc7723f38732",
+      "after_sha256": "69506283b0f79cb94c12f26a5bb8acd266a3b5e72c135341131e43b78865945c",
       "comments_removed": 2,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "c716e6652ef50b3a769c8958e43ddbd86b4cb8e1b6f23f6c97c0dc7723f38732"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/stress_convergence.py": {
       "original_path": "ppm_speed_study/stress_convergence.py",
       "before_sha256": "41ded401e869fc6427a5a33b251326c5f7661287cad03cb9ac49e70a539c019e",
-      "after_sha256": "41ded401e869fc6427a5a33b251326c5f7661287cad03cb9ac49e70a539c019e",
+      "after_sha256": "367295bd8c71c6541cc842617eba9f133c885c0a3419347e6b7741ea82a36922",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/stress_kernel.py": {
       "original_path": "ppm_speed_study/stress_kernel.py",
       "before_sha256": "9eca6b7d246231daa67093241058fd58eb7a3c41cd62bace35589a262b28b8e2",
-      "after_sha256": "6a478b734bbe647480ab44ec6bd18ca5e2680ece339547766fb2043f28509100",
+      "after_sha256": "76fc3844416aa5e9c00c104116e6e65c9a94297ef5287dc3ad70f4f0d15f606e",
       "comments_removed": 2,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "6a478b734bbe647480ab44ec6bd18ca5e2680ece339547766fb2043f28509100"
+      ],
+      "docstrings_removed": 3
     },
     "studies/ppm_speed_study/stress_paired.py": {
       "original_path": "ppm_speed_study/stress_paired.py",
       "before_sha256": "61334fe62fba47c310e06fa67991044cb2a99146cf7377e912943ab172a3b4cf",
-      "after_sha256": "61334fe62fba47c310e06fa67991044cb2a99146cf7377e912943ab172a3b4cf",
+      "after_sha256": "9892bc87e5deeb2fd6c4164e931b7d6b122ba4c1f8ce9551079ec67da6d3864d",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/study.py": {
       "original_path": "ppm_speed_study/study.py",
       "before_sha256": "38d196fa39596b2df66bea57453ef13d034eccea450165cb7556899c7086c58a",
-      "after_sha256": "3359b3a6c3ea4ad5bf84294c3830a59138da3c01e6b58f2b8c6d39e6c6964289",
+      "after_sha256": "0fec31f89b4b9e073556f4b47338455f10ca22d452cd2bc77a2688d3b7afcf40",
       "comments_removed": 13,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "3359b3a6c3ea4ad5bf84294c3830a59138da3c01e6b58f2b8c6d39e6c6964289"
+      ],
+      "docstrings_removed": 3
     },
     "studies/ppm_speed_study/verify_continuous.py": {
       "original_path": "ppm_speed_study/verify_continuous.py",
       "before_sha256": "e5a9b9e1522212ad0717b4ffe1c4d09cb5e6ddc71223568dc71ac9bd54c29ef1",
-      "after_sha256": "605bb1d55902cf92bfe9318cdf38d8b9832edd7936dd5912b4383d3e5eb6ce50",
+      "after_sha256": "85645f6ab77eb59308e00b1c7521d8d80e1a013ebf13a9f07d7a9b7aaf028b0c",
       "comments_removed": 1,
-      "hash_checks_updated": 2
+      "hash_checks_updated": 2,
+      "intermediate_sha256": [
+        "605bb1d55902cf92bfe9318cdf38d8b9832edd7936dd5912b4383d3e5eb6ce50"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/verify_field_operation.py": {
       "original_path": "ppm_speed_study/verify_field_operation.py",
       "before_sha256": "718c850ffd94ff604326bb131640b5dd5281c4bd446534868a3427e24b3d031d",
-      "after_sha256": "18ea701896449f496a48c9d9d6b37284da4e2f5519ddaafc137cbc6696ad119c",
+      "after_sha256": "a5641c1f37a4b6c717826b625590d91b1ab4218130c933b7bfc13d307a62d756",
       "comments_removed": 2,
-      "hash_checks_updated": 2
+      "hash_checks_updated": 2,
+      "intermediate_sha256": [
+        "18ea701896449f496a48c9d9d6b37284da4e2f5519ddaafc137cbc6696ad119c"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/verify_results.py": {
       "original_path": "ppm_speed_study/verify_results.py",
       "before_sha256": "f21199eb8afd9866fadda30bd12c73ec4c9b30727a1c321e9d66fa60bdef73e1",
-      "after_sha256": "f21199eb8afd9866fadda30bd12c73ec4c9b30727a1c321e9d66fa60bdef73e1",
+      "after_sha256": "9a923a8cf8280ecae3c58abb510df71fb24bad2e63fa47fdbe895051f3900dd0",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/verify_stress.py": {
       "original_path": "ppm_speed_study/verify_stress.py",
       "before_sha256": "6e3972977a7811004fbd5e0857dfb1e7299792cfa2779393c1276321f3c3a49c",
-      "after_sha256": "6e3972977a7811004fbd5e0857dfb1e7299792cfa2779393c1276321f3c3a49c",
+      "after_sha256": "359110cb034971291327b302d3df541cd330fe590f8f8e76233772294252aad1",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/verify_visual_audit.py": {
       "original_path": "ppm_speed_study/verify_visual_audit.py",
       "before_sha256": "81ab458ee70437a72220e6081a17791bdb639001ca4964e88803e521221286d0",
-      "after_sha256": "aa539eedf56d5f090a1daf94fa06e5f11eaa5c4e211c60d998a39756ddfddebe",
+      "after_sha256": "bd57b104a430a0dedd53b267a0f4bedb3dbfa73b9a5a587d69f2f5d372456461",
       "comments_removed": 0,
-      "hash_checks_updated": 1
+      "hash_checks_updated": 1,
+      "intermediate_sha256": [
+        "aa539eedf56d5f090a1daf94fa06e5f11eaa5c4e211c60d998a39756ddfddebe"
+      ],
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/visual_audit.py": {
       "original_path": "ppm_speed_study/visual_audit.py",
       "before_sha256": "f52ef3bd37021e5c84a630de24d2d16d52e9e9b72a4550d4d5e812503e225bd4",
-      "after_sha256": "f52ef3bd37021e5c84a630de24d2d16d52e9e9b72a4550d4d5e812503e225bd4",
+      "after_sha256": "226939c43cb6f53b1fa6ac5b2d3e683280d66c2a6113614c0ba2d997015a2498",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/ppm_speed_study/visual_audit/grid_replay.py": {
       "original_path": "ppm_speed_study/visual_audit/grid_replay.py",
       "before_sha256": "934240f90efc00aa68e65b8b52fdfd8d846a5663832f4bc85f68e9886a809b5c",
-      "after_sha256": "934240f90efc00aa68e65b8b52fdfd8d846a5663832f4bc85f68e9886a809b5c",
+      "after_sha256": "acdfad6856c43a213e4182ba330c580b60b559d474c16d6ee3d5b835d6a2581f",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/short_flight_study/engine.py": {
       "original_path": "short_flight_study/engine.py",
       "before_sha256": "10d5878cd4d41d7044def520933b2a5169f9ae60ee58573fc6ec519ab7869983",
-      "after_sha256": "f3b1df5b38a23eb1e993118f71e8fdfc89e2b29f5cb93ed4cc5b6a0c9e01be20",
+      "after_sha256": "22b9db84ddcc7208acf3538677174505730b239927b701ba5015ff19b8a23ed7",
       "comments_removed": 8,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "f3b1df5b38a23eb1e993118f71e8fdfc89e2b29f5cb93ed4cc5b6a0c9e01be20"
+      ],
+      "docstrings_removed": 3
     },
     "studies/short_flight_study/make_report.py": {
       "original_path": "short_flight_study/make_report.py",
       "before_sha256": "fc2148bb56698fc42c4994b91c9c13b46906e751ce3e82aa6815732bca39e08b",
-      "after_sha256": "fc2148bb56698fc42c4994b91c9c13b46906e751ce3e82aa6815732bca39e08b",
+      "after_sha256": "fe64241c26ef3130303a7d63f7a62ad7ed2c5a3f4bda1f104007933724461845",
       "comments_removed": 0,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "docstrings_removed": 1
     },
     "studies/short_flight_study/prepare.py": {
       "original_path": "short_flight_study/prepare.py",
       "before_sha256": "1307b3f722ed15765f17a774cd83169df45e905267b6e4b8fbd1e4207c594a7f",
-      "after_sha256": "4a32f3eba391178a314b08caced76ccbb0634b4a623cc8d9bdef49b77c0e9166",
+      "after_sha256": "f9478f757b4e43cf8c44705089c67cc2befffa49ca30ad48a3ff549e2cc96ccd",
       "comments_removed": 3,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "4a32f3eba391178a314b08caced76ccbb0634b4a623cc8d9bdef49b77c0e9166"
+      ],
+      "docstrings_removed": 2
     },
     "studies/short_flight_study/run.py": {
       "original_path": "short_flight_study/run.py",
       "before_sha256": "611c38f53c7d6aabdb721bc9924af6c691a159e5bacf92d776eefc1da6e07752",
-      "after_sha256": "24ef18639e5ed69ff6442614ef04f51a2ce7d4fbc08277266048a8ff0304436a",
+      "after_sha256": "f2c63466e1557e84815b872c0f9961e81b9345e403053caff66e765ff3e701be",
       "comments_removed": 5,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "24ef18639e5ed69ff6442614ef04f51a2ce7d4fbc08277266048a8ff0304436a"
+      ],
+      "docstrings_removed": 1
+    },
+    "studies/investor_visuals/build_gps_maps.py": {
+      "original_path": "studies/investor_visuals/build_gps_maps.py",
+      "before_sha256": "dce186da97454c9928778bc4a23d17bb9f6476f61682e000521c8c1ea4898b68",
+      "after_sha256": "14f45135bbb899c64dbafa2e8d12c94cfdaf44ecd65180fb7ffeafd78083ade2",
+      "comments_removed": 0,
+      "hash_checks_updated": 0,
+      "docstrings_removed": 0,
+      "asset_path_updates": 2
+    },
+    "studies/source_integrity.py": {
+      "original_path": "studies/source_integrity.py",
+      "before_sha256": "4eddb3ed2840f60f09b8e9ca79a5714ceb488915d961363c8725691877b5cdc5",
+      "after_sha256": "76e28a8ad6f4fb0d537e16f26ac6b553e7dff5fd0c4131fc410fdbf9b1c20227",
+      "comments_removed": 0,
+      "hash_checks_updated": 1,
+      "docstrings_removed": 0
     }
-  }
+  },
+  "last_cleanup_base_commit": "e717b588c2820444196d03a0c2665f3f7f508ef8"
 }

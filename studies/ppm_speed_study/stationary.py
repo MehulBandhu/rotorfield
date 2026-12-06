@@ -1,4 +1,3 @@
-"""Paired counterfactual: stationary field at every measurement, other errors retained."""
 import argparse,json
 from pathlib import Path
 import numpy as np

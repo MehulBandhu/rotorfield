@@ -1,4 +1,3 @@
-"""Archive the completed revised simulation, excluding large native map caches."""
 from pathlib import Path
 import json,hashlib,zipfile
 P=Path(__file__).resolve().parent;R=P/'realistic_navigation';out=P/'continuous_navigation_package.zip'

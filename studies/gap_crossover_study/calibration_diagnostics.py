@@ -1,4 +1,3 @@
-"""Evaluate frozen uncertainty transfer; test residuals never refit the navigator."""
 import numpy as np,pandas as pd,json
 from design import R,CASES
 from prepare_maps import filename,specs

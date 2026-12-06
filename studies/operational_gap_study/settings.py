@@ -1,4 +1,3 @@
-"""Study geometry and stable read-only inputs; no dependency on old study scripts."""
 import os,sys
 os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
 from pathlib import Path

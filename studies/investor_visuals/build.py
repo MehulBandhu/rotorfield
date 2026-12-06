@@ -1,4 +1,3 @@
-"""Export investor-facing scientific figures from the revised calibration outputs."""
 from pathlib import Path
 import json,zipfile,hashlib
 import numpy as np

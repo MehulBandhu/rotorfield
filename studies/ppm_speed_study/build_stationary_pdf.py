@@ -1,4 +1,3 @@
-"""Build the stationary comparison PDF using the bundled reportlab runtime."""
 from pathlib import Path
 import json,html
 from reportlab.platypus import SimpleDocTemplate,Paragraph,Table,TableStyle,Spacer

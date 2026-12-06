@@ -1,4 +1,3 @@
-"""Show the entire survey split and all physical held-out routes."""
 import numpy as np,pandas as pd,json
 import matplotlib
 matplotlib.use('Agg')

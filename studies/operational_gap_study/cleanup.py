@@ -1,4 +1,3 @@
-"""Delete authorized obsolete outputs; retain unique reproduction sources and a manifest."""
 from pathlib import Path
 import json,hashlib,zipfile,shutil,datetime
 R=Path(__file__).resolve().parent.parent;OUT=R/'operational_gap_study';records=[];targets={}

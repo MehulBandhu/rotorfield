@@ -1,4 +1,3 @@
-"""Finish this authorized study, then render the report for visual review."""
 from pathlib import Path
 import sys,time,subprocess,os
 P=Path(__file__).resolve().parent;R=P/'ground_velocity_study';last=None

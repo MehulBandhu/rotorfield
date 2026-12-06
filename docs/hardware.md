@@ -4,21 +4,21 @@
 
 I designed the PCB for a proton precession magnetometer (PPM) and used the PPM for a magnetic survey on the terrace.
 
-![PPM-Lite Rev A PCB](figures/ppm-board.jpg)
+![PPM-Lite Rev A PCB](assets/ppm-board.jpg)
 
 PPM-Lite Rev A, the board I designed for the instrument.
 
-![Complete PPM with sensor assembly and control box](figures/ppm-complete.jpg)
+![Complete PPM with sensor assembly and control box](assets/ppm-complete.jpg)
 
 The complete PPM, with the sensor assembly and control box.
 
-![PPM PCB photographed under red lighting](figures/ppm-pcb.jpg)
+![PPM PCB photographed under red lighting](assets/ppm-pcb.jpg)
 
 The PPM board under red lighting during the build.
 
 ## Terrace measurements
 
-![Terrace PPM survey and numbered path](figures/terrace-ppm-route.png)
+![Terrace PPM survey and numbered path](assets/terrace-ppm-route.png)
 
 The terrace map was measured using the PPM. The numbered figure uses metre axes and shows a path over the mapped field.
 
@@ -28,7 +28,7 @@ The survey height, timing, grid spacing, interpolation method, and meaning of th
 
 ## The aircraft
 
-![Multirotor test setup with boom and wiring](figures/drone-setup.jpg)
+![Multirotor test setup with boom and wiring](assets/drone-setup.jpg)
 
 The short-flight study identifies an F450 platform. The flight-analysis records identify an MMC5983MA magnetic sensor, battery-current telemetry, aircraft attitude and GPS, and range measurements used to estimate height.
 

@@ -1,4 +1,3 @@
-"""Map overlays, posterior evolution, endpoint distributions and replay animation."""
 from pathlib import Path
 import json,io,warnings
 import numpy as np

@@ -1,4 +1,3 @@
-"""Presentation video from the verified first-trial posterior replay; no new simulation."""
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
 from pathlib import Path

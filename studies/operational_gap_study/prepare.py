@@ -1,4 +1,3 @@
-"""Every predictor receives sparse observations only; truth stays in separate arrays."""
 import argparse,json
 import numpy as np,pandas as pd
 from scipy.ndimage import distance_transform_edt

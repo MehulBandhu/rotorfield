@@ -1,4 +1,3 @@
-"""Quiet test-flight summaries; field-independent selection and calibration sensitivity."""
 from pathlib import Path
 import json
 import numpy as np

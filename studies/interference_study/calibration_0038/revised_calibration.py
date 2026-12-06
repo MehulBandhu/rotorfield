@@ -1,4 +1,3 @@
-"""Revised static calibration: clean window, fixed gain convention, untouched test flights."""
 from pathlib import Path
 import json,hashlib,base64
 import numpy as np

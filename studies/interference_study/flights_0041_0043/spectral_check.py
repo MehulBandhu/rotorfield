@@ -1,4 +1,3 @@
-"""Exploratory PSD and DC-preserving filtering; no claim to recover field truth."""
 from pathlib import Path
 import hashlib,json,zipfile
 import numpy as np

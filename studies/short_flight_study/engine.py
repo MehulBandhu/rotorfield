@@ -1,4 +1,3 @@
-"""Planar inertial/Rao-Blackwell particle filter. No scoring truth enters this module."""
 import numpy as np
 from numba import njit
 
@@ -30,11 +29,6 @@ def initialise(n,starts,known,prior,seed,imu_scale):
     return s
 
 def packet_model(sigmas,taus,dt,white,initial_p=None):
-    """Exact Gaussian conditioning of averaged discrete 1 s OU readings and end state.
-
-    Mean of correlated readings has process/observation cross covariance. Ignoring
-    that covariance would double-count the packet's information.
-    """
     rho=np.exp(-1/np.asarray(taus,float));phi=rho**dt
     h=np.array([np.mean(r**np.arange(1,dt+1)) for r in rho])
     sigmas=np.asarray(sigmas);q=sigmas**2*(1-phi**2)
@@ -104,7 +98,6 @@ def summary(s,w):
 
 @njit(cache=True)
 def resample(s,w):
-    """Systematic resampling, no geographical injection around the scoring truth."""
     n=len(w);out=np.empty_like(s);u=np.random.uniform()/n;c=w[0];j=0
     for i in range(n):
         while u>c and j<n-1:j+=1;c+=w[j]

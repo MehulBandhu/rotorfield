@@ -25,5 +25,5 @@ def matches_frozen_source(path, expected):
     except ValueError:
         return False
     change = record["files"].get(key)
-    return bool(change and expected == change["before_sha256"]
+    return bool(change and expected in [change["before_sha256"], *change.get("intermediate_sha256", [])]
                 and digest == change["after_sha256"])

@@ -1,4 +1,3 @@
-"""Paired analysis of stationary-point and original moving-window simulations."""
 from pathlib import Path
 import json,html
 import numpy as np

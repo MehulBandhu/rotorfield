@@ -1,4 +1,3 @@
-"""Full-band X/Y versus yaw, Flight 36 only; fit and transfer residuals."""
 from pathlib import Path
 import json
 import hashlib

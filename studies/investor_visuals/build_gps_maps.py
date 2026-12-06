@@ -72,7 +72,7 @@ def site_map(sites):
     fig.text(.5, .052, "Four site averages support the colour fill; heights differ and Flight 46 was moving.", ha="center", fontsize=9)
     fig.text(.5, .033, "Dashed outline: supporting sites. Outside it, the full-square fill is extrapolated.", ha="center", fontsize=9)
     fig.text(.5, .014, "Illustrative spatial estimate · only the dots were measured · no regional survey claimed", ha="center", fontsize=9, color="#62747b")
-    fig.savefig(ROOT / "docs/figures/flight44-47-site-map.png", dpi=210, facecolor=fig.get_facecolor())
+    fig.savefig(ROOT / "docs/assets/flight44-47-site-map.png", dpi=210, facecolor=fig.get_facecolor())
     plt.close(fig)
 
 
@@ -123,7 +123,7 @@ def flight_comparisons(sites, samples):
                        transform=first.transAxes, fontsize=8, color="#98502f")
     fig.text(.5, .043, "Each row has its own absolute nT axis; no smoothing, detrending, or mean alignment. Dashed line = row mean.", ha="center", fontsize=9)
     fig.text(.5, .023, "Blue includes both Flight 38 static calibration and Flight 47 residual TL. Flight 47 is a calibration-source flight; Flight 46 is diagnostic only.", ha="center", fontsize=9, color="#62747b")
-    fig.savefig(ROOT / "docs/figures/flight44-47-high-altitude.png", dpi=210, facecolor=fig.get_facecolor())
+    fig.savefig(ROOT / "docs/assets/flight44-47-high-altitude.png", dpi=210, facecolor=fig.get_facecolor())
     plt.close(fig)
 
 

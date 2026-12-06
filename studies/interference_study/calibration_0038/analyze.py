@@ -1,4 +1,3 @@
-"""Fit only props-off Flight 38; test unchanged configurations on Flights 37/39."""
 from pathlib import Path
 import json,hashlib,base64,sys
 import numpy as np

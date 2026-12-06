@@ -1,4 +1,3 @@
-"""Acceptance invariants before evaluating new navigation test outcomes."""
 import json,hashlib
 import numpy as np
 from scipy.ndimage import distance_transform_edt

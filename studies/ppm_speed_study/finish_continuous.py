@@ -1,4 +1,3 @@
-"""Wait for route shards, then summarize, verify and render the completed report."""
 import os,time,subprocess
 from pathlib import Path
 P=Path(__file__).resolve().parent;R=P/'realistic_navigation';env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MPLCONFIGDIR='/private/tmp/ppm_mpl');python='/Users/mehulbandhu/Projects/orca-magnav-drive/.venv/bin/python';reportpython='/Users/mehulbandhu/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3'

@@ -1,4 +1,3 @@
-"""Native-point zooms of requested Flight41 intervals; no refit, smoothing or detrending."""
 from pathlib import Path
 import hashlib,json,zipfile
 import numpy as np

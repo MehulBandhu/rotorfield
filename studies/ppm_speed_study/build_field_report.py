@@ -1,4 +1,3 @@
-"""Readable mission tables, limits and native figures for the field-use scenario."""
 from pathlib import Path
 import html,json,math
 import pandas as pd

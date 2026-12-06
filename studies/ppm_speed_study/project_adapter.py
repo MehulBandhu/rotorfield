@@ -1,4 +1,3 @@
-"""Run the existing project filter on the current study's causal sensor inputs."""
 import sys, copy
 from pathlib import Path
 from functools import lru_cache

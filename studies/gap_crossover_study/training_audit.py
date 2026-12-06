@@ -1,4 +1,3 @@
-"""Input leakage invariant and the number of distinct online training crop locations."""
 import json,numpy as np
 from design import R,hidden,CASES
 from mp.windows import normalise

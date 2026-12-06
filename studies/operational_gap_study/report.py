@@ -1,4 +1,3 @@
-"""Build a readable HTML report and a paginated scientific PDF from frozen results."""
 import json,html,re
 from pathlib import Path
 import numpy as np,pandas as pd

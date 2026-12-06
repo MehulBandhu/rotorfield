@@ -1,4 +1,3 @@
-"""Package verified results and sources; exclude large native/height map caches."""
 from pathlib import Path
 import zipfile,json,hashlib
 P=Path(__file__).resolve().parent;R=P/'ground_velocity_study';v=json.loads((R/'verification.json').read_text());assert v['all_4000_rows_checked']

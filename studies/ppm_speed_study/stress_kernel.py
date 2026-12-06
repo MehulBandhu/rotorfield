@@ -1,8 +1,3 @@
-"""RBPF with skipped updates, irregular epochs and checkpoint-only scoring.
-
-Same six marginalized field states as study.py. Separating process/resampling
-random streams prevents a missed update from shifting subsequent process draws.
-"""
 import numpy as np
 from numba import njit
 
@@ -23,7 +18,6 @@ def field_step(m,F):
 
 @njit(cache=True)
 def filter_track(zmap,fmap,obs,valid,t,dist,tx,ty,drx,dry,Fs,Qs,P0,white,params,seed,N,score_idx):
-    """params: bias-heading, wander-heading, bias-scale, wander-scale, tau, pos-noise m/sqrt(s)."""
     np.random.seed(seed)
     cx=tx[0]+np.random.normal(0,.05);cy=ty[0]+np.random.normal(0,.05)
     x=cx+np.random.normal(0,.05,N);y=cy+np.random.normal(0,.05,N)
@@ -91,7 +85,6 @@ def filter_track(zmap,fmap,obs,valid,t,dist,tx,ty,drx,dry,Fs,Qs,P0,white,params,
 
 @njit(cache=True)
 def grid_cost(zmap,obs,valid,px,py,Fs,Qs,P0,white,ox,oy,scale):
-    """Full marginal likelihood on every candidate; no candidate pruning."""
     n=len(ox);m=np.zeros((n,6));P=P0.copy();cost=np.zeros(n);logp=np.zeros(n)
     H=np.array([1.,scale,0.,1.,0.,1.]);used=0
     for k in range(len(obs)):

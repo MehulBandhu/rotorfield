@@ -1,4 +1,3 @@
-"""Retrospective pooled extension, chosen after observing single-flight transfer limits."""
 from pathlib import Path
 import runpy,json,itertools
 import numpy as np

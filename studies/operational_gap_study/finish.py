@@ -1,4 +1,3 @@
-"""Run the frozen final plan after corrected development checks complete."""
 import os,sys,time,subprocess
 from pathlib import Path
 R=Path(__file__).resolve().parent;P=R.parent

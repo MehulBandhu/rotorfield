@@ -1,4 +1,3 @@
-"""Reviewable results, figures and offline candidate package."""
 from pathlib import Path
 import json,zipfile
 import numpy as np

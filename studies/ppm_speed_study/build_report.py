@@ -1,7 +1,3 @@
-"""Build a readable HTML/Markdown report and a verified PDF from saved results.
-
-Use the Codex bundled Python (reportlab and pypdf), after analyze.py.
-"""
 from pathlib import Path
 import csv,json,html,statistics
 from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle,PageBreak

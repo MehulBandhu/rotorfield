@@ -37,7 +37,7 @@ Source: [revised_calibration.py](../studies/interference_study/calibration_0038/
 
 ### Selected Flight 37 intervals
 
-![Flight 37 selected two-second intervals and their empirical field distributions](figures/flight37-selected-intervals.png)
+![Flight 37 selected two-second intervals and their empirical field distributions](assets/flight37-selected-intervals.png)
 
 The supplied figure shows four selected two-second intervals and their sample distributions after correction. The displayed standard deviations are about 23–25 nT. These describe the selected observations, rather than sustained flight accuracy or isolated sensor noise. The caption states that no extra smoothing or detrending was applied.
 
@@ -59,7 +59,7 @@ Sources: [map-error calibration](../studies/operational_gap_study/calibrate.py),
 
 ## Neural model selection
 
-The checkerboard experiment selects its checkpoint from geographic validation loss. The final training checkpoint is also evaluated to expose late overfitting, rather than silently replacing it with the best training fit. See the [method](../studies/checkerboard_study/METHOD.md) and [training curves](figures/checkerboard-training.png).
+The checkerboard experiment selects its checkpoint from geographic validation loss. The final training checkpoint is also evaluated to expose late overfitting, rather than silently replacing it with the best training fit. See the [method](../studies/checkerboard_study/METHOD.md) and [training curves](assets/checkerboard-training.png).
 
 ## Simulation assumptions
 

@@ -1,4 +1,3 @@
-"""Describe ranking sensitivity on the same ten numerical-repeat routes."""
 import numpy as np,pandas as pd
 from settings import R,CASES
 main=pd.read_csv(R/'tables/navigation_all.csv');audit=pd.read_csv(R/'tables/navigation_audit_all.csv');m=main[main.mission.isin(audit.mission.unique())].pivot(index=['mission','case'],columns='method',values='gap_rms_m');a=audit.pivot(index=['mission','case'],columns='method',values='gap_rms_m');rows=[]

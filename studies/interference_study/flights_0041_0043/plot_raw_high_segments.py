@@ -1,4 +1,3 @@
-"""Uncalibrated sensor readings in height-ranked, independently motion-selected windows."""
 from pathlib import Path
 import hashlib,json,zipfile
 import numpy as np

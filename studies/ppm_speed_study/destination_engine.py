@@ -1,4 +1,3 @@
-"""Destination-only sensitivity fork of frozen field_operation.py; nominal filter unchanged."""
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1');os.environ.setdefault('OMP_NUM_THREADS','1')
 from pathlib import Path

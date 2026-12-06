@@ -2,17 +2,17 @@
   "description": "Selected unchanged survey figures, media, tables, and parameters, plus derived site-map and altitude-comparison figures. Paths are relative to the repository root.",
   "files": [
     {
-      "file": "docs/figures/flight43-measurements.png",
+      "file": "docs/assets/flight43-measurements.png",
       "source": "studies/investor_visuals/2026_12_01/02_higher_flight_signal.png",
       "sha256": "b42730dce4c56ea10850b1a017da58e19babc733f33e9e1e6d6f5b9c349ec997"
     },
     {
-      "file": "docs/figures/tl-transfer-failure.png",
+      "file": "docs/assets/tl-transfer-failure.png",
       "source": "studies/interference_study/airborne_tl_study/figures/flight37_full_tl_transfer.png",
       "sha256": "54fdbcb17dbcd4d83d6b72edfc184154b1f38f34d00c22a6574ab61cca25a96e"
     },
     {
-      "file": "docs/figures/tl-pooled-transfer.png",
+      "file": "docs/assets/tl-pooled-transfer.png",
       "source": "studies/interference_study/airborne_tl_study/figures/pooled_candidate_transfer.png",
       "sha256": "fb5246546682a6b6e137ce8758ebce946f23f78aa781c9068e12dc3aad6ca431"
     },
@@ -42,32 +42,32 @@
       "sha256": "c772ba83400859c40c76189fe70fc8dda3586c435b5378f70dd70526a9855a32"
     },
     {
-      "file": "docs/figures/gsi-survey-tracks.png",
+      "file": "docs/assets/gsi-survey-tracks.png",
       "source": "survey_reference/actual_gsi_tracks.png",
       "sha256": "92defd983d0bd471354e6a27a2ddd81024f130a6c6be3e96917ddf7cfeec0478"
     },
     {
-      "file": "docs/figures/map-fill-comparison.png",
+      "file": "docs/assets/map-fill-comparison.png",
       "source": "studies/operational_gap_study/figures/map_versions.png",
       "sha256": "185d9263fc149cfceeee311e9ac1a71b3871d464eac7596a3f0cc7c1a4c8a839"
     },
     {
-      "file": "docs/figures/checkerboard-training.png",
+      "file": "docs/assets/checkerboard-training.png",
       "source": "studies/checkerboard_study/figures/learning_curves.png",
       "sha256": "0c3b892dce52e069dbcc44773951a351512490c24b80f97cbe603707862475df"
     },
     {
-      "file": "docs/figures/static-calibration-transfer.png",
+      "file": "docs/assets/static-calibration-transfer.png",
       "source": "studies/interference_study/calibration_0038/results/revised_calibration/revised_flight_totals.png",
       "sha256": "af6429e3a179d8c25475b5e5ec06350d32f985cf3c5a3657338639ccb57e8999"
     },
     {
-      "file": "docs/media/navigation-preview.gif",
+      "file": "docs/assets/navigation-preview.gif",
       "source": "studies/ppm_speed_study/visual_audit/presentation/magnetic_navigation_preview.gif",
       "sha256": "32d6ae95bcdbc65327951e52b9061f005eb2e2189f65f97ee4eeda2426f50f38"
     },
     {
-      "file": "docs/media/navigation.mp4",
+      "file": "docs/assets/navigation.mp4",
       "source": "studies/ppm_speed_study/visual_audit/presentation/magnetic_navigation.mp4",
       "sha256": "6a2764d8cd1f1bfedaad5bd26d0f783becf72f707344d7dc270f062f2468c879"
     },
@@ -102,17 +102,17 @@
       "sha256": "e17abea74deeaf6958aab08bff6a1eda5225f5a19c9fd3ac9d4fac80074916cd"
     },
     {
-      "file": "docs/media/tl-calibration.mp4",
+      "file": "docs/assets/tl-calibration.mp4",
       "source": "studies/interference_study/flights_0044_0047/tl_animation/explained_4k/tl-calibration-explained-4k.mp4",
       "sha256": "30229847796aeb47c5b3b913ee4ab3f0bddd44176bca730d3bd6426ac91d5fd6"
     },
     {
-      "file": "docs/media/tl-calibration-poster.jpg",
+      "file": "docs/assets/tl-calibration-poster.jpg",
       "source": "studies/interference_study/flights_0044_0047/tl_animation/explained_4k/tl-calibration-poster-4k.jpg",
       "sha256": "2dc483ed4bbac25b3d3b751c63e434118641453fb5b23d194ee97611593d86bc"
     },
     {
-      "file": "docs/figures/flight45-field-height.png",
+      "file": "docs/assets/flight45-field-height.png",
       "source": "studies/interference_study/flights_0044_0047/height_averages/flight_45_field_height.png",
       "sha256": "e42c2fb23c8e3dd305de477226e1c0ac5670f23cee8fa723ac872c5c5c56f300"
     },
@@ -164,66 +164,66 @@
   ],
   "attachments": [
     {
-      "file": "docs/figures/drone-setup.jpg",
+      "file": "docs/assets/drone-setup.jpg",
       "original_filename": "IMG_4886.jpeg",
       "sha256": "5743af62620942fed168318ab5af51625e41c520bc4e2fd0a980c1d9d73e93e0"
     },
     {
-      "file": "docs/figures/ppm-pcb.jpg",
+      "file": "docs/assets/ppm-pcb.jpg",
       "original_filename": "IMG_4676.jpeg",
       "sha256": "2f2cd9e60002697bb6a077209fa1a6c10e59a47c45c7fe18ec847540dd552569"
     },
     {
-      "file": "docs/figures/terrace-ppm-route.png",
+      "file": "docs/assets/terrace-ppm-route.png",
       "original_filename": "IMG_4712.PNG",
       "sha256": "74619e1d0d4f2d0960a35e0ee34345fa46b2098aec2084a7cdccad5526ca5222"
     },
     {
-      "file": "docs/figures/same-ground-three-ways.png",
+      "file": "docs/assets/same-ground-three-ways.png",
       "original_filename": "03_same_ground_three_ways.PNG",
       "sha256": "62d5589c491d0d436d6b98c61bf3246c29cfb7d2051d8f363c4c5c4ca86b5e9d"
     },
     {
-      "file": "docs/figures/flight37-selected-intervals.png",
+      "file": "docs/assets/flight37-selected-intervals.png",
       "original_filename": "IMG_4873.PNG",
       "sha256": "335990420b54d5c61afb57eda7aa062cecc8b2c354130e31b72a59ca761c2382"
     },
     {
-      "file": "docs/media/survey-simulation.mp4",
+      "file": "docs/assets/survey-simulation.mp4",
       "original_filename": "D_all_flights_survey_final.MP4",
       "sha256": "4e306868ff89ea083d7e74ade2818d29e57480bfe390cb089faef464e587af12"
     },
     {
-      "file": "docs/media/survey-simulation-poster.png",
+      "file": "docs/assets/survey-simulation-poster.png",
       "original_filename": "D_all_flights_survey_final.MP4",
       "frame_time_s": 24,
       "sha256": "5efa4e9996d3ee1b831a09b03e28a032c50746708df3259d8060da37e5e8d421"
     },
     {
-      "file": "docs/figures/ppm-board.jpg",
+      "file": "docs/assets/ppm-board.jpg",
       "original_filename": "311B7686-EF8D-4CD0-95B8-EDD1469B8610.JPG",
       "sha256": "1edab56a5f31d83b597fc4cda80e1860e9b71ef8ed0461280ea479abe641f3f7"
     },
     {
-      "file": "docs/figures/ppm-complete.jpg",
+      "file": "docs/assets/ppm-complete.jpg",
       "original_filename": "IMG_4517.jpeg",
       "sha256": "919575a94a9d0ecdc9a0c33ce0fc0f6011ba8777e0eac8abfa64010f8b588a56"
     },
     {
-      "file": "docs/media/how-it-works.mp4",
+      "file": "docs/assets/how-it-works.mp4",
       "original_filename": "how_it_works.MP4",
       "sha256": "87ce9b7f95665c89a891322dc379a4973d91873d72bd75e69e6369b7115719c1"
     },
     {
-      "file": "docs/media/lost-start.mp4",
+      "file": "docs/assets/lost-start.mp4",
       "original_filename": "C_lost_start_v2.MP4",
       "sha256": "ad920b7d3d67de65fca5b3ab6ae844500df7688a708d3718a62134bf1785c532"
     }
   ],
   "derived": [
     {
-      "file": "docs/media/tl-calibration-preview.gif",
-      "source": "docs/media/tl-calibration.mp4",
+      "file": "docs/assets/tl-calibration-preview.gif",
+      "source": "docs/assets/tl-calibration.mp4",
       "source_sha256": "30229847796aeb47c5b3b913ee4ab3f0bddd44176bca730d3bd6426ac91d5fd6",
       "sha256": "d148c697b54de51cde9d79c687bb421fc20ff6ea9fde37547e832d66b8aeab4c",
       "processing": "Full 12 s clip; 10 fps, 960 x 540, 160-colour palette, Bayer dithering; no crop, content changes, or added overlays."
@@ -358,7 +358,7 @@
       "processing": "Selection, motion-screen limits, plotting method, and original source hashes."
     },
     {
-      "file": "docs/figures/flight44-47-site-map.png",
+      "file": "docs/assets/flight44-47-site-map.png",
       "sha256": "54bed4f946a5cd1b6801362ad67bc842a02dd54e68fffd1079d5a2c6774ed4e1",
       "sources": [
         {
@@ -375,13 +375,13 @@
         },
         {
           "path": "studies/investor_visuals/build_gps_maps.py",
-          "sha256": "dce186da97454c9928778bc4a23d17bb9f6476f61682e000521c8c1ea4898b68"
+          "sha256": "14f45135bbb899c64dbafa2e8d12c94cfdaf44ecd65180fb7ffeafd78083ade2"
         }
       ],
       "processing": "2 km square GPS overview; full-square red-blue inverse-distance estimate from four selected high-altitude means. Flight46 is explicitly marked as a moving interval that failed the speed gate."
     },
     {
-      "file": "docs/figures/flight44-47-high-altitude.png",
+      "file": "docs/assets/flight44-47-high-altitude.png",
       "sha256": "0bf962f09934f901d472e874d51d2755792d898d11f357b7b51d302c8a45ab18",
       "sources": [
         {
@@ -398,21 +398,21 @@
         },
         {
           "path": "studies/investor_visuals/build_gps_maps.py",
-          "sha256": "dce186da97454c9928778bc4a23d17bb9f6476f61682e000521c8c1ea4898b68"
+          "sha256": "14f45135bbb899c64dbafa2e8d12c94cfdaf44ecd65180fb7ffeafd78083ade2"
         }
       ],
       "processing": "Four raw/static+TL native trace comparisons and ten-bin distributions, including the failed-screen Flight46 diagnostic."
     },
     {
-      "file": "docs/media/how-it-works-preview.gif",
-      "source": "docs/media/how-it-works.mp4",
+      "file": "docs/assets/how-it-works-preview.gif",
+      "source": "docs/assets/how-it-works.mp4",
       "source_sha256": "87ce9b7f95665c89a891322dc379a4973d91873d72bd75e69e6369b7115719c1",
       "sha256": "d79dcd10ea6faabb9df41c2bc1e7a0868f02bc31702246a7dc6b02f05da954a6",
       "processing": "Full 40 s clip; 4 fps, 720 x 405, 128-colour palette, no dithering. No crop, content edits, added overlays, or playback-speed change."
     },
     {
-      "file": "docs/media/lost-start-preview.gif",
-      "source": "docs/media/lost-start.mp4",
+      "file": "docs/assets/lost-start-preview.gif",
+      "source": "docs/assets/lost-start.mp4",
       "source_sha256": "ad920b7d3d67de65fca5b3ab6ae844500df7688a708d3718a62134bf1785c532",
       "sha256": "cfd0f02bfee21d98df7141895ed851d3e8db5d795a37975093fcfd91b3886f9c",
       "processing": "Full 30 s clip; 6 fps, 800 x 450, 128-colour palette, no dithering. No crop, content edits, added overlays, or playback-speed change."

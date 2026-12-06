@@ -1,4 +1,3 @@
-"""Publish tables, figures and limits for the completed revised simulation."""
 from pathlib import Path
 import json,html,math
 import pandas as pd

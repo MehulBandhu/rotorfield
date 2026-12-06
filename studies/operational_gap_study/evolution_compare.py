@@ -1,4 +1,3 @@
-"""Compare evidence accumulation on all routes, without selecting example flights."""
 import json
 import numpy as np,pandas as pd
 import matplotlib

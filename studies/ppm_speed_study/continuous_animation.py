@@ -1,4 +1,3 @@
-"""Presentation replay of original trial 0: old fixed path versus new continuous state."""
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
 from pathlib import Path

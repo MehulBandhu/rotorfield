@@ -1,4 +1,3 @@
-"""Sensitivity experiments for the single Flight 35 analysis."""
 import json
 from pathlib import Path
 import numpy as np
@@ -124,6 +123,6 @@ def main(source):
 
 if __name__=='__main__':
     import argparse
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=argparse.ArgumentParser(description='Sensitivity experiments for the single Flight 35 analysis.')
     parser.add_argument('--source',type=Path,default=Path.home()/'Downloads/flight_0035')
     main(parser.parse_args().source)

@@ -1,4 +1,3 @@
-"""Reuse unchanged particle trigonometry between propagation and measurement."""
 from pathlib import Path
 import numpy as np,pandas as pd,json,time
 from run import config,inputs

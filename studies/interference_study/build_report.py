@@ -1,4 +1,3 @@
-"""Build a standalone Flight 35 report from measured analysis outputs."""
 import base64
 import html
 import json

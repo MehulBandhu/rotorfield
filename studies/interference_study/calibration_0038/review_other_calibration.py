@@ -1,4 +1,3 @@
-"""Reproduce the supplied calibration method and audit scoring/scale conventions."""
 from pathlib import Path
 import json
 import numpy as np

@@ -1,4 +1,3 @@
-"""Paired Lite-versus-1 Hz comparisons for the aiding/dropout factors."""
 from pathlib import Path
 import numpy as np
 import pandas as pd

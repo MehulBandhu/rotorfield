@@ -1,8 +1,3 @@
-"""Reference decaying-precession signal and single-tone frequency estimator.
-
-This is a complex-baseband reference, not the unavailable PPM firmware. Noise
-is calibrated to supplied stationary reading RMS, not measured ADC noise.
-"""
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
 from pathlib import Path

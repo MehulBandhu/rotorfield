@@ -1,4 +1,3 @@
-"""Wait for primary completion, then run secondary references and the paired audit."""
 import os,time,json,subprocess,concurrent.futures
 from pathlib import Path
 R=Path(__file__).resolve().parent;PY='/Users/mehulbandhu/Projects/orca-magnav-drive/.venv/bin/python';ENV=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MPLCONFIGDIR='/private/tmp/ppm_mpl')

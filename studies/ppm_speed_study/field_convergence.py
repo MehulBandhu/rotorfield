@@ -1,4 +1,3 @@
-"""Predetermined numerical checks, separate from the 100 evaluation missions."""
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1');os.environ.setdefault('OMP_NUM_THREADS','1')
 import pandas as pd

@@ -1,4 +1,3 @@
-"""Frozen-model comparisons on identical height/motion-selected windows."""
 from pathlib import Path
 import json,hashlib,itertools,zipfile
 import numpy as np

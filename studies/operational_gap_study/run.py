@@ -1,4 +1,3 @@
-"""Paired operational tests: immutable actual readings versus independently filled references."""
 import os
 os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
 import argparse,json,time,hashlib

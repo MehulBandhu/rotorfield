@@ -17,7 +17,7 @@ The [full transfer table](evidence/flight47-transfer-metrics.csv) retains the so
 
 ## Four locations with GPS
 
-![Two-kilometre square GPS map with one marker per flight site and red-blue estimated field](figures/flight44-47-site-map.png)
+![Two-kilometre square GPS map with one marker per flight site and red-blue estimated field](assets/flight44-47-site-map.png)
 
 The map covers **2 × 2 km**, with one GPS marker per flight site. Each marker uses the median coordinates of the two-second interval shown below. GPS positions are projected to UTM 43N and shown north-up. Flight 47 supplied the calibration; Flight 46 is included as a diagnostic, with unchanged hardware assumed in its original analysis.
 
@@ -36,7 +36,7 @@ Each qualifying average contains 81 native sample pairs; Flight 46's moving inte
 
 ## Raw and calibrated readings at altitude
 
-![Four flight groups showing raw and corrected time series with distributions on the right](figures/flight44-47-high-altitude.png)
+![Four flight groups showing raw and corrected time series with distributions on the right](assets/flight44-47-high-altitude.png)
 
 Each group shows the same native sample pairs before calibration and after the frozen Flight 38 static calibration plus the Flight 47 residual TL correction. The upper orange trace is the uncalibrated vector norm; the lower blue trace includes both calibration steps. This comparison therefore includes the effect of static calibration as well as TL. The separate transfer table above isolates the added TL correction against the static baseline.
 
@@ -48,7 +48,7 @@ The [site and window summaries](evidence/flight44-47-sites.csv), [334 plotted na
 
 ## Field and height together
 
-![Flight 45 scalar field averages and lidar clearance](figures/flight45-field-height.png)
+![Flight 45 scalar field averages and lidar clearance](assets/flight45-field-height.png)
 
 The correction is applied to each native sample pair before forming non-overlapping scalar means. Blue is the 1 s mean with within-bin sample SD; black is the 5 s mean. Height is shown separately, with gaps preserved. No field-versus-height correction or per-flight offset is fitted.
 
@@ -56,9 +56,9 @@ The [1 s table](evidence/flight45-scalar-1s.csv) and [5 s table](evidence/flight
 
 ## Calibration animation
 
-[![TL parameter-fit animation](media/tl-calibration-preview.gif)](media/tl-calibration.mp4)
+[![TL parameter-fit animation](assets/tl-calibration-preview.gif)](assets/tl-calibration.mp4)
 
-The [12-second 4K video](media/tl-calibration.mp4) shows a two-dimensional slice through the eight-parameter fitting objective. Height on that surface is fitting cost. Gold paths are gradient-descent replays computed for illustration; the actual calibration used ridge regression.
+The [12-second 4K video](assets/tl-calibration.mp4) shows a two-dimensional slice through the eight-parameter fitting objective. Height on that surface is fitting cost. Gold paths are gradient-descent replays computed for illustration; the actual calibration used ridge regression.
 
 The right panel projects 160 existing block-bootstrap refits into the same two directions. It shows coefficient sensitivity with the static baseline, model, ridge, and reference held fixed. The contours are a visual density summary, not a Bayesian posterior or a total-error confidence region. [Animation method](evidence/flight47-animation-method.json).
 

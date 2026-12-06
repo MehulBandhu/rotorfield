@@ -1,4 +1,3 @@
-"""A compact, reproducible report; all headlines come from the saved paired metrics."""
 from pathlib import Path
 import json,html
 import numpy as np,pandas as pd

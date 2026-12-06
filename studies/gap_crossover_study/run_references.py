@@ -1,4 +1,3 @@
-"""Secondary Gaussian and linear-fill navigation, same frozen inputs and particles."""
 import argparse,json,time
 import numpy as np,pandas as pd
 from design import R,CASES

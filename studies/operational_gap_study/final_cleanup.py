@@ -1,4 +1,3 @@
-"""Remove reviewed temporary PDF renders and an unused neural last checkpoint."""
 import json,shutil
 from pathlib import Path
 R=Path(__file__).resolve().parent;P=R.parent;manifest=R/'CLEANUP_MANIFEST.json';d=json.loads(manifest.read_text())

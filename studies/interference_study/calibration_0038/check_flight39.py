@@ -1,4 +1,3 @@
-"""Detailed Flight39 audit with fixed Flight38 calibration; no refitting."""
 import json,hashlib,base64
 import numpy as np
 import pandas as pd

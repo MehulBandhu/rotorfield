@@ -14,4 +14,4 @@ The research source is grouped here. Start with the root [project overview](../R
 
 Generated status files, machine run notes, bulk outputs, and raw inputs are kept locally. Source, methods, frozen experiment plans, and the selected evidence remain versioned.
 
-`source_integrity.py` checks frozen hashes against the exact source bytes recorded before and after the comment cleanup. The [cleanup record](../docs/evidence/source-cleanup.json) preserves the original commit and hashes; it does not rewrite historical experiment plans.
+`source_integrity.py` checks frozen hashes against the exact source bytes recorded before and after the comment and docstring cleanup. The [cleanup record](../docs/evidence/source-cleanup.json) preserves the original commit and hashes; it does not rewrite historical experiment plans.

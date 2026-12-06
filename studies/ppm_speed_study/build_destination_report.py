@@ -1,4 +1,3 @@
-"""Destination metrics and sensitivity report, using measured ensemble outputs."""
 from pathlib import Path
 import json,html,math
 import pandas as pd,numpy as np

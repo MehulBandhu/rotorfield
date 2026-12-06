@@ -1,4 +1,3 @@
-"""Summarize the complete 100-trial stress ensembles and render the figures."""
 from pathlib import Path
 import json
 import numpy as np

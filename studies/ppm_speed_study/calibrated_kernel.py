@@ -1,4 +1,3 @@
-"""Calibration-prior companion; inherited likelihood and estimate, no truth inputs."""
 import numpy as np
 from numba import njit
 from stress_kernel import point

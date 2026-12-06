@@ -1,4 +1,3 @@
-"""Causal regional/known-start navigation. No truth variables enter the filter."""
 import numpy as np
 from numba import njit
 from stress_kernel import point
@@ -22,13 +21,6 @@ def weighted_radius(values,weights,target=.95):
 
 @njit(cache=True)
 def navigate(zmap,fmap,t,delta,lag,span,obs,valid,white,prior,params,seed,N):
-    """km positions; delta: aided displacement between availability epochs.
-
-    prior = center E/N, half-width (uniform) or negative Gaussian sigma.
-    lag = aided displacement from recording midpoint to availability.
-    span = aided displacement across recording. Field error: marginalized
-    offset + AR(1) spatial discrepancy, with a fixed 2% broad-outlier mixture.
-    """
     np.random.seed(seed);n=len(t);out=np.zeros((n,17))
     x=np.empty(N);y=np.empty(N)
     for j in range(N):

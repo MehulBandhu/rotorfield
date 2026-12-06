@@ -1,4 +1,3 @@
-"""Individual physics-journal-style figures, using unchanged flight measurements."""
 from pathlib import Path
 import hashlib,json,zipfile
 import numpy as np

@@ -1,4 +1,3 @@
-"""Make the figures and compact numerical tables from saved runs."""
 from pathlib import Path
 import json
 import numpy as np

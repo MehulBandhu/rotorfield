@@ -1,4 +1,3 @@
-"""Sparse point samples drawn from the finer GSI field, before any gap filling."""
 import json,hashlib
 import numpy as np,pandas as pd
 from scipy.ndimage import map_coordinates

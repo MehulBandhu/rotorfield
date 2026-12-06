@@ -1,4 +1,3 @@
-"""Train a fresh all-gap model on an online mask distribution, with no deep-loss cutoff."""
 import os
 os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
 import json,time,hashlib

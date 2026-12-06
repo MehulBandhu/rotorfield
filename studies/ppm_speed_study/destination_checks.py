@@ -1,4 +1,3 @@
-"""Independent numerical checks and physical input-budget diagnostics."""
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1');os.environ.setdefault('OMP_NUM_THREADS','1')
 import argparse,json

@@ -1,4 +1,3 @@
-"""Complete the current authorized sweep and render its report."""
 from pathlib import Path
 import sys,time,subprocess
 P=Path(__file__).resolve().parent;R=P/'destination_sensitivity';last=None

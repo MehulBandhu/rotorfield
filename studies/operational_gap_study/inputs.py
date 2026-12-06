@@ -1,4 +1,3 @@
-"""Actual readings depend only on the finer true field and physical-error seeds."""
 import numpy as np
 from kernel import point
 

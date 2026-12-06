@@ -1,8 +1,3 @@
-"""Gaussian particle filter with a shared prior-region map-error covariance.
-Map uncertainty is averaged over the predicted pose cloud before matching.
-This deliberately prevents the uncertainty envelope itself from becoming a landmark.
-It is a Gaussian approximation, not the exact posterior of a spatially varying GP.
-"""
 import numpy as np
 from numba import njit
 @njit(cache=True)
@@ -16,7 +11,6 @@ def known(mask,x,y,dx=.2):
  j=int(np.floor(x/dx+.5));i=int(np.floor(y/dx+.5));return 0<=i<mask.shape[0] and 0<=j<mask.shape[1] and not mask[i,j]
 @njit(cache=True)
 def observed_point(z,mask,x,y,dx=.2):
- """Renormalized bilinear interpolation of surveyed nodes only; hidden values never enter."""
  j=int(np.floor(x/dx));i=int(np.floor(y/dx))
  if i<0 or j<0 or i>=z.shape[0]-1 or j>=z.shape[1]-1:return np.nan
  if not (mask[i,j] or mask[i+1,j] or mask[i,j+1] or mask[i+1,j+1]):return point(z,x,y,dx)
@@ -43,7 +37,6 @@ def r95(rr,w):
  return a[lo]
 @njit(cache=True)
 def filt(z,sigma,hidden,lengths,mix,t,delta,lags,obs,prior,seed,N,mode,base_sigma=20.,shared=1):
- """mode 0 DR, 1 filled, 2 partial-empty, 3 skip-empty. shared=0 is the diagnostic position-dependent covariance control."""
  np.random.seed(seed);n=len(t);x=prior[0]+np.random.normal(0,.005,N);y=prior[1]+np.random.normal(0,.005,N);b=np.random.normal(0,np.radians(2),N);bg=np.random.normal(0,np.radians(1),N);sc=np.random.normal(0,.02,N);w=np.ones(N)/N;lw=np.zeros(N);m=np.zeros((N,3));P=np.zeros((N,3,3))
  for j in range(N):
   for c in range(3):P[j,c,c]=1.

@@ -1,4 +1,3 @@
-"""Record input content, not ZIP timestamps, before the particle-count audit."""
 import hashlib,json
 import numpy as np
 from design import R

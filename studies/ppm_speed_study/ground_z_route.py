@@ -1,4 +1,3 @@
-"""One 50 km Z-path control for the two body-ground operational cases."""
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1');os.environ.setdefault('OMP_NUM_THREADS','1')
 import json,hashlib,argparse

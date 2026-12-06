@@ -1,15 +1,3 @@
-"""Replay measured magnetic/aiding logs; optional truth is evaluation-only.
-
-magnetic.csv: available_s, record_start_s, record_end_s, field_nt, valid
-             optional sigma_nt (positive per-reading uncertainty).
-aiding.csv: time_s, relative_e_m, relative_n_m (GNSS-free aided displacement).
-prior.json: easting_m, northing_m, half_width_m OR sigma_m.
-truth.csv (optional): time_s, easting_m, northing_m; never passed to navigate.
-All clocks must share the same monotonic time origin. Map is the existing GSI grid.
-field_nt must use the same anomaly/background-field reference as the map. Raw
-total-intensity PPM readings need preprocessing; this adapter does not supply
-an Earth-field model, diurnal correction or platform compensation.
-"""
 from pathlib import Path
 import argparse,json
 import numpy as np
@@ -54,7 +42,7 @@ def replay(magnetic,aiding,prior,case=0,N=65536,truth=None,data=None):
  return f
 
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('magnetic');p.add_argument('aiding');p.add_argument('prior');p.add_argument('output');p.add_argument('--truth');p.add_argument('--case',type=int,choices=range(4),default=0);p.add_argument('--particles',type=int,default=65536);args=p.parse_args()
+ p=argparse.ArgumentParser(description='Replay measured magnetic/aiding logs; optional truth is evaluation-only.\n\nmagnetic.csv: available_s, record_start_s, record_end_s, field_nt, valid\n             optional sigma_nt (positive per-reading uncertainty).\naiding.csv: time_s, relative_e_m, relative_n_m (GNSS-free aided displacement).\nprior.json: easting_m, northing_m, half_width_m OR sigma_m.\ntruth.csv (optional): time_s, easting_m, northing_m; never passed to navigate.\nAll clocks must share the same monotonic time origin. Map is the existing GSI grid.\nfield_nt must use the same anomaly/background-field reference as the map. Raw\ntotal-intensity PPM readings need preprocessing; this adapter does not supply\nan Earth-field model, diurnal correction or platform compensation.\n');p.add_argument('magnetic');p.add_argument('aiding');p.add_argument('prior');p.add_argument('output');p.add_argument('--truth');p.add_argument('--case',type=int,choices=range(4),default=0);p.add_argument('--particles',type=int,default=65536);args=p.parse_args()
  out=Path(args.output)
  if out.exists():raise FileExistsError('Choose a new output path; existing replay is preserved')
  f=replay(pd.read_csv(args.magnetic),pd.read_csv(args.aiding),json.loads(Path(args.prior).read_text()),args.case,args.particles,pd.read_csv(args.truth) if args.truth else None);f.to_csv(out,index=False);print(f'Wrote {len(f)} available-time states to {out}')

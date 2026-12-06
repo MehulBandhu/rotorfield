@@ -1,4 +1,3 @@
-"""Condition ground-sensor calibration on one noisy pre-loss GNSS velocity."""
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1');os.environ.setdefault('OMP_NUM_THREADS','1')
 import argparse,json,hashlib,time

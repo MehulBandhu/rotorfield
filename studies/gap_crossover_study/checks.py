@@ -1,4 +1,3 @@
-"""Independent algebra, missing-map invariants, and geography leakage checks."""
 import json,time
 import numpy as np
 from scipy.special import softmax,logsumexp

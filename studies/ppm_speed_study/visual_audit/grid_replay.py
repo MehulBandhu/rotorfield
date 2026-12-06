@@ -1,4 +1,3 @@
-"""Recording-only copy of stress_kernel.grid_search; verified against saved outputs."""
 import numpy as np
 from numba import njit
 from stress_kernel import point,field_step

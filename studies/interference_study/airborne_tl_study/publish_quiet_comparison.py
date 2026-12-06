@@ -1,4 +1,3 @@
-"""Publish same-window method agreement and calibration sensitivity without pooling field truth."""
 from pathlib import Path
 from zipfile import ZipFile,ZIP_DEFLATED
 import json

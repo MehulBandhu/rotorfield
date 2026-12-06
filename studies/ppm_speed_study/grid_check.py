@@ -1,4 +1,3 @@
-"""Numerical-resolution check; does not tune acceptance thresholds."""
 import study as s
 import numpy as np
 import pandas as pd

@@ -1,4 +1,3 @@
-"""Same frozen model and seeds; exact weighted quantile replaces a full sort."""
 import argparse
 import run
 from kernel_fast import filt

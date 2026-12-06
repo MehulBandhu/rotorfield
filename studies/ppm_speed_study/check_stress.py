@@ -1,4 +1,3 @@
-"""Physics/schedule checks and an independent marginal likelihood calculation."""
 import json
 import numpy as np
 import stress as q

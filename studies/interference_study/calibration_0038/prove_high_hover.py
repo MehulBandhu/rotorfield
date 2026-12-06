@@ -1,4 +1,3 @@
-"""Audit and visualize the high-hover corrected field estimate, not absolute accuracy."""
 import json,hashlib
 import numpy as np
 import pandas as pd

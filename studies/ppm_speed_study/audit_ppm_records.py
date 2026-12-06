@@ -1,4 +1,3 @@
-"""Audit existing sensor diagnostics without treating ground surveys as flight truth."""
 from pathlib import Path
 import json,hashlib,zipfile,re
 import numpy as np

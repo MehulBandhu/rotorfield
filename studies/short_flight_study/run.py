@@ -1,4 +1,3 @@
-"""Generate hidden truth, expose only noisy inputs, run the frozen experiment, score afterwards."""
 from pathlib import Path
 import argparse,json,time
 import numpy as np

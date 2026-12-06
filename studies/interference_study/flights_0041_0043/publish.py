@@ -1,4 +1,3 @@
-"""Figures, numerical cross-checks and a report for Flights43 then41."""
 from pathlib import Path
 import hashlib,json,zipfile
 import numpy as np

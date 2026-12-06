@@ -1,4 +1,3 @@
-"""Aligned Flight37 field/height plots and quiet-hover close-ups."""
 import json
 import numpy as np
 import pandas as pd

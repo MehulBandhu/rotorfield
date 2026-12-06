@@ -1,4 +1,3 @@
-"""Flight 36 MMC5983MA: verify pairing, then test scalar interference predictors."""
 from pathlib import Path
 import json, hashlib, sys, base64
 import numpy as np

@@ -1,4 +1,3 @@
-"""Mission-level field-use results, preserving nonarrivals in denominators."""
 import os
 os.environ.setdefault('MPLCONFIGDIR','/private/tmp/ppm_mpl')
 from pathlib import Path

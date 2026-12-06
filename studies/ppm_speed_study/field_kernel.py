@@ -1,4 +1,3 @@
-"""Online magnetic/airspeed/heading/wind filter; no truth inputs."""
 import numpy as np
 from numba import njit
 from stress_kernel import point

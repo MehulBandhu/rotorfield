@@ -1,4 +1,3 @@
-"""Rotate all GPS positions together into Flight41's initial facing direction."""
 from pathlib import Path
 import hashlib,json,zipfile
 import numpy as np

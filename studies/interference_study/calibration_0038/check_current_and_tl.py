@@ -1,4 +1,3 @@
-"""Audit actual Flight38 current against airborne loads and the existing TL comparison."""
 from pathlib import Path
 import hashlib,json,zipfile
 import numpy as np

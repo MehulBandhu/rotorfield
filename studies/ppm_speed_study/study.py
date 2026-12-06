@@ -1,4 +1,3 @@
-"""Reproducible PPM speed experiment. Run with the existing orca .venv Python."""
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 os.environ.setdefault('OMP_NUM_THREADS', '1')
@@ -59,7 +58,6 @@ def matrices(dt, speed, sig_u, daily=1., tau=600.):
 
 @njit(cache=True)
 def track(zmap, fmap, obs, vm, pm, tx,ty,dt, F,Q,P0,white, seed, N, start_sd=.05, q=.01, rough=.001):
-    """Same RBPF structure as fl.filt; six field states, no platform harmonics."""
     np.random.seed(seed)
     n=obs.size
     sig0=q/np.sqrt(2*1.25); sigg=.5*sig0
@@ -120,7 +118,6 @@ def track(zmap, fmap, obs, vm, pm, tx,ty,dt, F,Q,P0,white, seed, N, start_sd=.05
 
 @njit(cache=True)
 def acquire(zmap, obs,tx,ty, F,Q,P0,white, ox,oy,checks,dist,cell=.05):
-    """Exact discrete offset posterior with correlated field errors marginalized."""
     N=ox.size; n=obs.size
     m=np.zeros((N,6)); P=P0.copy(); lw=np.zeros(N); cost=np.zeros(N)
     result=np.full((checks.size,9),np.nan); snaps=np.zeros((checks.size,N))

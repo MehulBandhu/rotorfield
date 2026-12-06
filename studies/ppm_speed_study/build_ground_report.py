@@ -1,4 +1,3 @@
-"""Ground-velocity and 5/25/50 km waypoint comparison, with unsupported cases exposed."""
 from pathlib import Path
 import json,html,math
 import pandas as pd,numpy as np

@@ -1,4 +1,3 @@
-"""Build the offline visual audit and PDF from verified outputs."""
 from pathlib import Path
 import csv,json,html
 from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,PageBreak

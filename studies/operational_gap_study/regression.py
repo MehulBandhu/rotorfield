@@ -1,4 +1,3 @@
-"""Before-navigation acceptance checks, including the previous failure cases."""
 import json,time
 import numpy as np,pandas as pd
 from scipy.ndimage import distance_transform_edt

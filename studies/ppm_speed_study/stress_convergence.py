@@ -1,4 +1,3 @@
-"""Fixed diagnostic subset; no threshold tuning and no p95 from small subsets."""
 import numpy as np
 import pandas as pd
 import stress as q

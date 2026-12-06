@@ -1,4 +1,3 @@
-"""Independent-region discrepancy calibration and a predeclared trust mask."""
 import os
 os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
 import argparse,json,csv

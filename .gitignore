@@ -54,11 +54,10 @@ survey_reference/
 **/aborted_*/
 *provenance.json
 
-!docs/figures/*.png
-!docs/figures/*.svg
-!docs/media/*.gif
-!docs/media/*.mp4
-!docs/media/*.png
+!docs/assets/*.png
+!docs/assets/*.svg
+!docs/assets/*.gif
+!docs/assets/*.mp4
 !docs/evidence/*.csv
 !docs/evidence/provenance.json
 

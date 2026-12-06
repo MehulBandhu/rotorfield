@@ -1,4 +1,3 @@
-"""One image per method and window; frozen parameters and identical axes."""
 from pathlib import Path
 import ast,json,zipfile
 import numpy as np

@@ -20,5 +20,5 @@ Inputs include the raw Flight 37 snapshot, native tables for Flights 41–43,
 and the revised Flight 38 static calibration. Original logs remain unchanged.
 Report generation writes local figures, summary exports, and a review archive.
 
-For the public summary and selected tables, start with ../../docs/journey.md.
-Full reproduction requirements are in ../../docs/reproducing.md.
+For the public summary and selected tables, start with ../../../docs/journey.md.
+Full reproduction requirements are in ../../../docs/README.md#reproducing-the-work.

@@ -1,4 +1,3 @@
-"""Eight new error seeds; compare 4,096 and 16,384 particles without selecting a winner."""
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1');os.environ.setdefault('OMP_NUM_THREADS','1')
 import argparse,json,hashlib

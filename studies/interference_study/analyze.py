@@ -1,4 +1,3 @@
-"""Flight 35 only: auditable two-axis interference experiments, not absolute calibration."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -244,7 +243,7 @@ def self_check():
 
 
 if __name__ == '__main__':
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=argparse.ArgumentParser(description='Flight 35 only: auditable two-axis interference experiments, not absolute calibration.')
     parser.add_argument('--source',type=Path,default=Path.home()/'Downloads/flight_0035')
     args=parser.parse_args()
     self_check()

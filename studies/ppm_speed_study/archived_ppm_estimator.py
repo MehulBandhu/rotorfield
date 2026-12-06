@@ -1,8 +1,3 @@
-"""Run the archived STM32 DSP on host-generated ADC records.
-
-Acquisition, relay and DMA I/O are stubbed. Coarse scan, biquad, crossing-time
-fit and result math are copied from measure.c. This is NOT confirmed Pico code.
-"""
 from pathlib import Path
 import ctypes,subprocess,json,hashlib,re
 import numpy as np

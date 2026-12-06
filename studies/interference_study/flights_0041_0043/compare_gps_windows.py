@@ -1,4 +1,3 @@
-"""Common-coordinate plots and motion-selected, unrefitted cross-flight checks."""
 from pathlib import Path
 import hashlib, itertools, json, zipfile
 import numpy as np

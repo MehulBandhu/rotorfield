@@ -1,4 +1,3 @@
-"""Small meaningful tests for propagation, delayed updates and truth separation."""
 import numpy as np
 from continuous_kernel import navigate
 z=np.zeros((160,160));f=np.ones_like(z);t=np.arange(6.)
