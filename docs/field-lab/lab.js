@@ -10,14 +10,27 @@
   const sheets=(name,n)=>Array.from({length:n},(_,i)=>load(name+i+'.webp'));
   const images={
     plane:$('plan').querySelector('img'),ring:load('toroid.svg'),
-    air:sheets('air',6),land:load('land.webp'),height:load('land-height.png'),tiles:sheets('macro',3),lens:sheets('lens',2)
+    land:load('land.webp'),height:load('land-height.png'),air:sheets('air',6),tiles:sheets('macro',3),lens:sheets('lens',2)
   };
   const assets=[images.plane,images.ring,...images.air,images.land,images.height,...images.tiles,...images.lens];
   // Fetch compressed assets in parallel. Decode imminent sheets first to avoid
   // pinning the entire pass, airframe, winding and lens in mobile memory.
+  let loaded=0, pending=false;
+  const measureLabel=$('measure').firstChild;
+  function loading(value) {
+    pending=value;
+    $('measure').disabled=value;
+    $('measure').setAttribute('aria-busy',String(value));
+    measureLabel.nodeValue=value?'Loading '+loaded+'/'+assets.length:'Measure ';
+  }
   const ready=Promise.all(assets.map(im=>new Promise(resolve=>{
-    if(im.complete)return resolve();
-    im.onload=im.onerror=resolve;
+    function complete(){
+      loaded++;
+      if(pending)loading(true);
+      resolve();
+    }
+    if(im.complete)complete();
+    else im.onload=im.onerror=complete;
   })));
   const create=(w,h)=>{
     const c=document.createElement('canvas');c.width=w;c.height=h;return c;
@@ -78,6 +91,7 @@
     set('context',format(count)+' of 1,000 simulated paths matched the right 200 m cell at these settings.');
   }
   function routeDraw(animate) {
+    if(pending)loading(false);
     stop();session++;view('ready');paused=true;run=null;
     const n=readInput('points');path=RFMatch.make(n,routeSeed);
     flight=RFFlight.make(path);
@@ -205,14 +219,25 @@
     if(!paused&&mode!=='ready')animation=requestAnimationFrame(loop);
   }
   async function measure(){
-    stop();const id=++session;
+    // Keep the selected route visible while a cold cache fills. The film's
+    // play, seek and keyboard handlers must not run before its images arrive.
+    if(pending)return;
+    const id=++session;
+    loading(true);
+    announce('Loading the flight. It will start when the images are ready.');
+    await Promise.all([opening,ready]);
+    if(id!==session)return;
+    loading(false);
+    stop();
+    run=null;recording=RFMatch.acquire(path,readInput('noise'),noiseSeed);
+    if(!images.surface||assets.some(im=>!im.naturalWidth)){
+      match(true);
+      const notice='Flight images unavailable. Press Play to match the readings, or reload to retry the flight.';
+      set('context',notice);announce(notice);
+      return;
+    }
     time=0;paused=true;view('film');positionFilm();
     if(embedded&&!expanded)window.parent.postMessage({type:'rotorfield-view'},'*');
-    button('pause',false,'measurement');
-    run=null;recording=RFMatch.acquire(path,readInput('noise'),noiseSeed);
-    paintFilm();
-    await Promise.all([opening,ready]);
-    if(id!==session||mode!=='film'||time!==0||!paused)return;
     paintFilm();pause(reduce.matches);
   }
   $('new').onclick=()=>{routeSeed=rnd();noiseSeed=rnd();routeDraw(true)};

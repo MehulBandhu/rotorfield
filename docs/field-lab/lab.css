@@ -54,6 +54,8 @@ button{cursor:pointer;font:inherit;font-weight:500;justify-content:center;gap:.5
 button svg{width:1.19em;height:1.19em;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
 button.primary{color:#171714;background:#f4f1e9;border-color:#f4f1e9;font-weight:600}
 button.primary:hover{background:#eaeae7;border-color:#eaeae7}
+button.primary:disabled{cursor:progress;font-variant-numeric:tabular-nums}
+button.primary:disabled svg{display:none}
 button:active{filter:brightness(.83)}
 .primary:focus-visible{outline-color:#41413e;outline-offset:-4px}
 .foot{min-height:48px;padding-block:9px;gap:14px;color:#babab7;font-size:clamp(12px,1.45vw,14px);border-top:1px solid var(--line)}
