@@ -1,7 +1,7 @@
 // Offline establishing shot for the RotorField demo. Shared BVH, STL former,
 // copper wire and ray code live in field_lab_ray.cpp.
 // clang++ -std=c++17 -O3 -ffast-math -mcpu=native field_lab_airframe.cpp $(pkg-config --libs --cflags libwebp) -o air
-// ./air stl_aircraft toroid_former_v7.stl output_dir [size=896] [spp=16] [first=0] [count=96]
+// ./air stl_aircraft toroid_former_v7.stl output_dir 960 16 0 96
 // Camera ends in the orthographic coordinate system of aircraft.svg. CAD parts
 // are in mm. The boom, propellers, sensor attachment and finishes are illustrative.
 #define main macro_cli
@@ -101,11 +101,13 @@ void prepareAirframe(const char *folder,const char *former){
 // separate from the short aircraft pass. Direction to the sun is fixed in world space.
 V sun;
 V airLight(V dir){
-  const float sky=smooth(-.08f,.09f,dir.z);
-  const V ground=v(.147,.132,.107);
-  V zenith=v(.18,.225,.29),haze=v(.52,.5,.46);
-  V c=ground+sky*(haze+(zenith-haze)*sqrtf(max(0.f,dir.z))-ground);
-  return c;
+  // A broad, overcast sky, with a bright low cloud bank on the far side.
+  // Reflections pick out the rounded wing edges even on the black finish.
+  const V ground=v(.126,.136,.15),zenith=v(.24,.29,.35),haze=v(1.3,1.4,1.48);
+  const float sky=smooth(-.19f,.10f,dir.z);
+  const float bank=expf(-sqr((dir.z-.16f)/.18f))*smooth(-.48f,.91f,dir.y);
+  const V clouds=v(1.04,1.08,1.11)*smooth(.08f,.61f,dir.x)*smooth(.04f,.56f,dir.z)*smooth(.72f,.06f,dir.y);
+  return ground+sky*(haze+(zenith-haze)*sqrtf(max(0.f,dir.z))-ground)+bank*v(1.36,1.47,1.58)+clouds;
 }
 inline float noise(V p){
   uint32_t i=int(floorf(p.x*.78f))*0xa24baed5u ^ int(floorf(p.y*.78f))*0x9fb21c65u ^ int(floorf(p.z*.78f))*0x2c1b3c6du;
@@ -116,19 +118,20 @@ template<int d> V shade(const Ray &r, const Hit &h){
  V p=r.o+r.d*h.t,n=normal(h,p,r.d);
  auto mat=h.id<0?copper:mats[h.id];
  float y=fabsf(p.y),x=820-p.x;
- V base=v(.64,.62,.57),f0=v(.023,.023,.021);
- float gloss=.008f;
+ V base=v(.047,.049,.051),f0=v(.041,.042,.044);
+ float gloss=.016f;
  if(mat==wing||mat==panel){
-  base=mat==wing?v(.83,.81,.76):v(.39,.385,.361);
-  if(y>683 || (y>659 && y<665))base=v(.61,.048,.013);
-  if((y>667&&y<678)||y>742)base=v(.026,.029,.032);
+  base=mat==wing?v(.081,.084,.087):v(.023,.025,.028);
+  if(y>664)base=v(.014,.015,.017);
+  if(y>658&&y<664)base=v(.137,.142,.145);
+  if(y>742)base=v(.033,.035,.038);
   if(fabsf(y-273)<1.15||fabsf(y-458)<1.15||fabsf(y-622)<1.15)base*=.44f;
  }
  if(mat==carbon){
-  if(x>1099)base=v(.032,.032,.034);
+  if(x>1099)base=v(.011,.012,.014);
   if(fabsf(x-439)<1||fabsf(x-657)<1||fabsf(x-873)<1)base*=.27;
  }
- if(mat==hardware||mat==pod||mat==sensor){base=v(.033,.035,.036);f0=v(.043,.047,.052);gloss=.003f;}
+ if(mat==hardware||mat==pod||mat==sensor){base=v(.008,.009,.011);f0=v(.032,.035,.038);gloss=.006f;}
  if(mat==aluminum){base=v(.18,.178,.17);f0=v(.32,.31,.3);gloss=.002f;}
  if(mat==copper){base=v(.4,.17,.047);f0=v(.72,.35,.126);gloss=.002f;}
  base*=1+.085f*noise(p);
@@ -136,7 +139,7 @@ template<int d> V shade(const Ray &r, const Hit &h){
  V refl=r.d-2.f*dot(n,r.d)*n,env=airLight(refl);
  float facing=sat(dot(sun,n));
  float energy=1;
- V envLight=v(.106,.136,.18)*(.66f+.34f*n.z)+v(.082,.059,.041)*(.57f-.39f*n.z);
+ V envLight=v(.17,.188,.225)*(.66f+.34f*n.z)+v(.035,.039,.042)*(.57f-.39f*n.z);
  if constexpr(d==0){
   if(facing>0){Hit q;if(trace<true>(Ray(surf,sun),q))energy=.016f;}
   Hit q;Ray b(surf,refl);
@@ -145,7 +148,7 @@ template<int d> V shade(const Ray &r, const Hit &h){
     envLight*=.44f+.56f*smooth(.3f,29.f,q.t);
   }
  }
- V key=v(1.21f,1.025f,.805f)*energy;
+ V key=v(1.16f,1.105f,1.04f)*energy;
  float fresnel=pow5(1-sat(-dot(n,r.d)));
  float glossSun=expf(-max(0.f,1-dot(refl,sun))/gloss);
  V spec=f0+(1-f0)*fresnel;
@@ -172,7 +175,7 @@ float rotor(const Ray &r,float maxT,int frame,V &light){
  float dist=acosf(sat(fabsf(cosf(theta))));
  float alpha=sat((blur+width-dist)/(2*width+1.e-5f))*width/blur;
  float tip=smooth(106.f,109.f,rad)*(1-smooth(115.f,118.f,rad));
- light=v(.028,.028,.028)+v(.71,.57,.32)*tip;
+ light=v(.012,.014,.016)+v(.38,.39,.4)*tip;
  return sat(alpha);
 }
 void render(int idx,int width,int samples,uint8_t *pix,int stride){

@@ -100,11 +100,11 @@ The earlier analysis estimated the contribution from a nearby car as well as a b
 
 ### Smaller PPM
 
-The [two views of the V7 former](assets/rf-former.png) show the same part. Its CAD envelope is 51.2 × 51.2 × 24.4 mm. The winding, liquid, receiver, battery and mounting hardware all count toward flying mass. We still need to weigh a complete prototype.
+The [two views of the toroidal coil former](assets/rf-former.png) show the same part. Its CAD envelope is 51.2 × 51.2 × 24.4 mm. The winding, liquid, receiver, battery and mounting hardware all count toward flying mass. We still need to weigh a complete prototype.
 
 The [timing study](../studies/ppm_speed_study/study.py) allowed 4.6 seconds per PPM-Lite cycle. The proposed 1 Hz case allocates 450 ms to polarisation and 550 ms to recording. That fills the entire second, leaving no explicit margin for switching, settling or processing. The first hardware question is how many valid estimates we can actually deliver per minute.
 
-The conservative 1 Hz waveform simulation assumed 10 nT noise and returned 10.07 nT RMS error in 256 stationary trials. That case explores the cost of a shorter recording window under deliberately different noise assumptions. It does not predict the V7 hardware’s precision.
+The conservative 1 Hz waveform simulation assumed 10 nT noise and returned 10.07 nT RMS error in 256 stationary trials. That case explores the cost of a shorter recording window under deliberately different noise assumptions. We still need to measure the miniature instrument’s precision.
 
 ### TEMPOL and copper sulphate
 

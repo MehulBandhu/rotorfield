@@ -52,7 +52,7 @@ The confidence display shows how much probability the model placed near its own 
 
 ### Hardware photographs and terrace maps
 
-[Assembled PPM](ppm-complete.jpg) · [Circuit board](ppm-board.jpg) · [Powered board](ppm-pcb.jpg) · [Terrace walk](terrace-ppm-route.png) · [F450 mount](f450-boom.jpg) · [Wiring](drone-setup.jpg)
+[Assembled PPM](ppm-complete.jpg) · [Circuit board](ppm-board.jpg) · [Powered board](ppm-pcb.jpg) · [Terrace walk](terrace-ppm-route.png) · [Terrace climbs](terrace-climbs.png) · [F450 mount](f450-boom.jpg) · [Wiring](drone-setup.jpg)
 
 The [hardware notes](../hardware.md) describe the setup. The [open plot](ppm-field-3d.png) uses station spacings. The [plane residual](ppm-detrended-3d.png) and [car correction](ppm-ground-residual.png) use different models, explained in the [survey notes](../ppm-notes.md#outdoor-survey).
 

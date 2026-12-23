@@ -169,17 +169,17 @@ PPM-Lite was too heavy for our F450. We bought a [three-axis MMC5983MA](docs/vec
 
 <p align="center"><a href="docs/assets/f450-boom.jpg"><img src="docs/assets/f450-boom.jpg" alt="Our F450 with the vector magnetometer mounted at the end of the boom." width="82%"></a></p>
 
-#### Why did we move off the terrace?
+#### Terrace has its own interference!
 
-Our readings got steadier as we climbed above the roof. At about 1 m, the typical spread within a second ranged from 50 to 146 nT across three flights. At 3 m all three came in between 25 and 28 nT.
+We flew twice above the same terrace. On both flights, the field was about 670 nT stronger at 20–25 m than at 3–6 m. For comparison, the entire plot we walked varied by just 54 nT.
 
-<img src="docs/assets/terrace-height.png" width="100%" alt="Within-second scatter on three terrace flights, beside model curves for the decay of magnetic patterns with height.">
+<img src="docs/assets/terrace-climbs.png" width="100%" alt="Two terrace flights. From 0.5–3 m to 20–25 m the mean field rose on both flights. The standard deviation of one-second readings fell from 448 to 20 nT on the first and from 423 to 25 nT on the second.">
 
-On the left are the measurements. On the right is a model of how patterns from sources below us fade with height. Climb 3 m and about 2% of a 5 m pattern remains, compared with 83% of a 100 m pattern.
+Each faint dot is one second of readings averaged together. The error bars show how much those averages varied within each height band. Close to the roof, including takeoff and landing, the spread was 423–448 nT. At 20–25 m it was 20–25 nT.
 
-We saw a drop in scatter. The total field didn’t fall consistently, and the aircraft’s position and current changed too. We moved to a quieter site for calibration. For navigation, we want to fly close to the survey height so we can still see the details on the map.
+How much of that came from the building? We couldn’t tell exactly. The drone also moved sideways, tilted and drew different amounts of current. That’s why we went to an open site to measure the drone’s own interference.
 
-[Height model and flight data](docs/field-evidence.md#terrace-height) · [One terrace recording](docs/assets/flight43-measurements.png)
+[Flight data](docs/evidence/terrace-climbs.csv) · [How we calculated the spread](docs/field-evidence.md#terrace-height) · [How magnetic patterns fade with height](docs/field-evidence.md#height-model)
 
 #### How much of the field came from the drone?
 
@@ -272,7 +272,7 @@ We wanted the repeatability of PPM-Lite in a sensor small enough to fly and fast
 
 Our new toroidal coil former is 51.2 mm across and 24.4 mm tall.
 
-![The V7 toroidal coil former for the miniature proton magnetometer.](docs/assets/rf-former.png)
+![Two views of the toroidal coil former for the miniature proton magnetometer.](docs/assets/rf-former.png)
 
 We’re printing parts in PETG-CF to check the fit.
 
@@ -289,7 +289,7 @@ Choose a path and set the noise. Press Measure to fly it. Every 250 m, the aircr
 
 <div><a href="https://mehulbandhu.github.io/rotorfield/docs/field-lab/"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/field-lab.png">
-  <img src="docs/assets/field-lab.webp" width="100%" alt="A simulated flight over the GSI survey. Red shows higher readings and blue shows lower ones. The camera follows the tail boom into the magnetometer before the map search begins.">
+  <img src="docs/assets/field-lab.webp" width="100%" alt="The aircraft traces a route over the GSI survey. Lighter blue indicates a stronger field. At the last reading the view moves inside the magnetometer to show precession, then the map search begins.">
 </picture></a></div>
 
 [Play in your browser](https://mehulbandhu.github.io/rotorfield/docs/field-lab/) · [Download](docs/field-lab/RotorField-Lab.zip?raw=1) · [How the simulation works](docs/field-lab/README.md)

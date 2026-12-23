@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
-:root{color-scheme:dark;--ink:#f1f1ee;--muted:#afafac;--light:#f5f1e9;--line:#3b3b38;--dark:#111211;--plate:#191a19;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-html,body{margin:0;color:var(--ink);background:#0b0b08;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+:root{color-scheme:dark;--ink:#f1f1ee;--muted:#afafac;--light:#f5f1e9;--line:#303940;--dark:#0e1319;--plate:#141a21;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+html,body{margin:0;color:var(--ink);background:#080d13;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 body{display:grid;min-height:100svh;grid-template-columns:100%;place-items:center;padding:clamp(0px,1.8vw,30px)}
 /* The host follows the measured height. A scrollbar would change the width
    of the square map and feed a second height back into the observer. */
@@ -11,7 +11,7 @@ main{width:min(100%,1250px);border:1px solid var(--line);border-radius:10px;over
 body:not(.embedded):not(.expanded) main{max-width:max(820px,calc((100dvh - 160px) / .55))}
 .topbar,.foot,.identity,.actions,.titleline,.legend,.transport,.filmtrans,.filmbar,dl>div,button{display:flex;align-items:center}
 .topbar,.foot{padding:0 22px;min-height:50px}
-.topbar{border-bottom:1px solid var(--line);background:#161715;gap:15px}
+.topbar{border-bottom:1px solid var(--line);background:#11171d;gap:15px}
 .identity{gap:12px;font-size:14px}
 .identity svg{color:var(--light);margin-right:-5px}
 .identity span:first-of-type{font-weight:600;letter-spacing:-.03em}
@@ -20,7 +20,7 @@ body:not(.embedded):not(.expanded) main{max-width:max(820px,calc((100dvh - 160px
 .mono,#hi,#lo,#submeter,#meter,#chartValue{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.015em}
 .stamp{color:#b8b8b5;font-size:12px;margin-left:auto}
 .deck{display:grid;grid-template-columns:55% minmax(0,1fr);position:relative;isolation:isolate}
-.mapWrap{aspect-ratio:1;width:100%;position:relative;min-width:0;background:#191916;align-self:center}
+.mapWrap{aspect-ratio:1;width:100%;position:relative;min-width:0;background:#0b1421;align-self:center}
 canvas{display:block;width:100%;height:100%}
 #field{position:absolute;inset:0}
 #field,#scene{contain:strict}
@@ -30,7 +30,7 @@ canvas{display:block;width:100%;height:100%}
 .north{top:4%;right:4%;display:grid;justify-items:center;gap:4px}
 .north i{width:9px;height:19px;background:#ebebe8;clip-path:polygon(50% 0,98% 100%,50% 77%,0 100%)}
 #ramp{bottom:4%;right:4%;display:flex;align-items:center;gap:7px}
-#ramp b{display:block;width:clamp(54px,9vw,112px);height:6px;background:linear-gradient(90deg,#213f62,#47749e,#b4b0a3,#bc5741,#77251f);border-radius:1px;box-shadow:0 0 0 1px #dededb58}
+#ramp b{display:block;width:clamp(54px,9vw,112px);height:6px;background:linear-gradient(90deg,#09142a,#10263d,#1a3a51,#28576e,#4a8094,#93b9bf);border-radius:1px;box-shadow:0 0 0 1px #dededb58}
 .panel{font-size:clamp(13px,1.6vw,16px);display:flex;flex-direction:column;gap:clamp(12px,1.75vw,24px);padding:clamp(18px,3vw,36px);background:var(--plate);border-left:1px solid var(--line);min-width:0}
 .titleline{justify-content:space-between;gap:6px}
 h1,h2{margin:0;line-height:1.18;font-weight:500;font-size:clamp(20px,2.8vw,30px);letter-spacing:-.034em}
@@ -101,10 +101,10 @@ input[type=range]::-webkit-slider-thumb{appearance:none;height:10px;width:10px;b
 input[type=range]::-moz-range-track{background:#3c3c39;height:3px}
 input[type=range]::-moz-range-progress{background:#f1e9da}
 input[type=range]::-moz-range-thumb{background:#f3efdf;border:0;width:10px;height:10px;border-radius:50%}
-#film{position:absolute;inset:0;z-index:2;background:#111211;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#film{position:absolute;inset:0;z-index:2;background:#0e1319;display:grid;grid-template-rows:minmax(0,1fr) auto}
 #filmStage{min-width:0;min-height:0;overflow:hidden;position:relative}
 #scene{position:absolute;inset:0}
-#instruments{background:#161715;border-top:1px solid #32322f;display:flex;align-items:center;gap:24px;height:clamp(74px,9vw,108px);padding:10px 22px}
+#instruments{background:#11171d;border-top:1px solid #283039;display:flex;align-items:center;gap:24px;height:clamp(74px,9vw,108px);padding:10px 22px}
 .filmbar{display:contents}
 .filmbar>div:first-child{flex:0 0 19%}
 .filmbar .mono{font-size:11px;color:#a1a19e;letter-spacing:.1em}
@@ -118,12 +118,12 @@ input[type=range]::-moz-range-thumb{background:#f3efdf;border:0;width:10px;heigh
 #signal .obs:before{display:none}
 #chartValue{color:#d2d2cf;font-size:11px}
 #wave{min-height:0;height:0;flex:1 1 0%;contain:strict}
-#lab[data-mode="film"] .foot{background:#161715;border-top:0;padding-top:0;min-height:36px}
+#lab[data-mode="film"] .foot{background:#11171d;border-top:0;padding-top:0;min-height:36px}
 #lab[data-mode="film"] #context{color:#b2b2af}
 #lab[data-mode="film"] #instruments:has(#signal[hidden]) .filmbar>div:first-child{flex:1}
-#lab[data-mode="film"] #instruments:has(#signal[hidden]){background:linear-gradient(90deg,#161715,#161715,#161715)}
-#lab[data-mode="film"] #instruments:has(#signal[hidden]):after{content:'';flex:1 1 40%;height:1px;background:linear-gradient(90deg,transparent,#363633,transparent)}
-body.expanded{padding:0;display:flex;align-items:center;justify-content:center;margin:0;min-height:100dvh;background:#090906}
+#lab[data-mode="film"] #instruments:has(#signal[hidden]){background:linear-gradient(90deg,#11171d,#11171d,#11171d)}
+#lab[data-mode="film"] #instruments:has(#signal[hidden]):after{content:'';flex:1 1 40%;height:1px;background:linear-gradient(90deg,transparent,#2b343e,transparent)}
+body.expanded{padding:0;display:flex;align-items:center;justify-content:center;margin:0;min-height:100dvh;background:#080c10}
 body.expanded #lab{width:min(100%,max(820px,calc((100dvh - 103px) / .55)));border-radius:0;border:none}
 body.expanded #lab[data-mode="film"]{width:100%;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;border:0}
 body.expanded #lab[data-mode="film"] .deck{min-height:0}

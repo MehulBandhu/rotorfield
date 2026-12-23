@@ -10,7 +10,7 @@
 | Could we recognise the line we walked? | [Survey and corrections](ppm-notes.md#outdoor-survey) | [50 stations](evidence/ppm-ground-grid.csv) · [Return walk](evidence/ppm-row-walk.csv) |
 | What did we put on the F450? | [Hardware](hardware.md) · [Sensor settings](vector-sensor.md) | [Three-axis counts](evidence/mmc5983ma-counts.csv) |
 | Did the calibration work on other flights? | [Fit](calibration.md) · [Transfer tests](clean-site.md) | [Original pairs](evidence/rf-readings.csv) · [Filtered readings](evidence/flight-tl-traces.csv) |
-| What changed with height and position? | [Terrace and four sites](field-evidence.md) · [Land survey](vector-sensor.md#comparing-with-the-land-survey) | [Height](evidence/terrace-height.csv) · [Four sites](evidence/flight44-47-sites.csv) · [Return flight](evidence/rf-transect.csv) |
+| What changed with height and position? | [Terrace](field-evidence.md#terrace-height) · [Four sites](field-evidence.md#four-flight-sites) · [Land survey](vector-sensor.md#comparing-with-the-land-survey) | [Two climbs](evidence/terrace-climbs.csv) · [Earlier flights](evidence/terrace-height.csv) · [Four sites](evidence/flight44-47-sites.csv) · [Return flight](evidence/rf-transect.csv) |
 | How fast did the inertial estimate drift? | [Six recorded flights](field-notes.md#what-we-know-about-drift-on-our-drone) | [Replay windows](evidence/inertial-windows.csv) |
 
 ## Simulations

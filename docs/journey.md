@@ -38,7 +38,7 @@ We fitted the ground calibration with the propellers off. On the terrace, the sa
 
 We picked this part of Flight 43 by height and duration. Averaging the original readings over half a second removes much of the rapid variation. The slower changes remain. Position, height, orientation and electrical load changed together, so the trace alone can’t tell us what caused them.
 
-[Half-second means](evidence/flight43-half-second-means.csv) · [Three-flight height comparison](field-evidence.md#terrace-height) · [Flight record](../studies/interference_study/flights_0041_0043/README.txt)
+[Half-second means](evidence/flight43-half-second-means.csv) · [Three-flight height comparison](field-evidence.md#earlier-terrace-flights) · [Flight record](../studies/interference_study/flights_0041_0043/README.txt)
 
 ## 5. Could TL compensation improve on the static calibration?
 

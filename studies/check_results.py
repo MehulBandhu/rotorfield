@@ -141,6 +141,28 @@ def terrace():
         print(f"Flight {flight}    " + "    ".join(f"{s:5.1f} nT ({n:3d} s)" for n, s in bands))
 
 
+def terrace_climbs():
+    rows = list(records("terrace-climbs.csv"))
+    expect("Unique terrace seconds", len({(r["flight"], r["start_s"]) for r in rows}), 258)
+    expect("Terrace sensor pairs", sum(int(r["n"]) for r in rows), 10942)
+    print("\nTerrace climbs, mean and SD across one-second averages (nT)")
+    edges = [.5, 3, 6, 10, 15, 20, 25, 30]
+    for flight, counts, rise, low, high in [
+        (48, [22, 52, 22, 26, 22, 32, 0], 668.6, 447.7, 19.8),
+        (49, [16, 9, 9, 10, 9, 12, 17], 665.1, 423.3, 25.4),
+    ]:
+        values = [(float(r["clearance_m"]), float(r["mean_nt"]))
+                  for r in rows if int(r["flight"]) == flight]
+        bands = [[v for h, v in values if a <= h < b] for a, b in zip(edges, edges[1:])]
+        expect(f"Flight {flight} seconds per band", list(map(len, bands)), counts)
+        delta = sum(bands[5])/counts[5] - sum(bands[1])/counts[1]
+        expect(f"Flight {flight} rise and spread",
+               [round(z, 1) for z in (delta, stdev(bands[0]), stdev(bands[5]))],
+               [rise, low, high])
+        print(f"Flight {flight}    " + "    ".join(
+            f"{sum(x)/len(x):.1f} ± {stdev(x):.1f}" for x in bands if x))
+
+
 def percentile(values, p):
     # Linear interpolation between observations, including both sample extremes.
     return quantiles(values, n=100, method="inclusive")[p-1]
@@ -236,6 +258,7 @@ if __name__ == "__main__":
     repeatability()
     flights()
     terrace()
+    terrace_climbs()
     inertial_drift()
     simulation()
     timing()

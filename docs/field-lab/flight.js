@@ -21,7 +21,13 @@
       heading.push(a);
     }
     const finish=hold+(n-1)*interval;
-    return {route,heading,finish,shift:finish-3.98};
+    // Frame the whole traverse along its chord once the view reaches overhead.
+    const a=points[0],b=points[n-1],az=atan2(b.y-a.y,b.x-a.x);
+    const bearing=heading[0]+atan2(sin(az-heading[0]),cos(az-heading[0]));
+    const right=points.map(q=>q.x*cos(az)+q.y*sin(az));
+    const down=points.map(q=>q.y*cos(az)-q.x*sin(az));
+    const bounds=v=>({mid:(max(...v)+min(...v))*.5,span:max(...v)-min(...v)});
+    return {route,heading,finish,shift:finish-3.98,bearing,along:bounds(right),across:bounds(down)};
   }
   function at(plan,time){
     const {route:{points,n},heading,finish}=plan;
@@ -51,21 +57,22 @@
     const base=read(land,n),z=read(height,m);
     const lut=new Float32Array(1601*3);
     for(let k=0;k<=1600;k++){
-      const b=k-800,t=Math.pow(Math.abs(Math.tanh(b/170)),.84);
-      lut[k*3]=mix(137,b<0?33:190,t);
-      lut[k*3+1]=mix(132,b<0?86:56,t);
-      lut[k*3+2]=mix(119,b<0?153:38,t);
+      for(let j=0;j<3;j++)lut[k*3+j]=RFArt.tint(k-800,j);
     }
     // 20 texture intervals per survey cell. Increment within each strip so
     // even the border exactly shares the interpolant of the survey.
     for(let y=0;y<n;y++)for(let i=0;i<150;i++){
       const a=field(i-25,y/20-25),d=(field(i-24,y/20-25)-a)/20;
+      const below=field(i-25,(y+1)/20-25),step=(field(i-24,(y+1)/20-25)-below)/20;
       for(let j=0,jMax=i===149?21:20;j<jMax;j++){
         const k=(y*n+i*20+j)*4,light=base[k+1]-93;
-        const p=3*(800+Math.round(a+j*d)),gain=.93+.0048*light;
-        base[k]=lut[p]*gain+.48*light;
-        base[k+1]=lut[p+1]*gain+.48*light;
-        base[k+2]=lut[p+2]*gain+.48*light;
+        const value=a+j*d,p=3*(800+clip(Math.round(value),-800,800));
+        // Keep contour width tied to the local slope, so weak-field
+        // plateaus do not light up as if they were entire contour lines.
+        const slope=Math.abs(d)+Math.abs(below+step*j-value);
+        const contour=1-ramp(0,Math.min(slope*1.5+1e-5,5),Math.abs(value-Math.round(value/100)*100));
+        const detail=light*.46+12*contour;
+        for(let ch=0;ch<3;ch++)base[k+ch]=lut[p+ch]*(1+.003*light)+detail;
       }
     }
     function altitude(x,y){
@@ -84,13 +91,25 @@
     // Same orthographic orbit as field_lab_airframe.cpp.
     const e=(1-f)**2*(1+1.25*f),az=-.75*e,el=PI/2-1.18*e;
     const s=sin(el),c=cos(el);
-    const follow=(1-ramp(1.4,4.65,time))*.78+.22;
-    const view=mix(mix(plan.heading[0],p.course,follow),p.course,ramp(-1.2,.8,end));
+    const portrait=H>W,angle=plan.bearing+(portrait?PI/2:0);
+    const wide=ramp(.62,4.4,time),focus=ramp(.08,1.85,end);
+    const view=mix(mix(p.course,angle,wide),p.course,focus);
     const a=view-az,R=cos(a),D=sin(a);
-    const scale=max(W,H*1.5)/1.72;
-    const camH=mix(6.6,15,u)*(1-.28*ramp(.11,1.51,end));
+    const scale=max(W,H*1.32)/1.29;
+    const along=plan.along,across=plan.across;
+    const ax=(p.x*cos(plan.bearing)+p.y*sin(plan.bearing)-along.mid);
+    const ay=(p.y*cos(plan.bearing)-p.x*sin(plan.bearing)-across.mid);
+    const fit=min(.73*(portrait?H:W)/along.span,.61*(portrait?W:H)/max(across.span,1));
     const z0=surface.altitude(p.x,p.y);
-    const cx=W*(.5-.044*(1-u)),cy=H*(.5+.065*(1-u));
+    const origin=plan.route.points[0];
+    // Hold a fixed overhead altitude as the terrain rises under the aircraft.
+    const overhead=scale/fit + surface.altitude(origin.x,origin.y)-z0;
+    const camH=mix(mix(7.8,overhead,u),8.5,focus);
+    // The plane travels across the frame. Only after the last sample do
+    // we centre the aircraft to start the close-up of its tail boom.
+    const drift=fit*wide*(1-focus);
+    const cx=W*(.45+.05*wide)+(portrait?ay:ax)*drift;
+    const cy=H*(.58-.08*wide)+(portrait?-ax:ay)*drift;
     // Project to screen after perspective divide. All height units are grid cells.
     function project(q){
       const x=q.x-p.x,y=q.y-p.y,z=surface.altitude(q.x,q.y)-z0;
@@ -138,8 +157,8 @@
       const bottom=row(j+chunk);
       for(let y=j;y<min(j+chunk,H);y++){
         const frac=(y-j)/chunk;
-        const haze=1-.00017*(y-H/2)**2/H;
-        const edgeY=.998-.39*(y/H-.5)**2;
+        const haze=1-.16*(y/H-.5)**2;
+        const edgeY=.975-.62*(y/H-.5)**2;
         let a=mix(top[0],bottom[0],frac),b=mix(top[1],bottom[1],frac),g=mix(top[2],bottom[2],frac);
         for(let i=0;i<cols;i++){
           const l=3*(i+1),aa=mix(top[l],bottom[l],frac),bb=mix(top[l+1],bottom[l+1],frac),gg=mix(top[l+2],bottom[l+2],frac);
@@ -147,11 +166,11 @@
           for(let x=i*chunk,limit=min(W,x+chunk);x<limit;x++,a+=da,b+=db,g+=dg){
             const col=a|0,line=b|0,k=(line*n+col)*4,p=4*(y*W+x);
             const v=a-col,w=b-line,fx=x/W-.5;
-            const edge=edgeY-.50*fx*fx,vf=g*edge;
+            const edge=edgeY-.74*fx*fx,vf=g*edge;
             const light=(1-g)*edge*haze;
             for(let c=0;c<3;c++){
               const h=k+c,lo=src[h]+(src[h+4]-src[h])*v,hi=src[h+n*4]+(src[h+n*4+4]-src[h+n*4])*v;
-              dst[p+c]=(lo+(hi-lo)*w)*vf+(232-12*c+23*fx)*light;
+              dst[p+c]=(lo+(hi-lo)*w)*vf+(14+9*c+6*fx)*light;
             }
             dst[p+3]=255;
           }

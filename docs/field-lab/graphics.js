@@ -21,20 +21,25 @@
   }
   // Use the same bilinear grid as the receiver and moving view.
   const height=RFMatch.sample;
+  // One continuous scale for the survey, the terrain and the north-up inset.
+  const blues=[[9,20,42],[16,38,61],[26,58,81],[40,87,110],[74,128,148],[147,185,191]];
+  function tint(b,channel){
+    const u=clip((b+300)/120,0,4.999999),i=u|0;
+    return mix(blues[i][channel],blues[i+1][channel],u-i);
+  }
   function relief(canvas) {
     const c=canvas.getContext('2d'),S=canvas.width,n=S*S;
     const I=c.createImageData(S,S),z=new Float32Array(n);
-    const colors=[[33,63,98],[71,116,158],[180,176,163],[188,87,65],[119,37,31]];
     for(let j=0,p=0;j<S;j++)for(let i=0;i<S;i++,p++)z[p]=height(i*(w-1)/(S-1),j*(h-1)/(S-1));
     for(let p=0;p<n;p++){
-      const b=z[p],u=clip((b+300)/150,0,3.999),k=u|0;
+      const b=z[p];
       const dx=(z[p+1]??b)-(z[p-1]??b),dy=(z[p+S]??b)-(z[p-S]??b);
       const gradient=Math.sqrt(dx*dx+dy*dy)+.015;
       const dot=(.72*dx+.69*dy)/Math.sqrt(gradient*gradient+8);
       const shade=1+.19*dot-.12*ramp(2,16,gradient);
       const shadeLine=(gap,px)=>1-ramp(0,px,Math.abs(b-gap*Math.round(b/gap))/(gradient*.5));
       const contour=.16*shadeLine(100,2.3);
-      for(let j=0;j<3;j++)I.data[p*4+j]=mix(colors[k][j],colors[k+1][j],u-k)*shade+contour*167;
+      for(let j=0;j<3;j++)I.data[p*4+j]=tint(b,j)*shade+contour*134;
       I.data[4*p+3]=255;
     }
     c.putImageData(I,0,0);
@@ -173,5 +178,5 @@
       circle(c,xx(i),yy(points[i]),7,color);
     }
   }
-  globalThis.RFArt={relief,field,recording,plot,ramp,clip,mix,halo,circle,line};
+  globalThis.RFArt={tint,relief,field,recording,plot,ramp,clip,mix,halo,circle,line};
 })();

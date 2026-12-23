@@ -18,7 +18,7 @@ We generate a curved path with 20, 30 or 40 stations spaced 250 m apart. We choo
 
 The aircraft follows the path on the map. Each white dot marks a reading. The small map below the flight stays north-up as the camera turns. The amber line shows the field on the map and the white line shows what the simulated sensor picked up. Their separation includes the offset shared by all the readings on that flight.
 
-Red marks a field above the patch median and blue a field below it. The camera and receiver use the same 200 m grid and interpolate between the same four neighbours. A 5 km strip of surrounding GSI data fills the view near the boundary. The matcher only searches inside the original square.
+Dark blue marks lower field values and pale blue marks higher ones. Shading adds terrain detail. The camera and receiver use the same 200 m grid and interpolate between the same four neighbours. A 5 km strip of surrounding GSI data fills the view near the boundary. The matcher only searches inside the original square.
 
 The ground follows NASA’s Shuttle Radar Topography Mission elevation data. Where the [satellite image](https://s2maps.eu/) covers the western part of the survey, we blend in its brightness to show roads and fields. Further east the shaded relief continues on its own. The aircraft is enlarged and the flight sped up. The spacing of the dots describes where we sample the map, not the timing of a physical flight.
 
@@ -26,9 +26,13 @@ Sentinel-2 cloudless by EOX IT Services GmbH (Contains modified Copernicus Senti
 
 ## Inside one measurement
 
-We ray-traced the aircraft and V7 former from the CAD models. The [blueprint](aircraft.svg) shows where the sensor could sit behind the tail. The propellers, boom, [copper winding](toroid.svg) and finishes illustrate the proposed assembly.
+The camera pulls back to show the flight path, then moves in on the tail boom after the last reading. We ray-traced the aircraft and the toroidal coil former from the CAD models. The [blueprint](aircraft.svg) shows where the sensor could sit behind the tail. The propellers, boom, [copper winding](toroid.svg) and finishes illustrate the proposed assembly.
 
-The moving arrows represent groups of proton spins. A current builds a small net magnetisation in a hydrogen-rich liquid. When that current stops, the net moment precesses in the local field. Differences in precession frequency gradually reduce the signal at the coil. The drawing exaggerates the aligned fraction so we can see it. Most individual spins remain disordered. The display slows the carrier and uses a separate clock for the decay.
+The white arrows show 49 groups of proton spins. We exaggerate the small polarised component so you can see it build up while current runs through the coil. Most individual spins remain disordered.
+
+When the current stops, the groups precess at slightly different frequencies. The white dots show how their phases spread out. The gold arrow represents net transverse magnetisation. Its tip spirals inwards as the signal fades.
+
+The animation samples a Lorentzian distribution of frequency offsets. The gold arrow follows the continuous distribution’s exponential decay. The display slows the common rotation by a factor of 442 so you can follow it. The phase differences and decay use the simulated measurement time. The voltage inset shows a 3 ms window at the actual model frequency. Film grain affects only the image.
 
 We used the [1 Hz toroid scenario](../ppm-20km.md#the-proposed-ppm). Its timing budget is 420 ms for polarisation, 500 ms to record and 80 ms for switching and processing. The relaxation times are model inputs. The proposed toroid still needs bench measurements.
 

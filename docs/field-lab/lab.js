@@ -5,7 +5,8 @@
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   if(embedded)document.body.classList.add('embedded');
   const media=globalThis.RFImages||{};
-  const source=name=>media[name]||name;
+  const version=document.currentScript?.src ? new URL(document.currentScript.src).search : '';
+  const source=name=>media[name]||name+version;
   function load(name) {const im=new Image();im.src=source(name);return im}
   const sheets=(name,n)=>Array.from({length:n},(_,i)=>load(name+i+'.webp'));
   const images={
@@ -133,7 +134,7 @@
     const signed=RFFlight.signed;
     const [stage,title,meter,sub,context]=flying?
       ['01  /  04','Flight',signed(recording.observed[i])+' nT','Reading '+(i+1)+' / '+path.n,
-       'Red is above the map median. Blue is below it.']:
+       'Lighter blues indicate a stronger field. Each dot marks a reading.']:
       RFFilm.telemetry(t,v);
     if($('phase').textContent!==title)announce(title+'. '+context);
     set('stageNum',stage);set('phase',title);set('meter',meter);set('submeter',sub);set('context',context);

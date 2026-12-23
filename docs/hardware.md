@@ -16,7 +16,7 @@ The [instrument notes](ppm-notes.md) explain how we convert the signal frequency
 
 The map shows the terrace survey in metres and nanotesla. The [terrace log](evidence/terrace-grid.csv) contains 56 readings, of which 33 passed the instrument’s quality check. We reconstructed the grid from the order of the readings. The [export script](../studies/investor_visuals/story_data.py) assigns seven consecutive readings to each of eight columns.
 
-We don’t have paired readings from the drone and the PPM at matching positions and heights on the terrace. The [drone height test](field-evidence.md#terrace-height) measures how the spread of the readings changed as the aircraft climbed.
+We don’t have paired readings from the drone and the PPM at matching positions and heights on the terrace. The [drone height test](field-evidence.md#terrace-height) shows how the field and the spread of the readings changed as the aircraft climbed.
 
 The [50-point survey on foot](ppm-notes.md#outdoor-survey) was a separate experiment on an open plot. The nearest drone sample was about 22 m from our estimated plot position, at a height of 16.2 m. Its mean was 94.9 nT above the average for the plot. The [comparison](vector-sensor.md#comparing-with-ppm-lite) includes differences in time, place and height.
 

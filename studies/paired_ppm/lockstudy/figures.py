@@ -96,6 +96,54 @@ def heights():
         ax.legend(ncols=3,loc='lower center',bbox_to_anchor=(.5,1.015),fontsize=12,columnspacing=1.2,handlelength=1.7,handletextpad=.5)
     save(fig,'terrace-height')
 
+def terrace_climbs():
+    """Two terrace flights, grouped by projected lidar clearance without pooling flights."""
+    df=pd.read_csv(ev/'terrace-climbs.csv')
+    edges=[.5,3,6,10,15,20,25,30]
+    labels=[f'{a:g}–{b:g}' for a,b in zip(edges,edges[1:])]
+    df['band']=pd.cut(df.clearance_m,edges,right=False,labels=False)
+    if df.band.isna().any() or df.groupby('flight').size().to_dict()!={48:176,49:82}:
+        raise ValueError('Expected all 258 one-second terrace readings')
+    fig,(means,field,spread)=plt.subplots(1,3,sharey=True,figsize=(12,6.8),
+                                         gridspec_kw={'width_ratios':[.44,2.04,1]})
+    fig.subplots_adjust(left=.119,right=.977,bottom=.092,top=.815,wspace=.086)
+    for ax in (means,field,spread):
+        ax.set_axisbelow(True)
+        ax.xaxis.set_label_position('top')
+        ax.grid(axis='x',color=grid,lw=.75)
+        for y in np.arange(.5,len(labels)-1):
+            ax.axhline(y,color=grid,lw=.7,zorder=0)
+    means.set(yticks=np.arange(len(labels)),yticklabels=labels,ylim=(-.5,len(labels)-.5),
+              ylabel='Lidar clearance (m)',xticks=[],xlabel='Mean (nT)')
+    field.set(xlabel='Calibrated total field (nT)',xlim=(39000,41850),
+              xticks=np.arange(39000,41800,500))
+    field.xaxis.set_major_formatter(StrMethodFormatter('{x:,.0f}'))
+    spread.set(xlim=(0,540),xticks=[0,150,300,450],xlabel='Standard deviation (nT)')
+    handles=[]
+    for flight,name,color,marker,offset in [(48,'First flight',blue,'o',.177),
+                                            (49,'Second flight',red,'s',-.177)]:
+        handles.append(Line2D([],[],ls='none',marker=marker,color=color,ms=8,label=name))
+        for band,group in df[df.flight==flight].groupby('band'):
+            # These are the SDs among 1 s means, not the within-second sd_nt column.
+            x=group.mean_nt
+            mean,sd=x.mean(),x.std(ddof=1)
+            y=band+offset
+            # Spread the individual dots in the vertical direction only, within their row.
+            dy=.24*((group.clearance_m-edges[band])/(edges[band+1]-edges[band])-.5)
+            field.scatter(x,y+dy,s=20,c=color,alpha=.34,edgecolors='none',zorder=2)
+            field.errorbar(mean,y,xerr=sd,fmt=marker,color=color,mec='white',mew=1.1,
+                           ms=7.6,elinewidth=1.7,capsize=4.5,zorder=3)
+            means.text(.5,y,f'{mean:,.1f}',va='center',ha='center',
+                       color=color,fontsize=11.5)
+            spread.barh(y,sd,height=.235,color=color)
+            spread.text(sd+11,y,f'{sd:.1f}',va='center',fontsize=11.5)
+    handles.append(Line2D([],[],ls='none',marker='o',color=grey,alpha=.5,ms=5,label='1 s mean'))
+    handles.append(field.errorbar([],[],xerr=1,fmt='o',color=ink,capsize=4,ms=7,
+                                  label='Band mean ± 1 SD'))
+    fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.523,.983),ncols=4,
+               handletextpad=.45,columnspacing=1.8)
+    save(fig,'terrace-climbs')
+
 def lock():
     t=pd.read_csv(ev/'lock-example.csv')
     x=t.distance_m.values/1000;e=t.error_m.values;r=t.nominal_radius_m.values
@@ -144,5 +192,5 @@ def reconstruction():
     cb.ax.set_xlabel('Field relative to the known median (nT)',fontsize=12,labelpad=4)
     save(fig,'survey-border')
 if __name__=='__main__':
-    sites();heights();lock();reconstruction()
+    sites();heights();terrace_climbs();lock();reconstruction()
 

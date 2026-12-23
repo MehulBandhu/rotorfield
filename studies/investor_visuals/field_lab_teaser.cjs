@@ -35,7 +35,7 @@ async function render(){
       const f=u<1.3?-1:Math.min(29,Math.floor((u-1.3)*6.2));
       const progress=f===0?ramp(1.3,1.46,u):1;
       RFArt.field(board,terrain,route,run,f,progress,ramp(0,1.06,u));
-      c.fillStyle='#191a19';c.fillRect(0,0,1920,960);
+      c.fillStyle='#10161c';c.fillRect(0,0,1920,960);
       c.drawImage(board,0,0,960,960);
       c.drawImage(hero,1070,94,740,370);
       if(f>=0){
@@ -46,11 +46,11 @@ async function render(){
     const fade=Math.max(1-ramp(0,.32,t),1-ramp(0,.45,Math.abs(t-duration)),ramp(duration+7,duration+7.6,t));
     if(fade>0){c.globalAlpha=fade;c.fillStyle='#0c0c0b';c.fillRect(0,0,1920,960);c.globalAlpha=1}
   }
-  compose(1.16);
+  compose(7.95);
   fs.writeFileSync('docs/assets/field-lab.png',shot.toBuffer('image/png'));
   const movie=process.argv.includes('--film');
   const encoder=movie && spawn('ffmpeg',['-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s','1920x960',
-    '-r','25','-i','-','-pix_fmt','yuv420p','-c:v','libx264','-threads','4','-crf','15','-preset','fast','-movflags','+faststart',
+    '-r','25','-i','-','-pix_fmt','yuv420p','-c:v','libx264','-threads','4','-crf','18','-maxrate','11000k','-bufsize','16000k','-preset','medium','-movflags','+faststart',
     '-metadata','title=RotorField | Flight over Block 8',
     '-metadata','comment=Simulated flight over GSI Block 8 with NASA SRTM elevations. Western texture derived from Sentinel-2 cloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016). https://s2maps.eu/ CC BY 4.0 https://creativecommons.org/licenses/by/4.0/',
     'docs/field-lab/RotorField-Flight.mp4'],{stdio:['pipe','ignore','inherit']});

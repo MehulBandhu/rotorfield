@@ -1,6 +1,7 @@
 """Build a static RotorField site from the repository markdown and checked-in assets."""
 from collections import Counter
 import csv
+import hashlib
 import html
 from html.parser import HTMLParser
 import json
@@ -182,6 +183,21 @@ def check(pages, files):
     print(f"Checked {count} internal links in {len(pages)} pages")
 
 
+def version_lab():
+    # Keep a cached flight player from mixing shaders, controls and image
+    # sheets from different releases. The offline bundle embeds them instead.
+    lab = OUT / "docs/field-lab/index.html"
+    digest = hashlib.sha256()
+    for resource in sorted(lab.parent.iterdir()):
+        if resource.suffix in {".js", ".css", ".webp", ".svg", ".png"} or resource == lab:
+            digest.update(resource.name.encode())
+            digest.update(resource.read_bytes())
+    version = "?v=" + digest.hexdigest()[:12]
+    lab.write_text(re.sub(r'((?:src|href)="[^"]+\.(?:js|css|svg))"', r'\1' + version + '"', lab.read_text()))
+    home = OUT / "index.html"
+    home.write_text(home.read_text().replace('docs/field-lab/index.html"', 'docs/field-lab/index.html' + version + '"'))
+
+
 def build():
     os.chdir(ROOT)
     paths = {Path(x) for x in subprocess.check_output(
@@ -208,6 +224,7 @@ def build():
               and p.suffix != '.cjs') or p.name == 'ppm_relief.js':
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(p, target)
+    version_lab()
     files = {f.relative_to(OUT) for f in OUT.rglob('*') if f.is_file()}
     check({p: Links((OUT/p).read_text()) for p in files if p.suffix == '.html'}, files)
 

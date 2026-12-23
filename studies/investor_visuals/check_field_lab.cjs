@@ -36,6 +36,13 @@ function flightTest(){
         for(const [w,h] of [[1000,500],[420,720]]){
           const lens=camera(surface,flight,t,w,h),q=lens.project(r.points[i]);
           close(q.x,lens.cx);close(q.y,lens.cy);
+          assert.ok(q.x>.1*w && q.x<.9*w && q.y>.1*h && q.y<.9*h);
+          if(t>=4.4){
+            for(const station of r.points){
+              const marker=lens.project(station);
+              assert.ok(marker.x>0 && marker.x<w && marker.y>0 && marker.y<h);
+            }
+          }
           const focus=lens.ray(lens.cx,lens.cy);
           close(focus.x,p.x);close(focus.y,p.y);
         }
@@ -45,7 +52,15 @@ function flightTest(){
 }
 
 function referenceTest() {
+  for(let b=-300;b<300;b++){
+    for(let c=0;c<3;c++) assert.ok(RFArt.tint(b,c)<RFArt.tint(b+1,c));
+  }
   for (const b of [42100, 42892.61, 43000, 43534.751, 43900]) {
+    const v=RFFilm.pulse(RFFilm.length,b-RFMatch.receiver.base);
+    assert.equal(v.read,RFMatch.receiver.capture);
+    assert.equal(v.charge,RFMatch.receiver.polarise);
+    assert.equal(v.f,RFMatch.receiver.gamma*b);
+    assert.equal(v.envelope,Math.exp(-v.read/RFMatch.receiver.T2));
     assert.ok(Math.abs(RFMatch.readField(b)-b)<1e-7);
   }
   assert.equal(map.values.length, map.w * map.h);
