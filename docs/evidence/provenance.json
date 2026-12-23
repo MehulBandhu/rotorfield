@@ -154,12 +154,16 @@
     {
       "file": "docs/evidence/flight47-animation-method.json",
       "source": "studies/interference_study/flights_0044_0047/tl_animation/explained_4k/METHOD.json",
-      "sha256": "b94418de96f766696a84ead8a8ef6099c64b54c65de74ebd8822612077954b6f"
+      "source_sha256": "b94418de96f766696a84ead8a8ef6099c64b54c65de74ebd8822612077954b6f",
+      "sha256": "feb9d8467e425e88cffd37e2d959c861eec974e74ff6e6545cb11c7d23d7676f",
+      "processing": "Made the bootstrap path relative to the repository root."
     },
     {
       "file": "docs/evidence/flight-site-context.json",
       "source": "studies/interference_study/TERRACE_CONTEXT_2026_12_03.json",
-      "sha256": "f529cfa3dab810bfe606e939cfab470b935cca574ba6ea01b68b0db3205fc3d9"
+      "source_sha256": "f529cfa3dab810bfe606e939cfab470b935cca574ba6ea01b68b0db3205fc3d9",
+      "sha256": "5da9e4c4417bbb0aaec870c7998b41377a78227294e9005dbba48d1f094d73d6",
+      "processing": "Identified the source as the flight operator. The original statement is unchanged."
     }
   ],
   "attachments": [

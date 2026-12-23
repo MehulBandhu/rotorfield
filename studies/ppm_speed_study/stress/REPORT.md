@@ -152,7 +152,7 @@ Raw rows: stress/tracking/trial_*.csv, stress/tracking_set2_dropout/trial_*.csv,
 
 ## Source assumptions
 
-Instrument cycle/noise values and requested stress cases come from the user's supplied PPM-Lite Rev A and planned PPM-200 descriptions and review. The Lite head is an estimated 2 kg. Toroid mass is budgeted at 220 g and endurance at 55 minutes; neither is measured or used to infer flight dynamics.
+We based the cycle times, noise levels and stress tests on the design notes for PPM-Lite Rev A and the proposed PPM-200. The Lite head is an estimated 2 kg. Toroid mass is budgeted at 220 g and endurance at 55 minutes; neither is measured or used to infer flight dynamics.
 
 Survey source: `MAGNETIC/GRIDS/GEOTIFF/TAIL_TMI_GE.tiff`, with its survey README. Unresolved-field spectrum and 1.19 calibration: `orca-magnav-drive/flights/src/fl/` and gsi_results/stratified/subres_level.json. The earlier filter already approximated the synthetic spectrum with Matérn covariance; it was not an exact copy of the truth covariance. Sensor-set-2 source: `orca-magnav-drive/present/sensor_model.md`, fixed 24 November. The 0.72 law is an intentionally mismatched ground-data stress.
 

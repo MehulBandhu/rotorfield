@@ -1,6 +1,9 @@
 import os
 os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
-import argparse,json,time,hashlib
+import argparse,json,time,hashlib,sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from source_integrity import matches_frozen_source, source_path
 import numpy as np
 import pandas as pd
 import ground_study as g
@@ -10,10 +13,24 @@ R=e.R
 
 def setup():
     for p in [R,R/'results',R/'learning',R/'figures']:p.mkdir(exist_ok=True)
-    files=[e.P/'project_adapter.py',e.P/'project_engine.py',e.P/'project_bridge.py',pa.ns.Path(__file__) if False else pa.Path(pa.ns.__file__),pa.Path.home()/'Projects/orca-magnav-drive/flights/src/fl/filt.py']
-    meta=dict(missions=[1000,1099],length_km=5,airspeed_ms=25,particles=6000,convergence_missions=[1000,1019],convergence_particles=20000,source_sha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in files},field=dict(sig_U=float(pa.field_model().sig_U),ell_U_km=float(pa.field_model().ell_U)),search=False,original_project_filter_core_unmodified=True)
+    files=[e.P/'project_adapter.py',e.P/'project_engine.py',e.P/'project_bridge.py',Path(pa.ns.__file__),Path.home()/'Projects/orca-magnav-drive/flights/src/fl/filt.py']
+    def key(path):
+        if path.is_relative_to(e.P):
+            return path.relative_to(e.P.parents[1]).as_posix()
+        if path.is_relative_to(Path.home()):
+            return '~/' + path.relative_to(Path.home()).as_posix()
+        return str(path)
+    meta=dict(missions=[1000,1099],length_km=5,airspeed_ms=25,particles=6000,convergence_missions=[1000,1019],convergence_particles=20000,source_sha256={key(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in files},field=dict(sig_U=float(pa.field_model().sig_U),ell_U_km=float(pa.field_model().ell_U)),search=False,original_project_filter_core_unmodified=True)
     f=R/'PLAN.json'
-    if f.exists():assert json.loads(f.read_text())==meta
+    if f.exists():
+        frozen=json.loads(f.read_text())
+        sources=frozen.pop('source_sha256')
+        current=meta.pop('source_sha256')
+        assert frozen == meta
+        assert len(sources) == len(current)
+        assert {source_path(p).resolve() for p in sources} == {p.resolve() for p in files}
+        for path, expected in sources.items():
+            assert matches_frozen_source(path, expected), path
     else:f.write_text(json.dumps(meta,indent=2))
 
 def context(d,mid,aid):

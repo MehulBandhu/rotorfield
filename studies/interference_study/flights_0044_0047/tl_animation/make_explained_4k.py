@@ -133,7 +133,7 @@ with writer.saving(fig,str(OUT/'tl-calibration-explained-4k.mp4'),dpi=200):
   update(i);writer.grab_frame()
   if i%30==0:print('frame',i,flush=True)
 plt.close(fig)
-method={'source_model_sha256':modelhash,'bootstrap_source':str(bootstrap_file),'bootstrap_sha256':hashlib.sha256(bootstrap_file.read_bytes()).hexdigest(),
+method={'source_model_sha256':modelhash,'bootstrap_source':bootstrap_file.relative_to(ROOT.parents[3]).as_posix(),'bootstrap_sha256':hashlib.sha256(bootstrap_file.read_bytes()).hexdigest(),
  'render':'3840x2160,12s,20fps. Objective-surface search replay plus actual resampled coefficient fits and existing held-out SDs.',
  'surface':'Original measured two-direction slice through an8-parameter regularized least-squares objective. Height is square root of penalized fitting objective divided by fixed display scale. It is neither a geographical surface nor a probability density.',
  'search':'The original calibration used ridge regression. Gold paths are newly computed illustrative gradient-descent replays on that actual objective, not original optimizer logs or Bayesian particles.',

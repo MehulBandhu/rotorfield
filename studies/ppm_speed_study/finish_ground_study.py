@@ -13,6 +13,6 @@ while True:
   if proc.poll() is not None and proc.returncode!=0:raise RuntimeError('Numerical worker failed; inspect numerical logs')
  time.sleep(10)
 for proc in procs:assert proc.wait()==0
-for name,python in [('analyze_ground_study.py',sys.executable),('build_ground_report.py','/Users/mehulbandhu/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3')]:
+for name,python in [('analyze_ground_study.py',sys.executable),('build_ground_report.py',os.environ.get('ROTORFIELD_REPORT_PYTHON', sys.executable))]:
  print('Running',name,flush=True);subprocess.run([python,str(P/name)],check=True)
-subprocess.run(['/opt/homebrew/bin/pdftoppm','-scale-to','1100','-png',str(R/'GROUND_VELOCITY.pdf'),str(R/'tmp/page')],check=True);print('READY_FOR_REVIEW',flush=True)
+subprocess.run(['pdftoppm','-scale-to','1100','-png',str(R/'GROUND_VELOCITY.pdf'),str(R/'tmp/page')],check=True);print('READY_FOR_REVIEW',flush=True)

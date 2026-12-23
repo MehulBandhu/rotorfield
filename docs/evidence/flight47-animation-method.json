@@ -1,6 +1,6 @@
 {
   "source_model_sha256": "82744c8081c9858b1843447539ae2f412332124de75fe420a937339be5bcc6d7",
-  "bootstrap_source": "/Users/mehulbandhu/Documents/ChatGPT/magnav/studies/interference_study/flights_0044_0047/results/flight47_selected_bootstrap.npz",
+  "bootstrap_source": "studies/interference_study/flights_0044_0047/results/flight47_selected_bootstrap.npz",
   "bootstrap_sha256": "2bb2e6e007c647b956af29f8d7a90fc38664568c26f58123d5e874899e77de21",
   "render": "3840x2160,12s,20fps. Objective-surface search replay plus actual resampled coefficient fits and existing held-out SDs.",
   "surface": "Original measured two-direction slice through an8-parameter regularized least-squares objective. Height is square root of penalized fitting objective divided by fixed display scale. It is neither a geographical surface nor a probability density.",

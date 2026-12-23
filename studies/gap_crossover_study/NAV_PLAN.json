@@ -111,7 +111,7 @@
     "safe",
     "dr"
   ],
-  "small_model": "/Users/mehulbandhu/Documents/ChatGPT/magnav/checkerboard_study/models/best_711.pt",
+  "small_model": "studies/checkerboard_study/models/best_711.pt",
   "wide_seed": 811,
   "wide_steps": 4000,
   "wide_batch": 16,

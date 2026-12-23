@@ -38,4 +38,4 @@ Equal time budget = 10000 / requested cruise speed seconds. Same 10 km route, tr
 
 A continuous-flight kinematic control also starts from rest, accelerates at 2 m/s^2 and does not stop. This separates repeated-stop cost from unequal initial speed. At the original nominal 60 m/s time budget it covers 9.1 km rather than the already-cruising reference's 10 km. Its 2400 missions are stored in continuous_kinematic/. Process-noise allowance in stop/control runs conservatively uses requested cruise speed for the white heading component, including dwell; no velocity-zero pseudo-observation is added.
 
-Optional stop preferences requested asynchronously; defaults above apply unless the user supplies alternatives before dependent runs start. No changes are written to the Downloads method/file index without a request to update it.
+The stop settings above were the defaults when we planned the runs. Any alternative had to be specified before the corresponding run began.

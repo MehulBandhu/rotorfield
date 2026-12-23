@@ -1,6 +1,6 @@
 {
   "original_commit": "da796d1ed45f3c36300617811fce7359cf52e04e",
-  "original_root": "/Users/mehulbandhu/Documents/ChatGPT/magnav",
+  "original_root": ".",
   "scope": "Python comments and docstrings removed; command-line help retained as ordinary strings. Scientific calculations are unchanged. Selected assets share docs/assets/. Frozen-hash checks recognize only the exact original, intermediate, and current source bytes recorded here.",
   "files": {
     "studies/checkerboard_study/analyze.py": {
@@ -84,11 +84,12 @@
     "studies/gap_crossover_study/design.py": {
       "original_path": "gap_crossover_study/design.py",
       "before_sha256": "0e92fd99ea51b617596c5f76710e07238c254a333d9d12b320337eb5cae9387b",
-      "after_sha256": "1b21c6035aa2d9e08d53f0efd4dc76df2c3f0a6301a1a6eee2f0d509db4be126",
+      "after_sha256": "e754b370750eec52cbb8a8680920f846d5e4643d983c9076b2afa7a9bafc558a",
       "comments_removed": 1,
       "hash_checks_updated": 0,
       "intermediate_sha256": [
-        "8ec4ef486cc02ab5c1c17c10d47bd264604e24679a911db6e15ca2430ad18989"
+        "8ec4ef486cc02ab5c1c17c10d47bd264604e24679a911db6e15ca2430ad18989",
+        "1b21c6035aa2d9e08d53f0efd4dc76df2c3f0a6301a1a6eee2f0d509db4be126"
       ],
       "docstrings_removed": 2
     },
@@ -557,10 +558,13 @@
     "studies/interference_study/flights_0041_0043/publish.py": {
       "original_path": "interference_study/flights_0041_0043/publish.py",
       "before_sha256": "e13cb452564da0d81345105e9c3213ab07ec46c3d22cab741bb01c215ecb7fcc",
-      "after_sha256": "a76e013677a542901af89a4ba1d1425a3101d6c6f71eda5bd1475989ed29f912",
+      "after_sha256": "070b1da5b9f01586fe5733d607941e8c87ed4398f8c41141b796b06e3a1f5b75",
       "comments_removed": 0,
       "hash_checks_updated": 0,
-      "docstrings_removed": 1
+      "docstrings_removed": 1,
+      "intermediate_sha256": [
+        "a76e013677a542901af89a4ba1d1425a3101d6c6f71eda5bd1475989ed29f912"
+      ]
     },
     "studies/interference_study/flights_0041_0043/spectral_check.py": {
       "original_path": "interference_study/flights_0041_0043/spectral_check.py",
@@ -881,11 +885,12 @@
     "studies/ppm_speed_study/build_continuous_report.py": {
       "original_path": "ppm_speed_study/build_continuous_report.py",
       "before_sha256": "b579d7dc60e11882a02c858175edb77a7ff468182ec423dc09ecc722cf8a6932",
-      "after_sha256": "2d8cd676d4e8bfa34395de13d0cb9e8517216e9d1f5cbae77e077c29946e35a7",
+      "after_sha256": "3a2e8b1a05012869b02763b684f1175565db099d194aa7d89ab6c1c5854795b8",
       "comments_removed": 1,
       "hash_checks_updated": 0,
       "intermediate_sha256": [
-        "5b2a44df47303599cb76af339ba0355ef5d71ae1db4283f4fa096fcfbc6d8c4d"
+        "5b2a44df47303599cb76af339ba0355ef5d71ae1db4283f4fa096fcfbc6d8c4d",
+        "2d8cd676d4e8bfa34395de13d0cb9e8517216e9d1f5cbae77e077c29946e35a7"
       ],
       "docstrings_removed": 1
     },
@@ -900,10 +905,13 @@
     "studies/ppm_speed_study/build_field_report.py": {
       "original_path": "ppm_speed_study/build_field_report.py",
       "before_sha256": "6e494889e09eb75c282d330b665eb3feca0883660a4f042010ba6fa5e5c2de7b",
-      "after_sha256": "e3bd558a8b6649e23b9cc0598a583172f36f4885f916a3ae7852e152546908f2",
+      "after_sha256": "d5624c32c46591a33af8dfec9e27f4033aa567e90302e5392e1b54b6da844307",
       "comments_removed": 0,
       "hash_checks_updated": 0,
-      "docstrings_removed": 1
+      "docstrings_removed": 1,
+      "intermediate_sha256": [
+        "e3bd558a8b6649e23b9cc0598a583172f36f4885f916a3ae7852e152546908f2"
+      ]
     },
     "studies/ppm_speed_study/build_ground_report.py": {
       "original_path": "ppm_speed_study/build_ground_report.py",
@@ -916,10 +924,13 @@
     "studies/ppm_speed_study/build_report.py": {
       "original_path": "ppm_speed_study/build_report.py",
       "before_sha256": "61b162e4f75230a89ec7190b603b5385ab013721c5b656f6e588b9b5a6531e1f",
-      "after_sha256": "b8552889506d871d9e0630bc88995aec50b52c113145a3974182d66f0a12bbed",
+      "after_sha256": "95f3c29bd34b91a724b5f2e194438d76eff38eecf2659e421fdc9a77358d9e6b",
       "comments_removed": 0,
       "hash_checks_updated": 0,
-      "docstrings_removed": 1
+      "docstrings_removed": 1,
+      "intermediate_sha256": [
+        "b8552889506d871d9e0630bc88995aec50b52c113145a3974182d66f0a12bbed"
+      ]
     },
     "studies/ppm_speed_study/build_stationary_pdf.py": {
       "original_path": "ppm_speed_study/build_stationary_pdf.py",
@@ -1141,35 +1152,45 @@
     "studies/ppm_speed_study/finish_continuous.py": {
       "original_path": "ppm_speed_study/finish_continuous.py",
       "before_sha256": "35b651b83cf83681bf7e5f1eb715b3cdcfd43d84d595387d5786592c5bc26f93",
-      "after_sha256": "13939b897ebd24bccf2b5f79cecc26a2d99480447a44a2d158c3c4e760ed5134",
+      "after_sha256": "933811acaf09a2daf857e979768d6e17c54bd9ab1f38fd27c4b714db6be2d54e",
       "comments_removed": 0,
       "hash_checks_updated": 0,
-      "docstrings_removed": 1
+      "docstrings_removed": 1,
+      "intermediate_sha256": [
+        "13939b897ebd24bccf2b5f79cecc26a2d99480447a44a2d158c3c4e760ed5134"
+      ]
     },
     "studies/ppm_speed_study/finish_destination_sensitivity.py": {
       "original_path": "ppm_speed_study/finish_destination_sensitivity.py",
       "before_sha256": "a858945e1d09e5066603647f495ead2a66f8d6da3b2fce3e8f0df2f726c95414",
-      "after_sha256": "fda80e531fcd31786660a358e0b4c9548773ad02f8a5945f5ea520e99954b426",
+      "after_sha256": "149b52e8d5f08802320612bab9a5eac78ca652a67917298ccd89c1a0ed977373",
       "comments_removed": 0,
       "hash_checks_updated": 0,
-      "docstrings_removed": 1
+      "docstrings_removed": 1,
+      "intermediate_sha256": [
+        "fda80e531fcd31786660a358e0b4c9548773ad02f8a5945f5ea520e99954b426"
+      ]
     },
     "studies/ppm_speed_study/finish_field_operation.py": {
       "original_path": "ppm_speed_study/finish_field_operation.py",
       "before_sha256": "483f8ef9f019553f5d4516b8f87bdc2ecb58c8f1a258d545f94e8d424d2d05da",
-      "after_sha256": "41eaa61a37f8d4b01a1d38cbfa835ceddb6b2ccb2ca6541b42c2517def28b01c",
+      "after_sha256": "d9f7e73958290d631a9c226177463b1368d5b8231cb687333dd5fdcf7bc05359",
       "comments_removed": 0,
       "hash_checks_updated": 0,
-      "docstrings_removed": 1
+      "docstrings_removed": 1,
+      "intermediate_sha256": [
+        "41eaa61a37f8d4b01a1d38cbfa835ceddb6b2ccb2ca6541b42c2517def28b01c"
+      ]
     },
     "studies/ppm_speed_study/finish_ground_study.py": {
       "original_path": "ppm_speed_study/finish_ground_study.py",
       "before_sha256": "5b5ed77c2f26252279ad00909d4e1a0c73e0df175f7358c0960c717f98a2c3a3",
-      "after_sha256": "b38880a9978493caca263ae124556a114463dac8d55bf700cb4fc37a99a562ff",
+      "after_sha256": "ac3a12708962612ef843114cd723073f061d1c5cafe81819f1fa6d2617b69379",
       "comments_removed": 1,
       "hash_checks_updated": 0,
       "intermediate_sha256": [
-        "981bb531f3609e941bff608a6ca4847bcec0da3b0c8dd8558901b1ddabc46102"
+        "981bb531f3609e941bff608a6ca4847bcec0da3b0c8dd8558901b1ddabc46102",
+        "b38880a9978493caca263ae124556a114463dac8d55bf700cb4fc37a99a562ff"
       ],
       "docstrings_removed": 1
     },
@@ -1344,9 +1365,12 @@
     "studies/ppm_speed_study/project_bridge.py": {
       "original_path": "ppm_speed_study/project_bridge.py",
       "before_sha256": "c5053c1ae0c4a699899f0965b1d41ce4de39e30fc17f119593cd08bcce8e6713",
-      "after_sha256": "07a2541e4b2ed0e2a097004b6682d77c9d76ccbdbb2d306867b304eb2a7e8997",
+      "after_sha256": "97b9bfb65b4c37e562733bdbe5b2d6d3616cbc53cf738abd088510f94f910249",
       "comments_removed": 2,
-      "hash_checks_updated": 0
+      "hash_checks_updated": 0,
+      "intermediate_sha256": [
+        "07a2541e4b2ed0e2a097004b6682d77c9d76ccbdbb2d306867b304eb2a7e8997"
+      ]
     },
     "studies/ppm_speed_study/project_engine.py": {
       "original_path": "ppm_speed_study/project_engine.py",
@@ -1380,11 +1404,12 @@
     "studies/ppm_speed_study/stationary.py": {
       "original_path": "ppm_speed_study/stationary.py",
       "before_sha256": "fcb9d2a0589fbd0e6ced1495c07b6277e8ceb70a12b0d93eeb46cdd1bea5a7ec",
-      "after_sha256": "e04faaf099d4cea0989e2f6d63bbcff620e4b747e4b70f0cd5e4f1f345e872ad",
+      "after_sha256": "ca9ac8669cd029697038416df8901c302af4d0e7927cb3f64db4f99b41f45c9e",
       "comments_removed": 2,
       "hash_checks_updated": 0,
       "intermediate_sha256": [
-        "ecf1fce5fc88d354d53c952b2faee1b70e4c977474824902e7a283ad2c0f58c1"
+        "ecf1fce5fc88d354d53c952b2faee1b70e4c977474824902e7a283ad2c0f58c1",
+        "e04faaf099d4cea0989e2f6d63bbcff620e4b747e4b70f0cd5e4f1f345e872ad"
       ],
       "docstrings_removed": 1
     },
@@ -1566,11 +1591,16 @@
     "studies/source_integrity.py": {
       "original_path": "studies/source_integrity.py",
       "before_sha256": "4eddb3ed2840f60f09b8e9ca79a5714ceb488915d961363c8725691877b5cdc5",
-      "after_sha256": "76e28a8ad6f4fb0d537e16f26ac6b553e7dff5fd0c4131fc410fdbf9b1c20227",
+      "after_sha256": "db96a481bb7ac6dace85387772b66b55178557490ff13d4dd1478976469f6e6a",
       "comments_removed": 0,
       "hash_checks_updated": 1,
-      "docstrings_removed": 0
+      "docstrings_removed": 0,
+      "intermediate_sha256": [
+        "76e28a8ad6f4fb0d537e16f26ac6b553e7dff5fd0c4131fc410fdbf9b1c20227"
+      ]
     }
   },
-  "last_cleanup_base_commit": "e717b588c2820444196d03a0c2665f3f7f508ef8"
+  "last_cleanup_base_commit": "e717b588c2820444196d03a0c2665f3f7f508ef8",
+  "original_root_sha256": "81af17efec097a715c983105143c484e4ea885610385921ba0a7c5b336b369e6",
+  "portability_note": "The original root is represented by its SHA-256 digest so archived absolute paths can be resolved after a move. Published paths are relative to this repository. Report launchers, operator attributions and file references were updated. Recorded values and calculations are unchanged."
 }

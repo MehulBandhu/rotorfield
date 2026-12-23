@@ -34,7 +34,7 @@ h1{font-size:27px}h2{font-size:21px;margin-top:35px}a{color:#0072b2}
 table{border-collapse:collapse;font-size:13px;display:block;overflow:auto}th,td{text-align:right;padding:7px 9px;border-bottom:1px solid #ccc}th{border-top:1px solid #333}
 figure{margin:32px 0 40px;max-width:880px}img{width:100%;height:auto}figcaption,small{font-size:13px;color:#444}code{font-size:13px}
 </style><body><h1>Flights 48 and 49: higher terrace flights</h1>
-<p>3 December 2026 · unchanged sensors, mounting, battery and wiring confirmed by the user.</p>
+<p>3 December 2026 · unchanged sensors, mounting, battery and wiring confirmed by the flight operator.</p>
 <p><b>The two recordings show a repeatable rise in total field with terrace clearance, becoming less steep higher up.</b>
 Flight 48 reaches 23.99 m and Flight 49 reaches 28.88 m by projected lidar. The highest qualifying relaxed window is Flight 49, 70–72 s: <b>41,685 nT at 28.76 m</b>, with 21 nT native sample SD. Neither recording contains a strict quiet hover. A clean-building clearance and the absolute Earth field have not been established.</p>
 <p>Applied unchanged: Flight 38 static ellipsoid followed by the frozen eight-term static residual TL47 correction.

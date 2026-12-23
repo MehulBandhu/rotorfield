@@ -4,9 +4,9 @@
 
 ## Instruments
 
-User-supplied noise values are interpreted as one-standard-deviation independent noise per accepted reading, not spectral noise density. This interpretation requires confirmation by hardware measurements. PPM-Lite's measured stationary noise does not establish its moving performance. Toroid parameters are entirely predictions.
+We treat each specified noise value as the standard deviation of independent noise per accepted reading. This interpretation requires confirmation by hardware measurements. PPM-Lite's measured stationary noise does not establish its moving performance. Toroid parameters are entirely predictions.
 
-Lite: period 4.6 s, polarization 3 s, record 1 s, remaining 0.6 s assigned to processing. Toroid 1 Hz: polarization 0.45 s, record 0.55 s. User authorized choosing the other timings: 0.5 Hz uses 0.90/1.10 s, 2 Hz uses 0.225/0.275 s. These proportional splits are feasible timing budgets, not verified relaxation/SNR designs. Supplied per-rate noise ranges are retained without claiming that this split achieves them. No 5 Hz navigation study.
+Lite: period 4.6 s, polarization 3 s, record 1 s, remaining 0.6 s assigned to processing. Toroid 1 Hz: polarization 0.45 s, record 0.55 s. We scaled those timings to 0.90/1.10 s at 0.5 Hz and 0.225/0.275 s at 2 Hz. These proportional splits are feasible timing budgets, not verified relaxation/SNR designs. Supplied per-rate noise ranges are retained without claiming that this split achieves them. No 5 Hz navigation study.
 
 Main noise cases: Lite 0.3 and 0.5 nT; toroid 0.5 Hz 4 and 6 nT; toroid 1 Hz 1, 6 and 10 nT; toroid 2 Hz 16 and 25 nT. The 1 nT case illustrates the optimistic end; buffer cases are conservative engineering scenarios, not confidence limits.
 

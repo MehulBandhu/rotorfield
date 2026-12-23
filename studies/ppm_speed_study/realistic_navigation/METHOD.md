@@ -25,7 +25,7 @@ Export reading-epoch and availability-epoch/current-position results, dead-recko
 
 ## What remains measurement-dependent
 
-Actual IMU/aiding calibration, real PPM firmware estimator, relaxation/noise measurements, hardware-in-loop tests, independent georeferenced field measurements and GNSS-truthed flight validation require user data. Simulation cannot complete those stages. Keep generated parameters explicit; do not claim that this revision is flight-validated.
+This model still needs flight validation. We need to calibrate the IMU and aiding sensors, test the PPM firmware, measure relaxation and noise, and run hardware-in-the-loop tests. To check the navigation estimates, we need independent georeferenced field measurements and flights with GNSS as a reference.
 
 ## Additional evidence audit after locating local records
 
