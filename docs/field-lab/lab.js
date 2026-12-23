@@ -4,7 +4,7 @@
   const ui=$('lab'), embedded=window.self!==window.top;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   if(embedded)document.body.classList.add('embedded');
-  const media=globalThis.RFImages||{};
+  const media=globalThis.RFImages||globalThis.RFMedia||{};
   const version=document.currentScript?.src ? new URL(document.currentScript.src).search : '';
   const source=name=>media[name]||name+version;
   function load(name) {const im=new Image();im.src=source(name);return im}

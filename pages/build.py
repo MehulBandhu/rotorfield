@@ -1,4 +1,5 @@
 """Build a static RotorField site from the repository markdown and checked-in assets."""
+from base64 import b64encode
 from collections import Counter
 import csv
 import hashlib
@@ -187,13 +188,31 @@ def version_lab():
     # Keep a cached flight player from mixing shaders, controls and image
     # sheets from different releases. The offline bundle embeds them instead.
     lab = OUT / "docs/field-lab/index.html"
-    digest = hashlib.sha256()
-    for resource in sorted(lab.parent.iterdir()):
-        if resource.suffix in {".js", ".css", ".webp", ".svg", ".png"} or resource == lab:
-            digest.update(resource.name.encode())
-            digest.update(resource.read_bytes())
-    version = "?v=" + digest.hexdigest()[:12]
-    lab.write_text(re.sub(r'((?:src|href)="[^"]+\.(?:js|css|svg))"', r'\1' + version + '"', lab.read_text()))
+    # Serve the controls, map and small assets together. Only the preview
+    # sheet needs a second request before the first flight can play.
+    def data(name, mime):
+        raw = (lab.parent / name).read_bytes()
+        return f"data:image/{mime};base64," + b64encode(raw).decode("ascii")
+
+    media = {"land-height.png": data("land-height.png", "png"), "toroid.svg": data("toroid.svg", "svg+xml")}
+    for image in sorted(lab.parent.glob("*.webp")):
+        media[image.name] = image.name + "?v=" + hashlib.sha256(image.read_bytes()).hexdigest()[:12]
+    preview = media["preview.webp"]
+    head = (f'<link rel="preload" as="image" fetchpriority="high" href="{preview}">\n'
+            + '<style>' + (lab.parent / "lab.css").read_text() + '</style>\n'
+            + '<script>globalThis.RFMedia=' + json.dumps(media) + ';</script>')
+    page = lab.read_text().replace('<link rel="stylesheet" href="lab.css">', head)
+    page = page.replace('src="aircraft.svg"', 'src="' + data("aircraft.svg", "svg+xml") + '"')
+
+    def inline_script(match):
+        js = (lab.parent / match[1]).read_text()
+        if "</script" in js.lower():
+            raise ValueError(f"Unsafe inline script in {match[1]}")
+        return "<script>\n" + js + "\n</script>"
+
+    page = re.sub(r'<script src="([\w.-]+\.js)"></script>', inline_script, page)
+    version = "?v=" + hashlib.sha256(page.encode()).hexdigest()[:12]
+    lab.write_text(page)
     home = OUT / "index.html"
     home.write_text(home.read_text().replace('docs/field-lab/index.html"', 'docs/field-lab/index.html' + version + '"'))
 
