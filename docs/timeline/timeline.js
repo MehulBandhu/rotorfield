@@ -195,9 +195,9 @@
     };
   }
   if(typeof module==='object'&&module.exports){module.exports=drawing;return}
-const list=document.querySelector('ol.timeline');
-  const map=window.RFMatch?.map,exterior=window.RotorFieldExterior;
-  if(!list||list.children.length!==5||!map||!exterior)return;
+  const list=document.querySelector('ol.timeline');
+  const map=window.RFMatch?.map;
+  if(!list||list.children.length!==5||!map)return;
   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
   if(!ctx||typeof IntersectionObserver==='undefined')return;
   const wrap=document.createElement('div'),plate=document.createElement('div');
@@ -209,13 +209,17 @@ const list=document.querySelector('ol.timeline');
   const narrow=matchMedia('(max-width:630px)');
   const light=matchMedia('(prefers-color-scheme:light)');
   let draw=null,id=0,shown=false,prev=null,last=0,active=-1;
+  let exterior=window.RotorFieldExterior;
+  if(!exterior)whenNear(wrap,()=>{
+    aircraftReady().then(()=>{exterior=window.RotorFieldExterior;reset()}).catch(()=>{});
+  },1200);
   function schedule(){
     if(shown&&!id&&!document.hidden)id=requestAnimationFrame(paint);
   }
   function reset(){prev=null;active=-1;schedule()}
   function paint(now){
     id=0;
-    if(!shown||document.hidden)return;
+    if(!shown||document.hidden||!exterior)return;
     const {width,height}=plate.getBoundingClientRect();
     if(!width||!height)return;
     const dpr=min(2.3,window.devicePixelRatio||1,Math.sqrt(640000/(width*height)));

@@ -1,7 +1,6 @@
 """Build a static RotorField site from the repository markdown and checked-in assets."""
 from base64 import b64encode
 from collections import Counter
-import csv
 import hashlib
 import html
 from html.parser import HTMLParser
@@ -11,7 +10,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 from markdown_it import MarkdownIt
 from PIL import Image
@@ -23,6 +22,15 @@ HOME = Path("README.md")
 REPO = "https://github.com/MehulBandhu/rotorfield/blob/main/"
 LAB = "https://mehulbandhu.github.io/rotorfield/docs/field-lab/"
 MD = MarkdownIt("commonmark", {"html": True}).enable("table").enable("strikethrough")
+
+
+def icon():
+    # Reuse the simulator mark without a separate favicon request.
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 24">'
+           '<rect width="27" height="24" rx="4" fill="#11171d"/>'
+           '<path stroke="#f5f1e9" stroke-width="1.5" fill="none" '
+           'd="m2 17 7-12 5 9 4-6 7 10H2Zm7-12 1 12m8-9-2 9"/></svg>')
+    return f'<link rel="icon" href="data:image/svg+xml,{quote(svg)}">'
 
 
 def article(source):
@@ -41,7 +49,7 @@ def article(source):
 
 def movie(name, src, poster, label):
     return (f'<video id="{name}" controls loop muted playsinline preload="none" '
-            f'aria-label="{label}" poster="docs/assets/{poster}" src="docs/assets/{src}"></video>')
+            f'aria-label="{label}" data-poster="docs/assets/{poster}" src="docs/assets/{src}"></video>')
 
 
 def enhance(body):
@@ -70,8 +78,8 @@ def enhance(body):
     body = body.replace('RotorField-Lab.zip?raw=1', 'RotorField-Lab.zip')
     body = body.replace(' (it’s very good!)</li>', ' <span class="aside">(it’s very good!)</span></li>')
     grid = html.escape(Path("docs/evidence/ppm-ground-grid.csv").read_text()).replace("\n", "&#10;")
-    body = body.replace('src="docs/assets/ppm-field-3d.png"',
-                        f'src="docs/assets/ppm-field-3d.png" data-ppm-grid="{grid}"')
+    body = body.replace('src="docs/assets/inline/ppm-field-3d.webp"',
+                        f'src="docs/assets/inline/ppm-field-3d.webp" data-ppm-grid="{grid}"')
 
     def schedule(match):
         rows = re.findall(r'<tr>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*</tr>',
@@ -87,11 +95,7 @@ def enhance(body):
     if (body.count('<video ') != 3 or body.count('<iframe ') != 1 or
             '<ol class="timeline"' not in body or body.split('</ol>', 1)[0].count('<a ') != 7):
         raise ValueError("Check the interactive elements in README.md")
-    with Path("docs/evidence/rf-readings.csv").open(newline="") as f:
-        data = csv.reader(f)
-        next(data)
-        readings = json.dumps([list(map(float, row)) for row in data], separators=(',', ':'), allow_nan=False)
-    return body + f'<script type="application/json" id="pass-data">{readings}</script>'
+    return body
 
 
 def render(path):
@@ -101,17 +105,14 @@ def render(path):
     if main:
         source = re.sub(r'<!-- repository-only -->.*?<!-- /repository-only -->\n?', '', source, flags=re.S)
     body = article(source)
-    head = f'<link rel="stylesheet" href="{base}article.css">'
+    head = icon() + f'<link rel="stylesheet" href="{base}article.css">'
     if main:
         title = 'RotorField · Magnetic navigation'
         nav = (HERE / 'nav.inc').read_text()
         head += '<meta name="description" content="Explore magnetic navigation with a homemade proton magnetometer, drone surveys and an interactive flight over a GSI magnetic map.">'
         head += '<link rel="stylesheet" href="docs/timeline/timeline.css">'
         head += '<link rel="stylesheet" href="overview.css">'
-        scripts = ['docs/field-lab/survey.js', 'docs/timeline/airframe.js', 'overview.js',
-                   'docs/timeline/timeline.js', 'lab-frame.js', 'movies.js', 'readings.js',
-                   'studies/investor_visuals/ppm_relief.js']
-        head += ''.join(f'<script defer src="{src}"></script>\n' for src in scripts)
+        head += '<script defer src="reader.js"></script>'
         body = enhance(body)
     else:
         heading = re.search(r'<h1[^>]*>(.*?)</h1>', body)
@@ -143,11 +144,23 @@ def render(path):
             w,h = im.size
             if im.getexif().get(274) in (5,6,7,8):
                 w,h = h,w
-        loading = 'fetchpriority="high"' if src[1].endswith('rf-field.webp') else 'loading="lazy"'
-        return m[0].replace('<img ', f'<img {loading} decoding="async" style="aspect-ratio:auto {w}/{h}" ', 1)
+        return m[0].replace('<img ', f'<img loading="lazy" decoding="async" style="aspect-ratio:auto {w}/{h}" ', 1)
 
     body = re.sub(r'href="([.\w/-]+\.(?:md|py|cjs|cpp|js|json|txt))(?=[#"])', href, body)
     body = re.sub(r'<img [^>]+>', size, body)
+    if main:
+        # Long jumps should fetch the animation next to the reader, even if
+        # the browser initially lays out the page at the top. Keep no-JS media.
+        def animation(m):
+            markup = m[0]
+            if not re.search(r'(rf-field|gsi-sequence|how-it-works-preview|ppm-precession)\.webp"', markup):
+                return markup
+            ratio = re.search(r'aspect-ratio:auto (\d+/\d+)', markup)[1]
+            limit = '' if markup.startswith('<picture>') else f';max-width:{ratio.split("/")[0]}px'
+            return (f'<span class="motion-slot" style="aspect-ratio:{ratio}{limit}">'
+                    f'<template>{markup}</template><noscript>{markup}</noscript></span>')
+
+        body = re.sub(r'<picture>.*?</picture>|<img [^>]+>', animation, body, flags=re.S)
     return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<title>{title}</title>\n{head}</head>\n<body><main>{nav}<article>{body}'
@@ -198,10 +211,13 @@ def version_lab():
     for image in sorted(lab.parent.glob("*.webp")):
         media[image.name] = image.name + "?v=" + hashlib.sha256(image.read_bytes()).hexdigest()[:12]
     preview = media["preview.webp"]
-    head = (f'<link rel="preload" as="image" fetchpriority="high" href="{preview}">\n'
+    head = icon() + (f'<link rel="preload" as="image" fetchpriority="high" href="{preview}">\n'
             + '<style>' + (lab.parent / "lab.css").read_text() + '</style>\n'
             + '<script>globalThis.RFMedia=' + json.dumps(media) + ';</script>')
     page = lab.read_text().replace('<link rel="stylesheet" href="lab.css">', head)
+    # Keep the form inert while a slow HTML response streams the player code.
+    page = page.replace('<main id="lab"', '<main id="lab" inert')
+    page = page.replace('</body>', "<script>document.getElementById('lab').inert=false</script>\n</body>")
     page = page.replace('src="aircraft.svg"', 'src="' + data("aircraft.svg", "svg+xml") + '"')
 
     def inline_script(match):
@@ -220,17 +236,25 @@ def version_lab():
 def build():
     os.chdir(ROOT)
     paths = {Path(x) for x in subprocess.check_output(
-        ['git','ls-files','-z','--','README.md','docs','studies','synthetic_closed_loop']
+        ['git','ls-files','-z','--','README.md','docs','studies','synthetic_closed_loop','pages/inline_media.py']
     ).decode().split('\0') if x}
     sources = {p: Links(article(p.read_text())) for p in paths if p.suffix == '.md'}
     check(sources, paths)
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    for filename in ['article.css','overview.css','movies.js','readings.js','lab-frame.js']:
+    for filename in ('article.css','overview.css'):
         shutil.copyfile(HERE / filename, OUT / filename)
-    scripts = '\n'.join((HERE / f'{stem}.js').read_text() for stem in ('land','quad','figures','render','start'))
-    (OUT / 'overview.js').write_text("(() => {\n'use strict';\n" + scripts + "\n})();\n")
+    overview = '\n'.join((HERE / f'{stem}.js').read_text() for stem in ('land','quad','figures','render','start'))
+    # The map is needed by both point clouds. Keep the aircraft mesh out of
+    # the critical path and share one request between the two renderers.
+    parts = [(ROOT / 'docs/field-lab/survey.js').read_text(), (HERE / 'reader.js').read_text(),
+             "(() => {\n" + overview + "\n})();", (ROOT / 'docs/timeline/timeline.js').read_text()]
+    parts.extend((HERE / f'{stem}.js').read_text() for stem in ('lab-frame','movies','readings'))
+    parts.append((ROOT / 'studies/investor_visuals/ppm_relief.js').read_text())
+    player = "(() => {\n'use strict';\n" + "\n;\n".join(parts) + "\n})();\n"
+    (OUT / 'reader.js').write_text(player)
+    main = OUT / 'index.html'
     for p in paths:
         if p.is_symlink():
             raise ValueError(f"Unexpected symlink {p}")
@@ -244,6 +268,8 @@ def build():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(p, target)
     version_lab()
+    rev = hashlib.sha256(player.encode()).hexdigest()[:12]
+    main.write_text(main.read_text().replace('src="reader.js"', f'src="reader.js?v={rev}"'))
     files = {f.relative_to(OUT) for f in OUT.rglob('*') if f.is_file()}
     check({p: Links((OUT/p).read_text()) for p in files if p.suffix == '.html'}, files)
 

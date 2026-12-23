@@ -7,7 +7,14 @@
   const media=globalThis.RFImages||globalThis.RFMedia||{};
   const version=document.currentScript?.src ? new URL(document.currentScript.src).search : '';
   const source=name=>media[name]||name+version;
-  function load(name) {const im=new Image();im.src=source(name);return im}
+  function load(name) {
+    const im=new Image();
+    if(name==='preview.webp')im.fetchPriority='high';
+    else if(imagesReady)im.fetchPriority='low';
+    im.src=source(name);
+    return im;
+  }
+  let imagesReady=false;
   const sheets=(name,n)=>Array.from({length:n},(_,i)=>load(name+i+'.webp'));
   const images={
     plane:$('plan').querySelector('img'),ring:load('toroid.svg'),height:load('land-height.png')
@@ -83,8 +90,18 @@
     await images.height.decode();
     if(!preview?.naturalWidth)return fullSize();
     install(unpack(preview));
-    // A failed background transfer leaves the complete preview playable.
-    fullSize().catch(()=>{});
+    // Native iframe preloading may begin several screens before the reader
+    // reaches the lab. Only fetch the large sheets once it comes into view.
+    imagesReady=true;
+    const sharpen=()=>fullSize().catch(()=>{});
+    if(embedded&&'IntersectionObserver' in window){
+      const watch=new IntersectionObserver(([entry])=>{
+        if(!entry.isIntersecting)return;
+        watch.disconnect();
+        sharpen();
+      });
+      watch.observe(ui);
+    }else sharpen();
   }
   const opening=start().catch(()=>{
     set('context','Terrain unavailable. Reload the experiment to restore the flight view.');

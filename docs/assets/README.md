@@ -2,6 +2,8 @@
 
 [Project](../../README.md) · [Measurements and methods](../README.md) · [Original file records](../evidence/provenance.json)
 
+The README uses lossless WebP copies of selected plots and GIFs. The [verification script](../../pages/inline_media.py) checks each frame, its timing and the loop count against the originals.
+
 ## Animations
 
 | Film | What’s on screen | Source |

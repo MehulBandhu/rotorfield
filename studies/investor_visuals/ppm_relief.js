@@ -262,7 +262,7 @@ function enhance(img,B) {
   const ctx=canvas.getContext('2d');
   if(!ctx)return;
   const [total,delta,reset]=host.querySelectorAll('button');
-  const alternative=document.querySelector('img[src$="ppm-detrended-3d.png"]')?.closest('details');
+  const alternative=document.querySelector('img[src$="ppm-detrended-3d.webp"]')?.closest('details');
   const caption=img.nextElementSibling;
   const original=caption?.textContent;
   const models=[mesh(B,5,false),mesh(B,5,true)];
@@ -339,7 +339,11 @@ function enhance(img,B) {
 }
 if(typeof document!=='undefined'){
   const target=document.querySelector('img[data-ppm-grid]');
-  if(target)enhance(target,survey(target.getAttribute('data-ppm-grid')));
+  if(target){
+    const display=()=>enhance(target,survey(target.getAttribute('data-ppm-grid')));
+    if(typeof whenNear==='function')whenNear(target,display,650);
+    else display();
+  }
 }
 
 if(typeof module!=='undefined' && module.exports) {

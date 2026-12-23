@@ -1,5 +1,5 @@
 const list=document.querySelector('#rotorfield+p+ol');
-if(!list||!window.RotorFieldExterior||!window.RFMatch?.map)return;
+if(!list||!window.RFMatch?.map)return;
 const links=Array.from(list.querySelectorAll('a'));
 if(links.length!==figures.length)return;
 const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
@@ -8,7 +8,7 @@ const wrap=document.createElement('div'),preview=document.createElement('button'
 const cloud=cloudRenderer(ctx);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),day=matchMedia('(prefers-color-scheme:light)');
 const names=['Earth’s magnetic field','The PPM-Lite prototype','The quadcopter and boom','The miniature toroidal sensor','A route over the GSI map','A neural network','The survey aircraft'];
-let current=-1,start=0,last=0,clock=0,frame=0,visible=true,timer;
+let wanted=-1,current=-1,start=0,last=0,clock=0,frame=0,visible=true,timer;
 function render(now) {
   frame=0;
   if(!visible||document.hidden)return;
@@ -25,7 +25,12 @@ function queue() {
 }
 function activate(i) {
   clearTimeout(timer);
+  wanted=i;
   if(i===current)return;
+  if(i===figures.length-1&&!window.RotorFieldExterior){
+    aircraftReady().then(()=>{if(wanted===i)activate(i)}).catch(()=>{});
+    return;
+  }
   cloud.select(i);
   start=performance.now();
   current=i;
@@ -48,8 +53,10 @@ function hover(e){
   if(!a)return;
   const index=links.indexOf(a);
   clearTimeout(timer);
-  if(index>=0&&current!==index)timer=setTimeout(()=>activate(index),55);
+  if(index>=0)timer=setTimeout(()=>activate(index),55);
 }
+// Warm the last shape while the reader is exploring the other links.
+list.addEventListener('pointerenter',()=>aircraftReady().catch(()=>{}),{once:true});
 list.addEventListener('pointerover',hover);
 list.addEventListener('pointerleave',()=>clearTimeout(timer));
 list.addEventListener('focusin',e=>{

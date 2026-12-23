@@ -47,3 +47,5 @@ html.film-expanded #path-finder{position:fixed;display:block;inset:0;width:100vw
 #rotorfield+p+ol+p{font-size:.93rem;color:var(--muted)}
 
 article video{width:100%;aspect-ratio:16/9;display:block;margin:0 0 16px;background:#0d1117}
+.motion-slot{display:block;width:100%;max-width:100%;margin-bottom:16px}
+.motion-slot img{display:block;width:100%}
