@@ -5,12 +5,12 @@ Can a drone use Earth’s magnetic field to tell how far it’s drifted?
 <!-- repository-only -->
 [Open the interactive version ↗](https://mehulbandhu.github.io/rotorfield/)
 
-<a href="https://mehulbandhu.github.io/rotorfield/"><picture>
+<div><a href="https://mehulbandhu.github.io/rotorfield/"><picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/assets/overview-still-light.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/overview-still.webp">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/overview-light.webp">
   <img align="right" width="28%" src="docs/assets/overview-dark.webp" alt="Earth’s field, the magnetometers, the drone, a survey, a neural network and the fixed-wing aircraft. Open the interactive version.">
-</picture></a>
+</picture></a></div>
 <!-- /repository-only -->
 
 1. [Why magnetics? And what is this sorcery?](#earths-magnetic-field-and-magnetic-sensing)
@@ -287,10 +287,10 @@ We’re aiming for one usable reading per second. We’ll test TEMPOL and copper
 
 Choose a path and set the noise. Press Measure to fly it. Every 250 m, the aircraft takes a magnetic reading. The last one slows down so you can see what happens inside the coil.
 
-<a href="https://mehulbandhu.github.io/rotorfield/docs/field-lab/"><picture>
+<div><a href="https://mehulbandhu.github.io/rotorfield/docs/field-lab/"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/field-lab.png">
   <img src="docs/assets/field-lab.webp" width="100%" alt="A simulated flight over the GSI survey. Red shows higher readings and blue shows lower ones. The camera follows the tail boom into the magnetometer before the map search begins.">
-</picture></a>
+</picture></a></div>
 
 [Play in your browser](https://mehulbandhu.github.io/rotorfield/docs/field-lab/) · [Download](docs/field-lab/RotorField-Lab.zip?raw=1) · [How the simulation works](docs/field-lab/README.md)
 
@@ -358,10 +358,10 @@ We compared VIO with and without magnetic readings on the same 500 simulated fli
 
 We modelled a higher-grade IMU and simulated the motion a camera would see. For the TEMPOL toroid we used our best simulated receiver result, 1.18 nT RMS at 1 Hz under clean conditions. We still need to measure that on the bench. For the flight replays we added survey errors, interference and missed readings.
 
-<a href="docs/assets/ppm-20km.mp4"><picture>
+<div><a href="docs/assets/ppm-20km.mp4"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/ppm-20km.png">
   <img src="docs/assets/ppm-20km.webp" width="100%" alt="One 20 km GSI flight with visual-inertial and magnetically aided position estimates. Below it, median and 95th percentile errors across all 500 simulated flights.">
-</picture></a>
+</picture></a></div>
 
 Over the second 10 km, median error grew from 70.5 m to 149.1 m with VIO alone. With magnetic updates it went from 39.6 m to 40.7 m.
 
