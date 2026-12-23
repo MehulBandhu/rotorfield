@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Magnetic map matching on GSI Block 8, with a simulated flight over NASA SRTM terrain.">
+<meta name="copyright" content="Western texture adapted from Sentinel-2 cloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016). https://s2maps.eu/ · https://creativecommons.org/licenses/by/4.0/">
+<title>RotorField · Magnetic map matching</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main id="lab" aria-label="Magnetic map matching simulator" data-mode="ready">
+  <div class="topbar">
+    <div class="identity"><svg width="25" height="22" viewBox="0 0 27 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 17 7-12 5 9 4-6 7 10H2Zm7-12 1 12m8-9-2 9"/></svg><span>RotorField</span><span class="divider"></span><span>GSI Block 8</span></div>
+    <span class="stamp">Simulation</span>
+    <div class="filmtrans" hidden><button type="button" id="pause" class="icon"></button><input style="--progress:0%" id="clock" type="range" min="0" max="1000" value="0" aria-label="Measurement sequence time"><button id="skip" type="button" aria-label="Skip to match" title="Skip to match"><span>Skip to match</span> <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 4l8 6-8 6zm12 0v12"/></svg></button></div>
+    <div class="transport" hidden><button class="icon" id="pauseMatch" title="Pause matching" type="button"></button><input style="--progress:0%" id="scrub" type="range" min="1" max="20" value="1" aria-label="Readings used in match"><span id="rate" class="mono"></span></div>
+    <button id="reset" type="button" title="Reset" aria-label="Reset" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5v6h6M4.5 10a8 8 0 1 1 .8 6"/></svg></button>
+    <button id="expand" type="button" title="Full screen" aria-label="Full screen" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg>
+      <span>Full screen</span>
+    </button>
+  </div>
+  <section class="deck">
+    <div class="mapWrap">
+      <canvas id="field" width="1200" height="1200" role="img" aria-label="Block 8 magnetic anomaly and flight path. North is up."></canvas>
+      <div class="scale mono"><div class="keyline"></div>2 km</div>
+      <div class="north mono">N<i></i></div>
+      <div id="ramp" class="mono"><span>−300</span><b></b><span>+300 nT</span></div>
+    </div>
+    <div id="setup" class="panel">
+      <div class="titleline"><h1>Survey path</h1><span id="distance" class="mono"></span></div>
+      <div id="plan"><canvas width="900" height="450" id="hero" role="img" aria-label="A simulated flight over Block 8 with a magnetometer on the tail boom."></canvas><img hidden src="aircraft.svg" alt="Top view of the proposed fixed-wing aircraft with a magnetometer on a rear boom."></div>
+      <div id="controls">
+        <fieldset id="points"><legend>Readings</legend>
+        <div class="choices"><label><input type="radio" name="points" value="20">20</label><label><input type="radio" name="points" value="30" checked>30</label><label><input type="radio" name="points" value="40">40</label></div></fieldset>
+        <fieldset id="error"><legend>Noise per reading <span>· σ</span></legend>
+        <div class="choices"><label><input type="radio" name="noise" value="5">5 nT</label><label><input type="radio" name="noise" value="15" checked>15 nT</label><label><input type="radio" name="noise" value="30">30 nT</label></div></fieldset>
+      </div>
+      <div class="actions">
+        <button id="new" type="button"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 5h2c5 0 6 10 11 10h3m-3-3 3 3-3 3M2 15h2q2 0 4-3.5M12 7q1-2 3-2h3m-3-3 3 3-3 3"/></svg>New path</button>
+        <button id="measure" class="primary" type="button">Measure <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div id="results" class="panel" hidden>
+      <div class="titleline"><h1 id="resultTitle">Matching</h1><span id="step" class="mono"></span></div>
+      <div class="legend"><span class="obs">Reading</span><span class="fit">Map fit</span><span class="mono">nT</span></div>
+      <div class="plot"><canvas id="curve" width="840" height="340" aria-label="Readings and field along the best candidate, in nanotesla relative to the patch median"></canvas><div id="hi"></div><div id="lo"></div></div>
+      <dl>
+        <div><dt>Top cell probability</dt><dd id="prob"></dd></div>
+        <div><dt>Starts in 95% set</dt><dd id="count"></dd></div>
+        <div><dt id="thirdLabel">All starts</dt><dd id="third"></dd></div>
+      </dl>
+      <div class="actions"><button id="back" type="button">Edit path</button><button id="again" type="button" class="primary">Show result</button></div>
+    </div>
+    <div id="film" hidden>
+      <div id="filmStage"><canvas id="scene" width="1600" height="852" role="img" aria-label="The aircraft follows the selected route over shaded terrain. Dots mark each field reading. The last station opens a view inside the proposed toroid."></canvas></div>
+      <div id="instruments">
+        <div class="filmbar"><div><span class="mono" id="stageNum"></span><h2 id="phase"></h2></div><div class="readouts"><div id="meter"></div><div id="submeter"></div></div></div>
+        <div id="signal" hidden><div class="legend"><span class="obs" id="chartName">Net magnetisation</span><span id="chartValue"></span></div><canvas id="wave" width="1000" height="148" aria-label="Magnetisation build-up and the simulated signal at the coil"></canvas></div>
+      </div>
+    </div>
+  </section>
+  <div class="foot"><div id="context"></div></div>
+  <div role="status" id="status" aria-live="polite" class="sr"></div>
+  <noscript>This experiment needs JavaScript. Open the saved HTML in a browser with JavaScript enabled.</noscript>
+</main>
+<script src="survey.js"></script>
+<script src="engine.js"></script>
+<script src="graphics.js"></script>
+<script src="context.js"></script>
+<script src="flight.js"></script>
+<script src="spins.js"></script>
+<script src="sequence.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

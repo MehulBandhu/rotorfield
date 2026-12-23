@@ -1,20 +1,24 @@
 # Calibration and parameter choices
 
-The work contains physical sensor calibration, fitted uncertainty models, model selection, and assumed simulation parameters. Keep those categories visible when comparing results.
+We rotated the aircraft with the propellers off to measure how the three sensor axes responded. Then we flew a series of turns to see how much of the remaining variation we could explain from the aircraft’s orientation. The two fits use different recordings.
 
-## Current candidate: Flight 47
+## Current candidate, Flight 47
 
-The latest candidate uses eight static residual TL terms fitted on Flight 47, after the fixed Flight 38 ellipsoid calibration. Flights 44–47 were off the terrace; hardware was unchanged. On the evaluation samples above 10 m, Flight 44 SD changes from 52.8 to 16.2 nT and Flight 45 from 14.5 to 13.0 nT, using identical processing and no evaluation-flight mean alignment.
+Our current correction starts with the ground calibration from Flight 38. We then use three linear terms and five quadratic terms from the Tolles–Lawson model to describe how the remaining interference varies with the field direction in the sensor frame.
 
-The [off-terrace results](clean-site.md) include the animation, complete comparisons, and processing details. The [calibration package](evidence/flight47-calibration-package.json) preserves the actual coefficients and reference convention. The fit uses Flight 47 alone, but the evaluation is retrospective and absolute field accuracy remains unverified.
+We fitted those terms on 73.4 s of manoeuvres away from the terrace. Flight 47 alone determined the model and the ridge penalty. We had to relax the height-stability limit to retain any training windows. The [site notes](clean-site.md#site-and-calibration-limits) explain that decision.
+
+We tested the coefficients on two flights recorded earlier, without fitting an extra offset to either flight. On the same filtered samples at least 10 m above ground, the standard deviation fell from 52.8 to 16.2 nT on Flight 44 and from 14.5 to 13.0 nT on Flight 45. We had already inspected both recordings. The next check needs a fresh flight and an independent reference for field strength.
+
+[Calibration package](evidence/flight47-calibration-package.json) · [Filtered and unfiltered comparisons](clean-site.md#what-improved) · [Fit animation](clean-site.md#calibration-animation)
 
 ## Static calibration from Flight 38
 
-The revised ellipsoid fit uses 5,300 globally disjoint SET/RESET pairs from Flight 38, with `2 <= t < 124.5 s` and 3D angular rate below 60 degrees/s. No additional filtering is used for this fit.
+We rotated the aircraft with the sensor about 2 m above the terrace. We used 5,300 non-overlapping SET/RESET pairs from `2 ≤ t < 124.5 s`, keeping samples with a three-dimensional angular speed below 60°/s. We applied no additional smoothing.
 
-The later site clarification identifies Flight 38 as props-off, roughly 2 m above the terrace. The external field's spatial uniformity was not demonstrated. This matters because the current residual fit still inherits that fixed baseline.
+An ideal sensor rotated in a uniform field would trace a sphere in three dimensions. Our readings traced an offset ellipsoid. We fitted the offset `b` and a matrix `C` to correct relative sensitivity and coupling between the axes. We didn’t independently establish that the field was uniform across the terrace, so local variation may also have affected the fit.
 
-For a raw vector in microtesla:
+For a raw vector in microtesla, we subtract the offset, apply the matrix and convert the resulting magnitude to nanotesla.
 
 ```text
 B_cal = C (B_raw - b)
@@ -27,40 +31,55 @@ C = [[1.01717789, 0.01746070, 0.02904649],
      [0.00000000, 0.00000000, 0.99302354]]
 ```
 
-The displayed parameters are rounded. The [original model](evidence/flight38-static-model.json) preserves full precision. The determinant-one convention retains nominal raw overall gain; the fitted radius of about 41.477 microtesla is not an independent absolute field reference.
+These values are rounded. We constrained the determinant of the matrix to one, retaining the instrument’s nominal overall gain. The fitted radius of 41.477 µT therefore can’t establish absolute accuracy.
 
-The in-sample scatter is about 67.5 nT. [Validation rows](evidence/flight38-static-validation.csv) include blocked time folds, alternating time blocks, and orientation splits. The turns-only to tilts transfer is much worse, and the reverse orientation fit is rejected. Those failures remain in the table.
+The corrected readings had a standard deviation of 67.5 nT on the data we fitted. The [validation table](evidence/flight38-static-validation.csv) shows what happened when we left out blocks of time or whole groups of orientations. Training on turns alone gave a standard deviation of 681 nT on the tilts. The reverse fit failed to converge. We needed both kinds of motion.
 
-The frozen model is then transferred to Flights 37 and 39. [Flight metrics](evidence/static-calibration-flight-metrics.csv) retain raw, spherical, and ellipsoid comparisons for both evaluation recordings as well as the calibration recording. Observed scatter includes real field variation, motion, and interference; it is not isolated sensor noise.
+![Raw and corrected magnetic field on Flights 37 and 39 using the ground fit from Flight 38](assets/static-calibration-transfer.png)
 
-Source: [revised_calibration.py](../studies/interference_study/calibration_0038/revised_calibration.py).
+We applied the same coefficients to Flights 37 and 39. The green interval on Flight 39 highlights a flatter stretch of the trace. We didn’t establish from the motion data that the aircraft was hovering steadily there.
+
+[Full-precision parameters](evidence/flight38-static-model.json) · [Flight metrics](evidence/static-calibration-flight-metrics.csv) · [Fitting code](../studies/interference_study/calibration_0038/revised_calibration.py)
 
 ### Selected Flight 37 intervals
 
-![Flight 37 selected two-second intervals and their empirical field distributions](assets/flight37-selected-intervals.png)
+![Four two-second intervals from Flight 37 and their measured field distributions](assets/flight37-selected-intervals.png)
 
-The supplied figure shows four selected two-second intervals and their sample distributions after correction. The displayed standard deviations are about 23–25 nT. These describe the selected observations, rather than sustained flight accuracy or isolated sensor noise. The caption states that no extra smoothing or detrending was applied.
+The standard deviation within these four short intervals was about 23–25 nT without extra smoothing or detrending. Across the full airborne sample, the corrected standard deviation was 262 nT. Motion, interference and changes in the external field all contribute.
 
 ## Earlier pooled TL residual fit
 
-The selected pooled candidate uses 16 reduced TL terms plus three current-direction terms after static calibration. Flights 41 and 42 supply the eligible source data. Leave-one-source-flight-out validation chooses the model and ridge value; the retained candidate uses ridge 1. Validation-band RMSE is about 36.5 nT for the baseline and 32.6 nT for the candidate.
+An earlier full TL fit made the readings more variable on all three other flights we checked. We then tried fitting only the variation left after ground calibration, using Flights 41 and 42 together.
 
-Flights 37 and 43 are excluded from fitting. They show modest scatter reductions and nonzero mean shifts. The pooled extension was chosen after earlier transfer results had been inspected; a fresh recording is still needed for a prospective test.
+We tested each source flight in turn using a fit from the other. The selected model used 16 TL terms, three terms combining current with direction, and a ridge penalty of 1. Its validation error in the fitting band fell from 36.5 to 32.6 nT RMS.
 
-The [coefficient table](evidence/tl-candidate-coefficients.csv) includes the feature names and conditional resampling intervals. These are analysis parameters, not deployed coefficients or confidently identified physical airframe properties. The [training table](evidence/tl-pooled-training-cv.csv) retains the other source groups and models.
+| Flight excluded from the fit | Ground calibration SD | After the pooled correction | Change in mean |
+| --- | ---: | ---: | ---: |
+| 37 | 99.4 nT | 98.1 nT | −61.7 nT |
+| 43 | 69.5 nT | 62.2 nT | −31.8 nT |
+
+The comparison uses only the higher airborne intervals, which explains why the baseline for Flight 37 differs from the full-flight value above. The spread fell slightly on both flights, but the mean shifted as well. Without an independent reference we can’t tell whether those shifts brought the readings closer to the true field.
+
+We chose this follow-up after looking at earlier results. The coefficient intervals describe sensitivity to resampling the calibration data with the model fixed.
+
+[Earlier transfer plots](journey.md#5-could-tl-compensation-improve-on-the-static-calibration) · [Coefficients](evidence/tl-candidate-coefficients.csv) · [Training comparisons](evidence/tl-pooled-training-cv.csv) · [Flight results](evidence/tl-pooled-cross-flight-metrics.csv)
 
 ## Map-error calibration
 
-The operational sparse-map study fits map-fill error scales on six development patches, separate from final tracking-test geography. It estimates residual spatial correlation and evaluates raw position-radius coverage separately from empirically inflated radii.
+In the [sparse-map study](../studies/operational_gap_study/README.txt) we used six development patches to estimate how large the prediction errors were and how they varied between nearby points. We reserved different ground for the final tracking tests.
 
-The [saved field-error parameters](evidence/map-error-calibration.json) and [radius factors](evidence/position-radius-calibration.json) are retained unchanged. Coefficients need the feature definitions in the original study to be interpreted; they are not standalone sensor specifications. Radius inflation changes reported uncertainty, not the position update.
+We checked how often the true position fell inside the filter’s reported radius, then repeated the check after multiplying that radius by an empirical factor. Enlarging the radius changes the reported uncertainty. It leaves the estimated position unchanged.
 
-Sources: [map-error calibration](../studies/operational_gap_study/calibrate.py), [study record](../studies/operational_gap_study/README.txt).
+[Field-error parameters](evidence/map-error-calibration.json) · [Radius factors](evidence/position-radius-calibration.json) · [Calculation](../studies/operational_gap_study/calibrate.py)
 
 ## Neural model selection
 
-The checkerboard experiment selects its checkpoint from geographic validation loss. The final training checkpoint is also evaluated to expose late overfitting, rather than silently replacing it with the best training fit. See the [method](../studies/checkerboard_study/METHOD.md) and [training curves](assets/checkerboard-training.png).
+![Training and geographic validation loss from two runs of the checkerboard experiment](assets/checkerboard-training.png)
+
+Both networks continued to improve on the fixed training examples after their errors on new ground started rising. In this [checkerboard experiment](../studies/checkerboard_study/METHOD.md) we chose the checkpoint with the lowest validation loss before scoring the separate test region. We kept the final checkpoint for comparison.
 
 ## Simulation assumptions
 
-The [short-flight protocol](../studies/short_flight_study/PROTOCOL.json) records the IMU white-noise inputs, residual bias scenarios, launch priors, particle counts, and scoring rules. Datasheet white noise and assumed residual bias are distinguished there. The proposed toroid specifications and dropout scenarios are not measured flight performance; the [PPM assumptions](../studies/ppm_speed_study/DECISIONS.md) and [stress decisions](../studies/ppm_speed_study/STRESS_DECISIONS.md) preserve those choices.
+The [short-flight protocol](../studies/short_flight_study/PROTOCOL.json) separates IMU noise taken from specifications from assumed bias, launch conditions and scoring rules. The [timing study](../studies/ppm_speed_study/DECISIONS.md) and [stress tests](../studies/ppm_speed_study/STRESS_DECISIONS.md) vary the receiver noise, measurement window and missed readings.
+
+For the [20 km replays](ppm-20km.md) we modelled a proposed 1 Hz toroid and a higher-grade IMU. The [lock study](locking.md) tests what happens when the aircraft strays further from the plan or produces more interference. We still need to measure the complete toroid in flight.

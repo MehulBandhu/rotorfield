@@ -1,202 +1,460 @@
 # RotorField
 
-**GSI magnetic maps, navigation simulations, and experiments on a small drone.**
+Can a drone use Earth’s magnetic field to tell how far it’s drifted?
 
-[![How magnetic matching works, animated over real survey data](docs/assets/how-it-works-preview.gif)](docs/assets/how-it-works.mp4)
+<!-- repository-only -->
+[Open the interactive version ↗](https://mehulbandhu.github.io/rotorfield/)
 
-[Watch the 40-second explanation](docs/assets/how-it-works.mp4). A few magnetic readings can fit many places; a longer pattern can narrow the search. The animation uses real survey data with a simulated flight. Surface height represents magnetic field strength, not terrain elevation.
+<a href="https://mehulbandhu.github.io/rotorfield/"><picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/assets/overview-still-light.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/overview-still.webp">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/overview-light.webp">
+  <img align="right" width="28%" src="docs/assets/overview-dark.webp" alt="Earth’s field, the magnetometers, the drone, a survey, a neural network and the fixed-wing aircraft. Open the interactive version.">
+</picture></a>
+<!-- /repository-only -->
 
-Can a drone use the shape of the Earth's magnetic field to help work out where it is? I'm working through that question with survey maps, simulations, sensor experiments, and real flights.
+1. [Why magnetics? And what is this sorcery?](#earths-magnetic-field-and-magnetic-sensing)
+2. [Our proton precession magnetometer prototype works!](#1-building-our-first-magnetometer)
+3. [How we reduced magnetic interference from the drone](#how-much-of-the-field-came-from-the-drone)
+4. [We’re miniaturising the PPM.](#6-making-the-ppm-smaller) [Play with the simulation](https://mehulbandhu.github.io/rotorfield/docs/field-lab/) (it’s very good!)
+5. [Can a neural network come to our rescue?](#where-do-we-go-next)
+6. [We’re moving! Here’s the timeline.](#already-in-motion)
 
-The work brings together Geological Survey of India (GSI) maps, simulations, a proton precession magnetometer, and multirotor flight recordings. Motors, wiring, orientation, height, and calibration all complicate the measurement. This repo keeps the runs and the decisions together.
+<!-- repository-only -->
+<br clear="right">
+<!-- /repository-only -->
 
-**Read through:** [Lost-start simulation](#finding-position-after-a-lost-start) · [Hardware and terrace survey](#hardware-and-terrace-survey) · [Flight results](#latest-off-terrace-flights--3-december-2026) · [GSI maps](#the-gsi-map) · [Calibration](#calibration-and-parameters)
+We’ve mapped the field on foot and by drone. So far, our longer navigation tests have all been simulations.
 
-## Finding position after a lost start
+## Earth’s magnetic field and magnetic sensing
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/rf-field-still.webp">
+  <img src="docs/assets/rf-field.webp" alt="Moving lines around Earth illustrate the shape of its magnetic field.">
+</picture>
+
+Moving liquid iron in Earth’s outer core generates most of the field. Magnetic minerals in the rocks of the crust make it slightly stronger in some places and weaker in others. We call these local departures from the background field magnetic anomalies.
+
+Carry a magnetometer across a field and you might see the same reading in hundreds of places. How many of them give you the same sequence of rises and dips?
+
+### Matching a sequence to a map
+
+We picked a 1 km square on a magnetic map from the Geological Survey of India (GSI). We simulated 25 noisy readings along five passes, then hid the location. We kept the shape and direction of the path.
+
+There were 10,201 possible places to put the square. After each reading, we used [Bayes’ rule](docs/gsi-sequence.md) to update the probability of each one.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/gsi-sequence.png">
+  <img src="docs/assets/gsi-sequence.webp" alt="Candidate locations narrow as simulated readings in turquoise follow the map prediction in white.">
+</picture>
+
+The gold dots together account for at least 95% of the probability. After eight readings, 39 dots remained and the wrong place was in the lead. After twelve, only one remained. It was the square we’d picked.
+
+We chose a patch where the field changes sharply. The path was known exactly and the readings came from the same map we searched. In flight, the path itself is one of the things we have to work out.
+
+## Navigation
+
+We know where we took off and where we want to land. If a headwind slows us down, the flight plan can tell us when we expected to reach the next turn. How do we know when we actually get there?
+
+[![A satellite view changes into a magnetic map of the same ground, followed by a simulated flight.](docs/assets/how-it-works-preview.gif)](docs/assets/how-it-works.mp4)
+
+The height of the surface shows field strength. The survey is real. We simulated the flight and the readings along it.
+
+### Getting from A to B
+
+Before takeoff, we load a magnetic map. In flight, the accelerometers and gyroscopes in the inertial measurement unit (IMU) help us estimate how far we’ve moved. Visual-inertial odometry (VIO) also uses a camera to track features on the ground.
+
+We can compare the magnetic readings with what the map predicts along nearby paths. A good match gives us a position estimate to carry into the next step. A flight controller could then use that estimate to steer towards the next waypoint. We’ve recorded flights for this work. We haven’t yet used magnetic fixes to steer the drone.
+
+### Three challenges
+
+- Drift in the motion estimate can put us on the wrong part of the map.
+- Nearby paths can differ by only a few nanotesla (nT). The sensor has to resolve that difference.
+- The motors, wiring and airframe produce their own magnetic field, which changes as the drone turns or draws more current.
+
+## Work so far
+
+### 1. Building our first magnetometer
+
+We wanted to measure changes smaller than a nanotesla on a small budget. A proton precession magnetometer (PPM) appealed to us because we could measure the field by counting cycles of a signal.
+
+I designed the circuit board for PPM-Lite. Here’s the board, the electronics powered up and the assembled instrument.
+
+<p align="center"><a href="docs/assets/ppm-board.jpg"><img src="docs/assets/ppm-board.jpg" width="44%" alt="PPM-Lite Rev A circuit board"></a> <a href="docs/assets/ppm-pcb.jpg"><img src="docs/assets/ppm-pcb.jpg" width="33%" alt="The wired PPM-Lite board with the red LEDs on"></a> <a href="docs/assets/ppm-complete.jpg"><img src="docs/assets/ppm-complete.jpg" width="18.5625%" alt="Assembled PPM-Lite sensor and control box"></a></p>
+
+### 2. Getting a field reading
+
+We pass a current through a coil around a hydrogen-rich liquid. The coil’s field gives the protons a small net alignment. When we switch off the current, their magnetic moments precess around Earth’s field, a little like the axis of a spinning top.
+
+This motion induces a tiny alternating voltage in the coil. The stronger the field, the faster the oscillations. As the spins fall out of step, the voltage fades.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/ppm-precession.png">
+  <img src="docs/assets/ppm-precession.webp" alt="Groups of spins spread apart as the combined magnetic moment shrinks. The voltage oscillates at a steady frequency while its amplitude falls.">
+</picture>
+
+The teal arrow shows the combined motion of the spins. The voltage peaks get smaller but stay 560.72 µs apart. That’s 1,783.42 Hz, which gave us a reading of 41,888 nT.
+
+We reconstructed the waveform from the frequency and decay time in our log. The upper graph shows three cycles at a time. The lower one shows a full second of decay.
+
+[Full animation](docs/assets/ppm-precession.mp4) · [Signal reconstruction](docs/ppm-notes.md#the-animation)
+
+### 3. Checking the measurements
+
+If we put the sensor back in the same spot, how close do the readings come?
+
+| PPM-Lite test | Pairs | Repeatability (1σ) |
+| --- | ---: | ---: |
+| Stationary simulation | 128 | 0.44 nT |
+| Ground measurements | 5 | 0.32 nT |
+
+The simulation assumed 0.5 nT of noise per reading. Five measured pairs gave us an early check on repeatability. We still need an independent reference to measure absolute accuracy.
+
+[All five pairs and the calculation](docs/ppm-notes.md#repeatability)
+
+### 4. Mapping the field on foot
+
+We first took PPM-Lite up to the terrace. Later we carried it across an open plot, stopping at 50 points in five rows. The field grew stronger from left to right in every row. The span across the plot was 54.2 nT.
+
+<img src="docs/assets/ppm-field-3d.png" width="100%" alt="The 50 measured points in white and the interpolated magnetic field rising across the plot.">
+
+Each white dot is a measurement. The surface between the dots is interpolated. Its height shows field strength.
+
+<details>
+<summary>Our first map on the terrace</summary>
+
+<img src="docs/assets/terrace-ppm-route.png" width="78%" alt="Numbered route across the terrace with the field measured by PPM-Lite.">
+
+The terrace map uses metres. For the open plot we know the order and relative spacing of the stations, so we report distances there in grid spacings.
+
+[Instrument and survey notes](docs/hardware.md#terrace-measurements)
+
+</details>
+
+<details>
+<summary>What remains after removing the overall slope?</summary>
+
+We fitted a plane to all 50 readings and subtracted it. At the start of row three the field was 13.5 nT below that plane.
+
+<img src="docs/assets/ppm-detrended-3d.png" width="100%" alt="Field relative to a fitted plane, showing a dip along the third row.">
+
+The dip also appears in a [separate estimate that accounts for a parked car](docs/assets/ppm-ground-residual.png). The two corrections use different assumptions.
+
+[Readings and correction notes](docs/ppm-notes.md#outdoor-survey)
+
+</details>
+
+#### Can we tell which line we walked?
+
+We went back to the plot and walked the second row in reverse, from station 10 to station 1. We gave the matcher ten new readings and the original map. Could it tell where we’d walked?
+
+<img src="docs/assets/ppm-line-test.png" width="100%" alt="The best fit crosses the second row at a slight angle. Two open circles mark readings flagged by the instrument.">
+
+We walked at 180° on the grid. The best fit was 177°, with an average position error of 0.18 station spacings. The first two rows have almost the same magnetic profile. It was easier to tell which way we walked than which row we were on.
+
+<details>
+<summary>How certain was the match?</summary>
+
+We tried about 22 million straight lines with evenly spaced stops. The model gave a 44% probability that all ten positions were within one station spacing of the true path. We kept both readings flagged by the instrument.
+
+On a separate walk outside the grid, the matcher still put 80% of its probability on lines entirely inside it. A useful navigator has to be able to say when the map doesn’t fit.
+
+[Survey and repeat walk](docs/evidence/ppm-row-walk.csv)
+
+</details>
+
+### 5. Flying with a vector magnetometer
+
+PPM-Lite was too heavy for our F450. We bought a [three-axis MMC5983MA](docs/vector-sensor.md#sensor-noise), printed the mounts and put it at the end of a 60 cm carbon-fibre boom, away from the motors and power cables.
+
+<p align="center"><a href="docs/assets/f450-boom.jpg"><img src="docs/assets/f450-boom.jpg" alt="Our F450 with the vector magnetometer mounted at the end of the boom." width="82%"></a></p>
+
+#### Why did we move off the terrace?
+
+Our readings got steadier as we climbed above the roof. At about 1 m, the typical spread within a second ranged from 50 to 146 nT across three flights. At 3 m all three came in between 25 and 28 nT.
+
+<img src="docs/assets/terrace-height.png" width="100%" alt="Within-second scatter on three terrace flights, beside model curves for the decay of magnetic patterns with height.">
+
+On the left are the measurements. On the right is a model of how patterns from sources below us fade with height. Climb 3 m and about 2% of a 5 m pattern remains, compared with 83% of a 100 m pattern.
+
+We saw a drop in scatter. The total field didn’t fall consistently, and the aircraft’s position and current changed too. We moved to a quieter site for calibration. For navigation, we want to fly close to the survey height so we can still see the details on the map.
+
+[Height model and flight data](docs/field-evidence.md#terrace-height) · [One terrace recording](docs/assets/flight43-measurements.png)
+
+#### How much of the field came from the drone?
+
+When the sensor turns in a uniform field, its X, Y and Z readings change but their combined magnitude should stay the same. Ours changed with each turn.
+
+First we rotated the aircraft on the ground with the propellers off. We used those readings to correct offsets and differences between the three axes. Then we flew a series of turns and fitted an eight-term Tolles–Lawson (TL) model to the remaining interference.
+
+<details>
+<summary>How we fitted the eight coefficients</summary>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/rf-fit.png">
+  <img src="docs/assets/rf-fit.webp" alt="Two views of the calibration error surface. A search converges on the set of coefficients used for the flight comparison.">
+</picture>
+
+The left panel shows a slice through the eight-dimensional fit. The right panel zooms in near the minimum. We drew the search to show the shape of the problem. We calculated the coefficients by ridge regression.
+
+[How to read the animation](docs/field-notes.md#reading-the-animation) · [Fit and resampling checks](docs/clean-site.md#calibration-animation)
+
+</details>
+
+We held both corrections fixed and applied them to two earlier flights. Red shows the raw signal and blue the corrected signal, each relative to its own mean. The lower panels magnify the corrected traces 25 times.
+
+<img src="docs/assets/vector-flight.png" width="100%" alt="Raw and calibrated field changes on two passes, with an enlarged view of the calibrated readings below.">
+
+| Pass | Raw spread | Ground calibration | Ground + TL | Total reduction |
+| --- | ---: | ---: | ---: | ---: |
+| 19.65 s | 229.2 nT | 56.1 nT | 25.4 nT | 88.9% |
+| 55.05 s | 840.0 nT | 22.8 nT | 21.9 nT | 97.4% |
+
+Ground calibration did most of the work. TL reduced the remaining scatter by 54.7% on the first pass and just 3.9% on the second. These are standard deviations within each pass. A steady sensor can still have an offset.
+
+<details>
+<summary>Why the filtered results are different</summary>
+
+The table uses every original pair of sensor readings. In a separate analysis we filtered the same intervals at 8 Hz. That removed some of the rapid variation. The two spreads after both corrections came down to 16.2 and 13.0 nT.
+
+An earlier, more complex TL model actually made other flights worse. You can see that in the [transfer tests](docs/assets/README.md#full-tl-transfer).
+
+[Filtered comparison](docs/clean-site.md) · [Earlier calibration attempts](docs/journey.md) · [Calibration parameters](docs/calibration.md)
+
+</details>
+
+[Sensor counts](docs/evidence/mmc5983ma-counts.csv) · [Raw and calibrated readings](docs/evidence/rf-readings.csv) · [Sensor settings](docs/vector-sensor.md)
+
+#### What we measured at four flight sites
+
+Sites A and B were about 100 m apart. Their two-second averages differed by 67 nT.
+
+<img src="docs/assets/flight-site-gradient.png" width="100%" alt="Four flight locations with mean magnetic field, spread and height. An open circle marks the moving sample at D.">
+
+Only the four markers are measurements. The colour between and beyond them is an estimate. The bars show one standard deviation around each mean, with the flight height underneath. We used C for the TL fit. At D the drone was moving too fast to pass our speed check, so we’ve shown it as an open circle.
+
+The [nearest NGDR land stations](docs/vector-sensor.md#comparing-with-the-land-survey) showed the same broad north–south difference. The stations were 248–407 m away, and A and B shared one station.
+
+Site B was about 22 m from our walking survey. At 16.2 m above ground the drone read 41,994.4 nT. On foot we averaged 41,899.5 nT. That 94.9 nT difference is larger than the entire variation we mapped on foot. We need readings at the same place and height to judge accuracy.
+
+<details>
+<summary>Choosing the two seconds at site B</summary>
+
+We chose the highest two-second interval that passed the motion and height checks using flight telemetry alone. The highlighted interval contains 81 readings, 84–86 seconds into the recording.
+
+<img src="docs/assets/f450-site-b.png" width="100%" alt="Corrected field and lidar clearance over the flight at B, highlighting the selected two seconds.">
+
+[One-second means](docs/evidence/flight45-scalar-1s.csv) · [Selection criteria](docs/evidence/flight44-47-gps-method.json) · [All four flight traces](docs/assets/flight44-47-high-altitude.png)
+
+</details>
+
+[Four-site measurements](docs/evidence/flight44-47-sites.csv) · [Individual readings](docs/evidence/flight44-47-high-altitude-samples.csv)
+
+#### What changed on the way back?
+
+We flew the F450 about 26 m from takeoff and came back over much of the same ground. We expected to recognise the pattern in reverse.
+
+<img src="docs/assets/rf-transect.png" width="100%" alt="The F450 track and field readings on the outward and return legs. The return leg was higher.">
+
+The traces were different. Median height above takeoff rose from 5.6 m on the way out to 10.8 m on the way back. Position and motor current changed too. We couldn’t isolate how much of the change came from the ground.
+
+[Track and readings](docs/field-notes.md#drone-map) · [Half-second samples](docs/evidence/rf-transect.csv)
+
+#### Why we came back to the PPM
+
+The vector sensor was light enough to fly. Even after calibration we saw 22–25 nT of scatter, while some changes on the walking map were only a few nanotesla.
+
+On [100 simulated 10 km routes](docs/vector-sensor.md#navigation-simulation), median error fell from 327 m with motion alone to 49 m when we added magnetic readings with fluctuations from the two short passes. It rose to 675 m when we treated all the variation from the return flight as interference. That last test also counts real changes in height and location as noise.
+
+We wanted the repeatability of PPM-Lite in a sensor small enough to fly and fast enough to take readings along the way.
+
+### 6. Making the PPM smaller
+
+Our new toroidal coil former is 51.2 mm across and 24.4 mm tall.
+
+![The V7 toroidal coil former for the miniature proton magnetometer.](docs/assets/rf-former.png)
+
+We’re printing parts in PETG-CF to check the fit.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/ppm-petg-cf-poster.jpg">
+  <img src="docs/assets/ppm-petg-cf-preview.webp" alt="Time-lapse of a PETG-CF test part being printed for the miniature PPM.">
+</picture>
+
+We’re aiming for one usable reading per second. We’ll test TEMPOL and copper sulphate separately. Both can shorten the wait between readings, but they can also shorten the signal we need to measure.
+
+#### Can we find the path we flew?
+
+Choose a path and set the noise. Press Measure to fly it. Every 250 m, the aircraft takes a magnetic reading. The last one slows down so you can see what happens inside the coil.
+
+<a href="https://mehulbandhu.github.io/rotorfield/docs/field-lab/"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/field-lab.png">
+  <img src="docs/assets/field-lab.webp" width="100%" alt="A simulated flight over the GSI survey. Red shows higher readings and blue shows lower ones. The camera follows the tail boom into the magnetometer before the map search begins.">
+</picture></a>
+
+[Play in your browser](https://mehulbandhu.github.io/rotorfield/docs/field-lab/) · [Download](docs/field-lab/RotorField-Lab.zip?raw=1) · [How the simulation works](docs/field-lab/README.md)
+
+We then hide the starting point. The matcher gets the shape and direction of the path and the readings you just saw. Can it put the path back in the right place?
+
+This is an easier test than a real flight. We use the same map to generate and match the readings, and we know the path exactly. In flight we’d have to estimate it.
+
+### 7. Other sensors we’re considering
+
+An Overhauser magnetometer could give us a stronger proton signal by transferring polarisation from electron spins. We’d like to build one and measure how much signal we gain for the power we put in.
+
+A helium-4 instrument is a longer-term project. It uses a discharge to excite helium atoms and laser light to read a magnetic resonance. The first step would be to hold that resonance steady on the bench.
+
+[Sensor designs and trade-offs](docs/ppm-notes.md#the-next-instruments)
+
+## Simulations
+
+One habit I picked up studying physics at the University of Edinburgh was to run the experiment on a computer before building the kit. Before we started shrinking the PPM, I wanted to know whether a reading every few seconds would be fast enough.
+
+We had a starting point for drift. We [replayed six F450 flights](docs/field-notes.md#what-we-know-about-drift-on-our-drone), using GPS for the first five seconds of each window. We then let the IMU estimate our position and kept GPS for comparison. The median difference grew from 2.8 m after ten seconds to 42 m after thirty and 254 m after a minute. The windows overlap, and fewer flights cover the longer intervals.
+
+### The GSI map
+
+For the longer routes we used the GSI Block 8 magnetic survey. The survey aircraft flew roughly 80 m above ground, with most lines about 300 m apart. We haven’t checked how well that map describes the field down at the heights we flew the F450.
+
+<details>
+<summary>How much detail did the survey capture?</summary>
+
+![The survey aircraft’s tracks across Block 8 and an eight-kilometre detail.](docs/assets/gsi-survey-tracks.png)
+
+The lines running across the main tracks are about 3 km apart. We left them out, rebuilt the map from the main tracks and checked our predictions against 233,029 readings along 156 crossing lines. The median absolute difference was 3.1 nT. The 95th percentile was 26.9 nT.
+
+The published grid has a value every 37.5 m. Much of that detail comes from interpolation. The simulated readings and the map used for navigation share the same survey.
+
+[See the field along a 10 km route](docs/field-notes.md#a-10-km-profile) · [Map checks](docs/evidence/paired-map.csv) · [How we modelled survey errors](docs/paired-simulations.md#what-is-measured-and-what-is-assumed)
+
+</details>
+
+### Does measurement rate affect navigation?
+
+At 15 m/s we’d fly 69 m in the 4.6 seconds we allowed for a PPM-Lite reading. At 1 Hz we’d cover 15 m between readings. At 5 Hz we’d cover 3 m.
+
+We simulated 100 routes of 10 km each, five times at each of five speeds. To isolate timing, we took the same simulated 5 Hz recording and skipped readings. We kept the noise at 25 nT per reading.
+
+<img src="docs/assets/ppm-speed.png" width="100%" alt="Median horizontal error after 10 km at five speeds, using a flight plan or visual-inertial odometry with magnetic readings every 4.6 seconds, every second or five times a second.">
+
+At 15 m/s, most of the gain came with the jump to one reading a second. With a plan and a clock, median error fell from 101 m to 85 m, then to 79 m at 5 Hz. With VIO, the same three results were 54 m, 41 m and 42 m.
+
+<details>
+<summary>What happens if faster readings are noisier?</summary>
+
+We gave each design its own measurement window, delay and noise level. With the plan and clock alone, the median error after 10 km was 186 m. Adding PPM-Lite brought it down to 76 m. The proposed 1 Hz and 5 Hz designs came in at 78 m and 79 m. At this speed there was little to choose between them.
+
+<img src="docs/assets/ppm-rate.png" width="100%" alt="Median and 95th percentile position errors at different sensor noise levels with a plan and a clock.">
+
+We also tried the IMU and magnetic readings alone. In the timing test, the median errors after a minute were 192 m, 182 m and 172 m. When we switched off tilt drift in the model, they fell to 102 m, 98 m and 102 m. That tells us how much the simulated tilt mattered. We couldn’t isolate the gyro’s contribution from this test.
+
+[Timing results](docs/evidence/ppm-speed.csv) · [Sensor models and short-flight checks](docs/paired-simulations.md)
+
+</details>
+
+### How much drift can we correct?
+
+We compared VIO with and without magnetic readings on the same 500 simulated flights. Each covered 20 km in about 22 minutes at 15 m/s.
+
+We modelled a higher-grade IMU and simulated the motion a camera would see. For the TEMPOL toroid we used our best simulated receiver result, 1.18 nT RMS at 1 Hz under clean conditions. We still need to measure that on the bench. For the flight replays we added survey errors, interference and missed readings.
+
+<a href="docs/assets/ppm-20km.mp4"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/ppm-20km.png">
+  <img src="docs/assets/ppm-20km.webp" width="100%" alt="One 20 km GSI flight with visual-inertial and magnetically aided position estimates. Below it, median and 95th percentile errors across all 500 simulated flights.">
+</picture></a>
+
+Over the second 10 km, median error grew from 70.5 m to 149.1 m with VIO alone. With magnetic updates it went from 39.6 m to 40.7 m.
+
+The map shows one flight. The graphs cover all 500. Magnetic updates helped on 438 flights and made the estimate worse on 62. Even as the median levelled off, the 95th percentile grew from 138 m to 195 m.
+
+[Full replay](docs/assets/ppm-20km.mp4) · [All six methods and their assumptions](docs/ppm-20km.md) · [Results by flight](docs/evidence/ppm-20km-flights.csv)
+
+### How far along the flight plan are we?
+
+In our first camera-free test we used a clock to advance along the route. If a headwind delays us, we could be looking for a magnetic pattern on the far side of a bend we haven’t reached yet.
+
+This time we used the IMU to estimate our movement every fifth of a second. When a magnetic reading came in, we checked it against the map near that estimate. We carried the corrected position and speed into the next step. The estimator never saw the true distance flown.
+
+We tried this on a separate set of 81 routes, each with five sets of disturbances. Every method saw the same 405 simulated flights. The plan gave us an expected course and speed. None of the estimates steered the aircraft.
+
+| What we used | Median error at 20 km | 95th percentile |
+| --- | ---: | ---: |
+| Plan + IMU | 229 m | 607 m |
+| Plan + clock + PPM, with progress corrections | 71 m | 545 m |
+| Plan + IMU + PPM | 55 m | 301 m |
+| VIO | 151 m | 313 m |
+| Plan + VIO | 134 m | 333 m |
+| Plan + VIO + PPM | 36 m | 142 m |
+
+Both methods had the flight plan. On 299 of 405 flights, the IMU and PPM gave a closer estimate of the final position than VIO did. But ten of the magnetic estimates were more than 500 m off. None of the VIO estimates missed by that much.
+
+### When can a magnetic fix be wrong?
+
+This flight finished just 32 m from the true position. Near the halfway mark we were 245 m off, and the filter still reported a small uncertainty.
+
+<img src="docs/assets/lock-recovery.png" width="100%" alt="A simulated flight where the error crosses 200 m near 9 km while the estimated uncertainty stays below it. The position estimate recovers before the end.">
+
+After the first minute we checked for stretches of ten seconds when the estimate was over 200 m off but the filter put its entire 95% uncertainty ellipse inside that radius. We only counted cases where it kept accepting magnetic readings. We could spot these possible false locks in replay because we knew the true path.
+
+With the plan, IMU and PPM, 84 flights triggered that check. Of those, 56 finished within 200 m. We’d have missed them if we’d only checked the final position.
+
+We shifted each route by 200 m in 16 directions to see how much the readings changed. Where the traces looked most alike we saw 44 flags in 135 flights. Where they were easiest to tell apart we saw 13 in 135.
+
+[How we checked for false locks](docs/locking.md) · [All 405 flights](docs/evidence/lock-flights.csv) · [The flight above](docs/evidence/lock-example.csv)
+
+### Finding position after a lost start
+
+So far we’ve known where we took off. What happens if we lose our position altogether?
 
 [![Three simulated flights finding position after a lost start](docs/assets/lost-start-preview.gif)](docs/assets/lost-start.mp4)
 
-[Watch the 30-second animation](docs/assets/lost-start.mp4). Three simulated flights start with a large position error. The animation follows the magnetic search, the position estimate, and dead reckoning over the GSI Block-8 map. These are selected simulation replays, not measured flight results. [Animation notes](docs/assets/README.md#finding-position-after-a-lost-start).
+These three simulations start with a large position error. As we move, we can rule out paths that no longer fit the readings. A distinctive sequence can give us a fix over a short distance. Where the pattern repeats, we may have to travel much further.
 
-<details>
-<summary>Earlier survey-wide simulation</summary>
+We’d like to try this at sea, or with a search and rescue team in a mapped tunnel. Each would need its own survey. These examples use a map of land.
 
-[![Survey-wide simulation showing routes and endpoint-error distributions](docs/assets/survey-simulation-poster.png)](docs/assets/survey-simulation.mp4)
+[Full replay and simulation notes](docs/assets/README.md#finding-position-after-a-lost-start)
 
-[Watch the 48-second video](docs/assets/survey-simulation.mp4). It shows 200 simulated flights over the GSI map and the endpoint-error distributions for dead reckoning and magnetic navigation. The animation labels the reference height as 80 m. This is a separate simulation from the short-flight study using measured aircraft variation below.
+## Where do we go next?
 
+The hardest part of correcting drift is knowing when to ignore a magnetic fix. We want to see whether we can spot two equally plausible paths before the estimate jumps to the wrong one.
 
-</details>
+For the smaller PPM, our first test is to measure repeatability at one reading a second. Then we’ll run the motors and do it again.
 
-<details>
-<summary>Earlier sensor-comparison animation</summary>
+In the 405-flight study, quadrupling the simulated aircraft field took us from 84 flagged flights to 287. We’ll try training a neural network to predict the interference left over after the physical Tolles–Lawson correction. We’ll compare it with TL alone on flights kept out of training.
 
-[![Animated replay comparing two simulated sensor cases on the GSI map](docs/assets/navigation-preview.gif)](docs/assets/navigation.mp4)
+### How much of the map do we need to survey?
 
-An earlier 10 km run at 25 m/s comparing PPM-Lite with a proposed 1 Hz toroid. It ends about 297 m from truth. Its displayed “model confidence” is posterior concentration, rather than a verified probability of an accurate fix. Platform interference is excluded and the proposed toroid remains unbuilt. [Animation notes](docs/assets/README.md).
+In [my earlier map experiments](https://github.com/MehulBandhu/magnetic-navigation/blob/main/docs/problem2.md#c-compare-against-the-floor), I hid 75% of a simulated magnetic map and trained a transformer to fill the gaps. Its mean squared error came within 9% of the theoretical minimum for that model.
 
-</details>
+I wanted to see how much we could recover from a real survey. Here’s a 10 km square from GSI Block 8. From left to right you can see the part I kept, a Gaussian model’s prediction and the original survey.
 
-## Hardware and terrace survey
+<img src="docs/assets/survey-border.png" width="100%" alt="A GSI survey with a region hidden, a Gaussian reconstruction of that region and the original survey on the same scale.">
 
-I designed the PCB for a proton precession magnetometer (PPM) and used the PPM to map the magnetic field on the terrace. Its measurements agreed with the drone magnetometer readings in those tests. The paired readings and their differences still need to be added here.
+In a separate test we hid half the map in 1.6 km squares. The Gaussian model’s error was 75 nT RMS and the U-Net’s was 79 nT. When we doubled the width of the missing squares and kept the same fraction hidden, those errors rose to 99 nT and 104 nT.
 
-<img src="docs/assets/drone-setup.jpg" alt="The multirotor test setup, showing the boom and wiring" width="480">
+How far apart can we fly the survey lines and still navigate? We’ll remove whole lines, fill the gaps and replay independent flights. We’ll measure position error and count wrong fixes as the spacing grows.
 
-The multirotor test setup. The boom and wiring are visible; the flight-analysis records use an MMC5983MA magnetometer. The PPM terrace measurements are a separate set of observations.
+[Reconstruction results and limits](docs/field-evidence.md#reconstructing-missing-survey-data) · [Tile results](docs/evidence/reconstruction-tile_table_test.csv)
 
-![PPM-Lite Rev A board I designed](docs/assets/ppm-board.jpg)
+## Already in motion
 
-The PPM-Lite Rev A board I designed for the instrument.
+We’re working on a 1.5 m fixed-wing aircraft for longer survey lines. In our [fixed-wing simulation](studies/fixed_wing_survey/README.md), even a small deviation from the planned line could change the field at the sensor by more than the interference left after calibration. We’ll need a precise record of where we flew.
 
-<img src="docs/assets/ppm-complete.jpg" alt="The complete PPM, with its sensor assembly and control box" width="480">
+We also want to try this at sea. Can we map a patch of water and then use those readings to locate a vessel on a second pass?
 
-The complete PPM, with the sensor assembly and control box.
+### The timeline we have
 
-![The PCB I designed for the proton precession magnetometer, under red lighting](docs/assets/ppm-pcb.jpg)
+We’ll keep GPS running as an independent reference. Each time we change the model, we’ll check it against a flight we haven’t used before.
 
-PCB I designed for the PPM, photographed under red lighting.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/timeline/still.webp">
+  <img src="docs/timeline/flight.webp" width="100%" alt="A point cloud moves from survey lines to server racks, a longer route, a bounded trial and a fixed-wing aircraft.">
+</picture>
 
-![PPM terrace field map with a numbered path and field values](docs/assets/terrace-ppm-route.png)
-
-Terrace field map from PPM measurements, with a numbered path marked over it. Distances are in metres and field values are in nT.
-
-More setup details are in the [hardware record](docs/hardware.md).
-
-## Latest off-terrace flights — 3 December 2026
-
-Flights 44–47 moved the tests off the terrace. I fitted an eight-term residual Tolles–Lawson correction on Flight 47, keeping the Flight 38 static calibration fixed, then checked it on Flights 44 and 45 without refitting or aligning their means.
-
-![Two-kilometre square map showing four flight sites and their selected high-altitude corrected field averages](docs/assets/flight44-47-site-map.png)
-
-One marker per site, positioned by GPS. The labels give the average corrected field in the highest stable two-second window for Flights 44, 45, and 47. Flight 46 uses its highest candidate, marked with a diamond because the aircraft was moving. Red is higher field; blue is lower. The full-square colour fill estimates between and beyond these four averages, collected at different heights. [Values and method](docs/clean-site.md#four-locations-with-gps).
-
-![Four flight comparisons showing raw readings, static-plus-TL corrected readings, and their distributions at the selected altitude](docs/assets/flight44-47-high-altitude.png)
-
-Each flight has raw readings above and static-plus-TL corrected readings below, with distributions on the right. The axes retain the actual field values; each row has its own scale. Flight 46 shows its highest candidate, which failed the motion screen. The blue readings include both calibration steps, so this raw-to-corrected change is not the effect of TL alone.
-
-| Evaluation flight | Static baseline SD | With the Flight 47 correction |
+| Phase | Test | What we’ll check |
 | --- | --- | --- |
-| Flight 44 | 52.8 nT | **16.2 nT** |
-| Flight 45 | 14.5 nT | **13.0 nT** |
-
-These comparisons use the same powered samples above 10 m, with the same offline 8 Hz filtering. They show reduced within-flight scatter, not independently measured absolute accuracy. The recordings had already been examined, so this is a retrospective transfer check.
-
-[Results, field traces, and methods](docs/clean-site.md). Earlier terrace experiments remain below and in the journey.
-
-## Real flight recordings
-
-![Flight 45 corrected scalar field averages and measured lidar clearance](docs/assets/flight45-field-height.png)
-
-Flight 45 at the off-terrace site. The field is corrected sample by sample with the frozen Flight 47 residual model, then averaged into non-overlapping 1 s and 5 s bins. Blue bars show within-bin sample SD; they are not accuracy bounds. The lower panel keeps the measured lidar clearance visible. This native-scalar averaging differs from the 8 Hz convention in the transfer table above.
-
-<details>
-<summary>Earlier terrace recording: Flight 43</summary>
-
-![Flight 43 magnetic readings, showing native samples and half-second averages](docs/assets/flight43-measurements.png)
-
-Flight 43, about 60–82 seconds into the recording. Grey shows individual readings after the fixed Flight 38 static calibration; orange shows non-overlapping half-second means. The segment was selected by height and duration, without looking for low magnetic scatter. Averaging reduces the rapid variation but leaves the slower change. This is a measured flight signal, not a navigation result or an isolated sensor-noise measurement.
-
-</details>
-
-The aircraft has flown and collected data. Reliable navigation using magnetic measurements has **not** been demonstrated in flight.
-
-The [hardware record](docs/hardware.md) includes the aircraft and PPM board photographs. Exact mounting measurements, setup versions, and the original walking-test notes still need to be recorded alongside the runs.
-
-## The GSI map
-
-![GSI Block-8 survey coverage and an eight-kilometre detail of recorded survey tracks](docs/assets/gsi-survey-tracks.png)
-
-The reference is the GSI Block-8 magnetic survey. The saved survey notes describe main lines about 300 m apart, tie lines about 3 km apart, and a nominal survey height of 80 m above ground. These are the survey aircraft's tracks, not the drone's flights.
-
-The native gradient-enhanced grid has 37.5 m cells. Different experiments use different working grids: the short-flight study uses a 100 m reprojection and the checkerboard study uses 200 m cells. Cell spacing does not establish independent measurement resolution. The survey is not a validated map at the drone's low flight height.
-
-![A survey patch, sparse samples, three map fills, and assigned neural-fill uncertainty](docs/assets/map-fill-comparison.png)
-
-One preselected simulation route, shown over the full reference, deliberately sparse observations, linear fill, Gaussian fill, neural fill, and assigned fill uncertainty. This asks two separate questions: how well can missing field values be predicted, and does using those predictions help position tracking? The full field is available for scoring, not supplied to a navigator using a sparse map.
-
-## The experiments
-
-| Study | Runs or comparisons | What it asks |
-| --- | --- | --- |
-| [Checkerboard reconstruction](studies/checkerboard_study/METHOD.md) | Two fresh network seeds; training, validation, and geographic test windows | Does learning transfer beyond the fitted examples and mask pattern? |
-| [Operational sparse-map study](studies/operational_gap_study/README.txt) | 100 paired simulated routes across four reserved patches | Do neural, Gaussian, or linear map fills help relative to leaving gaps empty? |
-| [PPM timing and speed](studies/ppm_speed_study/DECISIONS.md) | 1,296 initial tracking simulations across six speeds and nine sensor cases | How do recording time, cadence, noise, and motion interact? |
-| [PPM stress extension](studies/ppm_speed_study/README.md) | 42,400 simulations and controls | What changes under shared aiding, dropouts, rotation, and acquisition controls? |
-| [Short-flight study](studies/short_flight_study/README.txt) | 180 random routes, 0.5–5 km, plus follow-up tests | How does variation measured on the aircraft affect the navigation model? |
-| [Physical recordings](docs/hardware.md) | Calibration, flight comparisons, and retrospective TL fits | Does a fitted correction still help on another recording? |
-
-Counts describe different experiment designs, not independent surveys or the number of physical flights.
-
-<details>
-<summary>Training curves and the overfitting check</summary>
-
-![Training and geographic validation loss for two fresh checkerboard networks](docs/assets/checkerboard-training.png)
-
-The fixed-bank training loss keeps improving after the best validation checkpoint. Both seeds show late overfitting in this controlled experiment. Checkpoints were selected on validation rather than on the geographic test scores. This does not retrospectively diagnose every earlier model.
-
-</details>
-
-## Calibration and parameters
-
-There are several different kinds of parameter here. A fitted sensor offset, a map-error model learned from development patches, and an assumed IMU bias do not carry the same evidence.
-
-| Parameter group | Where it comes from | How it is checked |
-| --- | --- | --- |
-| Static sensor offset and shape matrix | 5,300 paired samples from Flight 38 | Blocked time validation, orientation splits, and transfer to other recordings |
-| Current eight-term TL residual | Eligible portions of Flight 47 | Source-only validation; transfer checked on Flights 44 and 45 |
-| Map-fill error scales and correlations | Six separate development patches | Geographic residual checks; navigation validation remains separate |
-| Neural checkpoint | Validation loss | Geographic test data do not choose the checkpoint |
-| Sensor noise, IMU residuals, and some priors | A mixture of recordings, specifications, and explicit engineering scenarios | Sensitivity studies; assumptions stay labelled |
-
-![Measured and static-calibrated field traces using parameters fitted only on Flight 38](docs/assets/static-calibration-transfer.png)
-
-The static calibration is frozen before applying it to Flights 37 and 39. It changes the field traces substantially, but remaining variation and mean shifts require investigation. The green Flight 39 interval is a descriptive plateau, not a motion-qualified quiet measurement. The calibration retains the nominal overall gain; it does not establish absolute field accuracy.
-
-The [calibration record](docs/calibration.md) includes the current Flight 47 candidate, earlier fits, offset vector, matrix, and validation results.
-
-## Three things that changed the approach
-
-**More readings did not automatically mean a better sensor.** In the timing studies, higher sample rates came with higher assumed noise. The result depended on that tradeoff, the map, and the motion estimates. There is no measured device winner.
-
-**Calibration has to transfer.** The earlier full TL model fitted on Flight 37 increased scatter on other flights. A pooled Flight 41/42 residual made modest improvements. The newer, simpler eight-term Flight 47 residual reduced scatter on both off-terrace evaluation flights. Keeping those comparisons together makes the change in approach visible.
-
-<details>
-<summary>Compare the unsuccessful full TL transfer with the pooled residual candidate</summary>
-
-![Full Flight 37 TL candidate transfers poorly](docs/assets/tl-transfer-failure.png)
-
-![Pooled residual candidate makes modest changes on Flights 37 and 43](docs/assets/tl-pooled-transfer.png)
-
-These use identical samples within each comparison. They show observed scatter, not error against an independent field reference. The full-model plot uses a logarithmic vertical axis. The pooled error bars are conditional resampling sensitivity. [Methods and tables](docs/assets/README.md).
-
-</details>
-
-**Uncertainty changed the interpretation.** An earlier map-gap harm boundary could be reproduced by an oracle control using correct map values with the same uncertainty handling. That redirected the work toward checking the estimator and its uncertainty model. [The journey](docs/journey.md) keeps that failure alongside the later experiments.
-
-## Start here
-
-```text
-README.md       Project overview
-studies/        Research code grouped by experiment
-docs/           Journey, hardware, calibration, and repository guide
-  assets/       Photos, plots, and animations
-  evidence/     Result tables and fitted parameters
-```
-
-| Read | What it contains |
-| --- | --- |
-| [Latest off-terrace results](docs/clean-site.md) | Four GPS locations, field averages at the highest usable altitude, calibration, and animation |
-| [The experiment journey](docs/journey.md) | The questions, failed approaches, and evidence behind the current direction |
-| [Hardware](docs/hardware.md) | PPM board, terrace measurements, and the aircraft setup |
-| [Calibration](docs/calibration.md) | Fitted parameters, validation, and simulation assumptions |
-| [Repository guide](docs/README.md) | Folder layout, reproduction requirements, and GitHub updates |
-| [Visual sources](docs/assets/README.md) | Captions, animation notes, processing, and hashes |
-
-## Next
-
-Add a prospective test of the frozen Flight 47 calibration with an independent field reference, alongside the paired PPM/drone readings and the terrace survey procedure. Keep the unsuccessful runs alongside the improvements.
-
-The research source is grouped under `studies/`; `docs/` holds the story and selected evidence. Raw logs, survey snapshots, model checkpoints, and bulk generated outputs stay local by default; selected figures and summary tables are under `docs/`.
-
-AI tools have assisted with code, analysis, and documentation. The linked records distinguish physical measurements, simulation assumptions, and exploratory fits.
+| 01 | Record a survey | Fly the same line both ways. Do the readings agree at the same position and height? |
+| 02 | Simulated replay | Give the estimator the starting fix, flight plan and sensor readings. Compare its track with GPS afterwards. |
+| 03 | Extend the route | Fly longer routes at different heights and over different ground. Do we see as much drift and as many false fixes as we did in simulation? |
+| 04 | Fly a bounded area | Use magnetic fixes to correct the course inside a test area. Keep a separate boundary check and a pilot ready to take over. |
+| 05 | Navigate by the map | Use magnetic fixes as the main position reference and the IMU between fixes. Score the whole flight against an independent track. |

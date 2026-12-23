@@ -1,14 +1,14 @@
 # PPM speed study on the GSI magnetic map
 
-27 November 2026 | SIMULATION | Nominal 80 m above ground | Preliminary hardware-feasibility screen
+We simulated both designs at a nominal height of 80 m above ground on 27 November 2026.
 
-Both instruments can support useful position tracking in these simulated conditions. Speed alone did not cause a collapse between 5 and 60 m/s. The toroid at 2 Hz was not automatically better: its higher predicted noise often outweighed the additional readings. This is conditional on successful frequency extraction and speed-aided dead reckoning; it is not a moving-instrument validation.
+Between 5 and 60 m/s, the extra noise we assumed for the 2 Hz toroid often outweighed the benefit of more readings. We assumed the receiver could extract the signal frequency in motion and that the aircraft had a separate speed estimate. We still need to test the receiver in flight.
 
-At 60 m/s, after approximately 10 km, buffer-case PPM-Lite had 36 m median error and 58 m 95th-percentile error. The 1 Hz toroid had 39 m and 68 m; the 2 Hz toroid had 46 m and 104 m. These percentiles describe 24 simulated flights per case, not guaranteed error bounds.
+At 60 m/s, after approximately 10 km, buffer-case PPM-Lite had 36 m median error and 58 m 95th-percentile error. The corresponding figures were 39 m and 68 m for the 1 Hz toroid and 46 m and 104 m for the 2 Hz toroid. Each case covered only 24 flights.
 
 ## The limits that matter most
 
-1. The toroid has not been wound. All toroid noise, cycle performance and motion tolerance are model values. PPM-Lite noise is measured in the supplied stationary tests; accepted readings during motion are assumed here.
+1. The toroid has not been wound. All toroid noise, cycle performance and motion tolerance are model values. We used stationary tests for PPM-Lite noise and assumed the receiver would accept readings in motion.
 
 2. Long recording windows can lose coherent amplitude on the strongest route at high speed. The navigation simulator does not invent a failure/dropout law from that diagnostic. Its high-speed results are optimistic wherever the real frequency estimator fails.
 
@@ -16,7 +16,7 @@ At 60 m/s, after approximately 10 km, buffer-case PPM-Lite had 36 m median error
 
 4. Particle counts affect an ambiguous tracking case. Treat small differences between instruments as unresolved. There are only 12 distinct routes, two spatial realizations per route; the routes are a screening sample rather than a map-wide performance guarantee.
 
-5. Platform interference is excluded as requested. Unknown heading dependence, orientation dead zones, frequency-estimator failures, altitude errors and airframe dynamics are not validated by these runs. All runs assume a functioning base-station correction unless explicitly marked otherwise.
+5. We omitted aircraft interference. Unknown heading dependence, orientation dead zones, frequency-estimator failures, altitude errors and airframe dynamics are not validated by these runs. All runs assume a functioning base-station correction unless explicitly marked otherwise.
 
 ## What was run
 
@@ -24,7 +24,7 @@ At 60 m/s, after approximately 10 km, buffer-case PPM-Lite had 36 m median error
 
 ## Instrument assumptions and speed geometry
 
-The 2 kg PPM-Lite head is an estimate, not a weighed measurement. The toroid is the planned PPM-200 toroid head described by the user: budget 220 g total and 55 minutes instrument endurance. Mass, battery endurance and airframe load do not enter the magnetic-error model.
+We estimated the PPM-Lite head at 2 kg. The design targets for PPM-200 were 220 g overall and 55 minutes of operation. Mass, battery endurance and airframe load do not enter the magnetic-error model.
 
 | Case | Period / polarize / record (s) | Expected / buffer RMS (nT) |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ The 2 kg PPM-Lite head is an estimate, not a weighed measurement. The toroid is 
 | Toroid 1 Hz | 1.00 / 0.45 / 0.55 | 1-6 / 10 |
 | Toroid 2 Hz | 0.50 / 0.225 / 0.275 | 3-16 / 25 |
 
-The user authorized choosing timing splits at 0.5 and 2 Hz. The splits scale the supplied 1 Hz ratio and are engineering assumptions, not a measured relaxation-time optimization. The noise table is accepted independently; the timing splits do not prove those noise levels can be achieved. Main expected cases use the upper end of the supplied expected range. A separate 1 Hz / 1 nT case tests its optimistic end. Noise is interpreted as Gaussian standard deviation per accepted reading.
+We scaled the timing split at 1 Hz to set the intervals at 0.5 and 2 Hz. These timings and the assumed noise levels need separate checks on the bench. Main expected cases use the upper end of the supplied expected range. A separate 1 Hz / 1 nT case tests its optimistic end. Noise is interpreted as Gaussian standard deviation per accepted reading.
 
 | Case | Spacing at 15 / 25 / 60 m/s (m) | Travel during record at 60 m/s |
 | --- | --- | --- |
@@ -150,32 +150,28 @@ study.py prepares the inputs and runs tracking, acquisition, motion diagnostics 
 
 Follow-up checks were prompted by observed overconfidence and particle sensitivity: posterior cells 25 and 12.5 m, and particle counts 8,192 and 16,384. They diagnose numerical limits; acceptance thresholds and headline ensemble settings were not retuned. Their same-route results are not an independent validation set.
 
-Run the existing environment: /Users/mehulbandhu/Projects/orca-magnav-drive/.venv/bin/python ppm_speed_study/study.py --stage all. Set OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1. Then run grid_check.py, extra_checks.py and analyze.py. Use the Codex bundled Python for build_report.py because it includes reportlab and pypdf. The additional particle-convergence and route/tuning/provenance exports are saved CSV/JSON diagnostics; their parameter choices and seeds are documented in DECISIONS.md.
+From this directory, use the study environment with `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1`. Run `python study.py --stage all`, followed by `grid_check.py`, `extra_checks.py` and `analyze.py`. The report builder, `build_report.py`, needs ReportLab and pypdf. [Decisions](DECISIONS.md) records the seeds and settings for the particle convergence, route, tuning and provenance checks.
 
 Saved results include tracking.csv (every scored checkpoint), traces.csv (fixed example flights), acquisition.csv (every search checkpoint), posteriors.npz (fixed route posterior maps), motion.csv, sensitivity.csv, grid_sensitivity.csv, particle_convergence.csv, routes.csv, tuning.csv, rotation.csv, paired_comparisons.csv, metadata.json and provenance.json. prepared.npz is a cached map/truth input and is excluded from git. The original survey and previous project were read in place and left unchanged.
 
 ## Sources and attribution
 
-Primary instrument inputs: user-supplied PPM-Lite Rev A and planned toroid PPM-200 capability/noise tables in this chat. Toroid predictions are not independently verified. The 2 kg Lite head estimate supersedes the older 1 kg figure.
+The sensor models use the supplied PPM-Lite Rev A and proposed PPM-200 capability and noise tables. Toroid predictions are not independently verified. The 2 kg Lite head estimate supersedes the older 1 kg figure.
 
-Survey: /Users/mehulbandhu/Downloads/MAGNETIC/GRIDS/GEOTIFF/TAIL_TMI_GE.tiff and /Users/mehulbandhu/Downloads/MAGNETIC/DATABASE/XYZ/README_MAG.txt. Method index: /Users/mehulbandhu/Downloads/Magnetic navigation studies method and file locations.md. Existing model: /Users/mehulbandhu/Projects/orca-magnav-drive/flights/src/fl/, and gsi_results/stratified/subres_level.json. Exact source hashes are in results/provenance.json.
+The GSI inputs were `MAGNETIC/GRIDS/GEOTIFF/TAIL_TMI_GE.tiff` and `MAGNETIC/DATABASE/XYZ/README_MAG.txt`. The local index was `Magnetic navigation studies method and file locations.md`. The model inputs came from `orca-magnav-drive/flights/src/fl/` and `gsi_results/stratified/subres_level.json`. The run recorded their source hashes in `results/provenance.json`.
 
 GEM Systems, "GEM's Proton Precession Magnetometer": https://www.gemsys.ca/all/magnetometers/gems-proton-precession-magnetometer/ . Manufacturer description supporting the polarization-then-frequency-measurement sequence; it does not validate this custom sensor.
 
 M. E. Limes et al., "Frequency-dependent amplitude correction to free-precession scalar magnetometers" (2024): https://arxiv.org/abs/2410.18224 . This concerns atomic free-precession sensors, not this proton head; it supports treating estimator temporal response as a separate issue rather than transferring its quantitative losses to the PPM.
 
-## Graphs
+## Local figures
 
-![01_error_vs_speed](figures/01_error_vs_speed.png)
+[analyze.py](analyze.py) writes these plots beside this report when run with the study data.
 
-![02_tracking_reliability](figures/02_tracking_reliability.png)
-
-![03_posterior_narrowing](figures/03_posterior_narrowing.png)
-
-![04_motion_and_timing](figures/04_motion_and_timing.png)
-
-![05_posterior_maps](figures/05_posterior_maps.png)
-
-![06_rate_noise_tradeoff](figures/06_rate_noise_tradeoff.png)
-
-![07_fid_coherence](figures/07_fid_coherence.png)
+- Position error by speed (`figures/01_error_vs_speed.png`)
+- Tracking reliability (`figures/02_tracking_reliability.png`)
+- Narrowing of the search area (`figures/03_posterior_narrowing.png`)
+- Motion and measurement timing (`figures/04_motion_and_timing.png`)
+- Position probability maps (`figures/05_posterior_maps.png`)
+- Reading rate and sensor noise (`figures/06_rate_noise_tradeoff.png`)
+- Free induction decay coherence (`figures/07_fid_coherence.png`)

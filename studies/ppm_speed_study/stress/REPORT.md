@@ -1,12 +1,10 @@
-# PPM speed study: dropout and realism addendum
+# Missed readings and motion in the PPM speed study
 
-27 November 2026 | SIMULATION on GSI Block-8 at nominal 80 m AGL | 100 stochastic trials per reported case
+We extended the [original speed study](../REPORT.md) on 27 November 2026. Each case used 100 stochastic trials over GSI Block 8 at a nominal height of 80 m. The earlier 24 flights per case gave us little information about the worst errors. The earlier search also knew the exact relative path. Here we tested how often the search could recover when the path was uncertain. The proposed PPM-200 specifications are still predictions.
 
-This addendum addresses the eight requested additions. It supersedes using the original 24-flight p95 values as evidence of reliable tail performance and explicitly labels the earlier shrinking-area experiment as local alignment with exact relative motion. It does not validate either instrument in flight. Toroid PPM-200 specifications and noise remain model predictions.
+The 42,400 runs comprised 33,600 tracking flights, 4,800 stop-and-go missions, 2,400 continuous-motion controls and 1,600 regional searches. We used 100 realisations of spatial error across 12 placements of the same curved route. We retained the first 24 fields from the earlier study and used separate seeds for the rest.
 
-Completed ensembles: 33,600 tracking flights; 4,800 stop-and-go missions plus 2,400 continuous kinematic controls; 1,600 regional acquisition sequences. Every reported case has 100 stochastic trials, drawn from 100 spatial-error realizations on the same 12 route placements. The placements still share one curved path shape. The first 24 spatial fields are reused from the earlier study; new fields have noncolliding seeds.
-
-With sensor-set-2 aiding and 30% lost readings at 60 m/s, median endpoint error is 70 m for Lite and 50 m for the 1 Hz toroid. Acquisition confidence is a separate weakness: the stronger-aiding inside-prior runs declare 13-14 wrong endpoint fixes per 100, depending on instrument. Outside-prior controls also produce accepted fixes. Useful tracking errors therefore do not establish reliable regional acquisition.
+With sensor-set-2 aiding and 30% lost readings at 60 m/s, median endpoint error is 70 m for Lite and 50 m for the 1 Hz toroid. With stronger motion information and a start inside the search area, the estimator still accepted 13–14 wrong endpoint fixes per 100 runs, depending on the instrument. Outside-prior controls also produce accepted fixes. Useful tracking errors therefore do not establish reliable regional acquisition.
 
 The paired Lite-minus-1 Hz median-error difference in that case is 20 m, with a 95% route-bootstrap interval [-3, 34] m. It includes zero: the point estimates do not establish a device winner. This paired interval uses 2,000 route-cluster resamples; full comparisons are in paired_lite_toroid.csv.
 
@@ -50,7 +48,7 @@ A separate sensor-set-2 plus 30% dropout run isolates missing readings under str
 
 ## 3. Rotation error
 
-Use the requested coefficient: delta B = (angular velocity projected onto the field direction) / 15.3 nT, for rates in deg/s. The field is assumed north-pointing with 30 deg inclination; this is a geometry scenario, not an assertion of the inclination throughout India. Roll is about the instantaneous forward axis and yaw about local vertical. Independent 2 s-correlated rate components each have target RMS 5 or 20 deg/s; actual route yaw is also included. The projected term is averaged over the recording interval.
+For each 15.3°/s of angular velocity projected along the field direction we added 1 nT. The field is assumed north-pointing with 30 deg inclination; this is a geometry scenario, not an assertion of the inclination throughout India. Roll is about the instantaneous forward axis and yaw about local vertical. Independent 2 s-correlated rate components each have target RMS 5 or 20 deg/s; actual route yaw is also included. The projected term is averaged over the recording interval.
 
 Before recording-window averaging, the projected stochastic RMS ranges roughly 0.16-0.33 nT for 5 deg/s components and 0.65-1.31 nT for 20 deg/s components, depending on heading. These are additions to the stationary noise specification. No gyro correction is supplied. The rate stresses describe sensor-head angular motion on the prescribed translation, not a dynamically consistent aircraft attitude simulation.
 
@@ -115,7 +113,7 @@ The primary tracking endpoint is the common mission deadline, when continuous fl
 
 ## 7. Real-time cost of stopping
 
-Each time budget is 10000/requested cruise speed seconds. Start at rest, accelerate and brake at no more than 2 m/s2, and dwell for a complete instrument cycle at each stop. Use a triangular speed profile when spacing is too short to reach cruise speed. No free zero-velocity update is given to the estimator. Daily and aiding errors continue on the real clock through dwell.
+Each time budget is 10000/nominal cruise speed seconds. Start at rest, accelerate and brake at no more than 2 m/s2, and dwell for a complete instrument cycle at each stop. Use a triangular speed profile when spacing is too short to reach cruise speed. No free zero-velocity update is given to the estimator. Daily and aiding errors continue on the real clock through dwell.
 
 Two protocols are compared: common 200 m stop spacing, and each instrument's original cruise-speed-times-cycle spacing. The latter can make faster sensors stop so often that they cover less ground; the common-spacing comparison separates that protocol effect. This is a rotorcraft-style kinematic mission, not a claim that a fixed-wing aircraft can stop.
 
@@ -146,7 +144,7 @@ The large combined-case sensitivity means its exact tail and ordering are not nu
 
 ## Reproduction and files
 
-The implementation is stress.py with stress_kernel.py. STRESS_DECISIONS.md fixes inputs and distinguishes requests from assumptions. The original map/truth cache is read in place; stress/fields.npz stores the 100 paired fields. Tracking and acquisition are resumable by completed trial CSV, written atomically. stress_analysis.py builds all tables and figures; build_stress_report.py builds this PDF using the bundled reportlab runtime.
+The implementation is stress.py with stress_kernel.py. The study plan records the inputs and assumptions. The original map/truth cache is read in place; stress/fields.npz stores the 100 paired fields. Tracking and acquisition are resumable by completed trial CSV, written atomically. stress_analysis.py builds all tables and figures; build_stress_report.py builds this PDF using the bundled reportlab runtime.
 
 Commands: run stress.py prepare; then stress.py track --shard k --shards 6 for k=0..5, stress.py acquire --shard k --shards 2 for k=0..1, stress.py drop2 --shards 1, stress.py stops, and stress.py continuous. Use the original orca .venv Python with OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1. Run check_stress.py and stress_convergence.py for diagnostics, then stress_analysis.py and build_stress_report.py. The shard count affects scheduling only; trial seeds and results do not depend on it.
 
@@ -156,22 +154,19 @@ Raw rows: stress/tracking/trial_*.csv, stress/tracking_set2_dropout/trial_*.csv,
 
 Instrument cycle/noise values and requested stress cases come from the user's supplied PPM-Lite Rev A and planned PPM-200 descriptions and review. The Lite head is an estimated 2 kg. Toroid mass is budgeted at 220 g and endurance at 55 minutes; neither is measured or used to infer flight dynamics.
 
-Survey source: ~/Downloads/MAGNETIC/GRIDS/GEOTIFF/TAIL_TMI_GE.tiff, with its survey README. Unresolved-field spectrum and 1.19 calibration: ~/Projects/orca-magnav-drive/flights/src/fl/ and gsi_results/stratified/subres_level.json. The earlier filter already approximated the synthetic spectrum with Matérn covariance; it was not an exact copy of the truth covariance. Sensor-set-2 source: ~/Projects/orca-magnav-drive/present/sensor_model.md, fixed 24 November. The 0.72 law is an intentionally mismatched ground-data stress.
+Survey source: `MAGNETIC/GRIDS/GEOTIFF/TAIL_TMI_GE.tiff`, with its survey README. Unresolved-field spectrum and 1.19 calibration: `orca-magnav-drive/flights/src/fl/` and gsi_results/stratified/subres_level.json. The earlier filter already approximated the synthetic spectrum with Matérn covariance; it was not an exact copy of the truth covariance. Sensor-set-2 source: `orca-magnav-drive/present/sensor_model.md`, fixed 24 November. The 0.72 law is an intentionally mismatched ground-data stress.
 
-Rotation uses the user-requested rounded coefficient 1 nT per 15.3 deg/s projected rate. The proton frequency-to-field relationship underlying that conversion is described by the Swedish Institute of Space Physics: https://www2.irf.se/Observatory/?chosen=pr..&file=protonmagn.html . No site-derived measured failure rate is assigned to this custom head.
+Rotation uses the rounded coefficient 1 nT per 15.3 deg/s projected rate. The proton frequency-to-field relationship underlying that conversion is described by the Swedish Institute of Space Physics: https://www2.irf.se/Observatory/?chosen=pr..&file=protonmagn.html . No site-derived measured failure rate is assigned to this custom head.
 
-![01_dropouts](figures/01_dropouts.png)
+## Local figures
 
-![02_spacing](figures/02_spacing.png)
+[stress_analysis.py](../stress_analysis.py) writes these plots beside this report when run with the study data.
 
-![03_mismatch](figures/03_mismatch.png)
-
-![04_aiding](figures/04_aiding.png)
-
-![05_stop_and_go](figures/05_stop_and_go.png)
-
-![06_regional_acquisition](figures/06_regional_acquisition.png)
-
-![07_tails_and_epochs](figures/07_tails_and_epochs.png)
-
-![08_dropouts_set2](figures/08_dropouts_set2.png)
+- Missed readings (`figures/01_dropouts.png`)
+- Distance between readings (`figures/02_spacing.png`)
+- Magnetic model mismatch (`figures/03_mismatch.png`)
+- Motion estimates (`figures/04_aiding.png`)
+- Stop-and-go flights (`figures/05_stop_and_go.png`)
+- Finding a position across the region (`figures/06_regional_acquisition.png`)
+- Large errors and scoring times (`figures/07_tails_and_epochs.png`)
+- Missed readings with the second sensor model (`figures/08_dropouts_set2.png`)

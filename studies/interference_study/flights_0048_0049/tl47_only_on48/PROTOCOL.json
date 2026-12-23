@@ -1,0 +1,34 @@
+{
+  "source": 47,
+  "target": 48,
+  "no_38_data_or_parameters": true,
+  "source_windows": "Reuse telemetry-only Flight47 eligibility runs, no new field-based selection; 0.6m gate originally passed none, prior exploratory 1.0m screen retained 73.4s.",
+  "candidates": [
+    "raw_TL8",
+    "raw_TL16",
+    "ellipsoid47",
+    "ellipsoid47_TL8",
+    "ellipsoid47_TL16"
+  ],
+  "cv": "Five source47 20s test blocks with 15s guards. Ellipsoid re-fitted inside each fold. Ridge chosen by pooled held-out band RMSE; selected-method score remains internal tuning evidence, not an external accuracy estimate.",
+  "ridge_grid": [
+    0,
+    1e-06,
+    0.0001,
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "processing": "Compute scalar magnitudes and static features at native pairs first. Resample scalar/features to40Hz, lowpass8Hz then20Hz. Derivatives from3Hz smoothed unit vectors. Fit0.1\u20130.9Hz band.",
+  "selection": "Choose ellipsoid+TL only if its source47 CV band RMSE improves >=10% over ellipsoid alone; otherwise retain47-only ellipsoid. Direct raw-TL methods are cross-checks, not selected by Flight48.",
+  "DC_convention": "TL corrections mean zero over47native fitting samples. Direct raw TL offset anchored to the47-only ellipsoid training mean. det(L47)=1, nominal gain convention, no independent absolute field.",
+  "48_windows": "Retain138\u2013140s passing low window and106\u2013108s failed high candidate. Additional second-ascent candidate: amongcompletepowered20m+ windows starting>=140s, choose smallest maximum normalized original telemetry limit ratio. No magnetic selection.",
+  "caveats": [
+    "Source field may vary with sensor position/height; building/terrain gradients may enter coefficients.",
+    "Same vector sensor supplies features and target; approximation limits and common errors remain.",
+    "Offline whole-record filtering has tails despite temporal guards. Full TL uses offline smoothed derivatives.",
+    "No parameter bootstrap or independent absolute reference in this comparison. Native sample SD is not absolute accuracy."
+  ]
+}

@@ -2,15 +2,9 @@
 
 PLAN.json freezes the model, data hashes, masks, training seeds and schedule. METHOD.md explains the finite-bank diagnostic and its limits. All output stays in this folder.
 
-The Torch environment moved during repository cleanup. It is used read only at:
+Use the archived PyTorch environment and survey inputs for this study. The original training runs used Apple MPS. The earlier CPU probe in `cpu_probe/` was a separate test.
 
-```
-/Users/mehulbandhu/Projects/orca-magnav-drive_removed_20261129/visual/.venv/bin/python
-```
-
-The survey grids and spectrum are also loaded read only from the cleanup archive when absent in the active project. No files are restored into that project. On this host the execution sandbox hides the GPU; normal MPS training used approved host execution. Logs explicitly record device=mps. The initial CPU-only probe is separate under cpu_probe/ and is not a training continuation.
-
-Stages:
+Run these stages from this study directory.
 
 ```
 python experiment.py prepare

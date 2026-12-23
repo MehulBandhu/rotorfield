@@ -1,0 +1,19 @@
+{
+  "purpose": "Test a constant run offset; no absolute calibration or asymptote estimate.",
+  "fit": "Median field difference for existing geometry-selected pairs at <=15 m pressure altitude.",
+  "check": "Disjoint existing pairs at >=20 m; 15\u201320 m unused. Fit/check separated by >=5 s on each flight. No field-based pair selection.",
+  "paired_baseline": "Unshifted and shifted differences evaluated on exactly the same check observations.",
+  "exploratory": true,
+  "previous_flights_already_inspected": true,
+  "source_sha256": "095fa52d0fc3be7bedfb2d4ade8d2c1b597e55cc6478f72854580618e2b57747",
+  "peak_window_xy_separation_m": 18.650274849796745,
+  "peak_window_vertical_separation_m": 24.834716536989163,
+  "farthest_run_outward_return_checks": [],
+  "return_check_gate": ">=5 s apart, <=3 m reported XY separation, <=0.5 m pressure-height difference.",
+  "limitations": [
+    "Relative alignment only; cannot identify calibration, temporal variation or GPS/height mismatch.",
+    "Adjacent seconds correlated; counts are not independent repeats; no formal accuracy/confidence interval.",
+    "One high check pair for Flight 48 is weak evidence.",
+    "No modification to original data, calibration parameters or field products."
+  ]
+}

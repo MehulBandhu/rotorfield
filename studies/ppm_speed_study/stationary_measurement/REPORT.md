@@ -1,8 +1,8 @@
 # Stationary-measurement comparison
 
-SIMULATION | GSI Block-8 at nominal 80 m AGL | 27 November 2026
+We simulated the survey at a nominal height of 80 m above GSI Block 8 on 27 November 2026.
 
-This is the requested no-motion-error counterfactual: each reading measures the field at one stationary point. Sensor noise, map mismatch, levelling error, residual daily variation, unknown constant offset and dead-reckoning errors remain. Observation count, cadence, sample locations, noise draws and filter seeds match the moving-window baseline. It is not a noiseless-sensor experiment.
+What changes if the sensor stays still during each measurement? We replaced the average over the moving window with the field at a single point. Sensor noise, map mismatch, levelling error, residual daily variation, unknown constant offset and dead-reckoning errors remain. Observation count, cadence, sample locations, noise draws and filter seeds match the moving-window baseline.
 
 The complete ensemble contains 1,296 new tracking flights and 336 new acquisition/control sequences, paired with the prior runs. The input checks confirm identical times, positions and aiding inputs, and verify that the only reading change is the point field minus its moving-window average.
 
@@ -43,8 +43,10 @@ The start for tracking still has 50 m uncertainty per axis, with the nominal 1% 
 
 Run stationary.py track and stationary.py acquire using the existing orca project Python, with OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1. Then run analyze_stationary.py. Results are isolated in stationary_measurement/; the original saved results and report are unchanged. Pairing assumptions are in ASSUMPTIONS.md. Paired CSV files retain each old and new trial for inspection.
 
-![01_stationary_vs_moving](figures/01_stationary_vs_moving.png)
+## Local figures
 
-![02_paired_changes](figures/02_paired_changes.png)
+[analyze_stationary.py](../analyze_stationary.py) writes these plots beside this report when run with the study data.
 
-![03_narrowing_comparison](figures/03_narrowing_comparison.png)
+- Stationary and moving readings (`figures/01_stationary_vs_moving.png`)
+- Changes on matched flights (`figures/02_paired_changes.png`)
+- Changes in search area (`figures/03_narrowing_comparison.png`)

@@ -1,9 +1,24 @@
-# PPM speed study
+# How often should the PPM take a reading?
 
-The original reports are an exploratory 24-flight-per-case comparison. Their endpoint p95 values are not validated tail-performance bounds. The original shrinking-area plots show local translation alignment with exact relative motion; they must not be presented as global lost-drone recovery.
+[All studies](../README.md) · [Later paired experiments](../../docs/paired-simulations.md)
 
-The expanded study is under `stress/`, with predeclared assumptions in `STRESS_DECISIONS.md`. It uses 100 stochastic trials per reported case, shared continuous-time aiding, dropout and rotation stresses, magnetic model mismatch, the original sensor-set-2 aiding parameters, regional acquisition with an imperfect relative path and outside-prior controls, and stop-and-go missions compared at equal time.
+The [first comparison](REPORT.md) ran 24 flights per case. With that few repeats the 95th percentile can move a long way with one flight. The original search also knew the relative path exactly. Its shrinking search area shows how well we could place a known shape on a map.
 
-Source routes, spectral calibration and hardware assumptions remain conditional. Extra realizations do not create extra route shapes, and simulated dropout probabilities are not measured instrument failure probabilities. The planned toroid remains unbuilt.
+We then ran 42,400 [stress tests and controls](stress/REPORT.md), with 100 repeats per reported case. We held motion information in common, varied rotation and missed readings, and tested acquisition with errors in the path and the starting area. Some searches failed when the true start lay outside the assumed region.
 
-Run scripts and complete metadata are retained alongside their outputs. The completed addendum is `stress/PPM_STRESS_ADDENDUM.pdf`; the browser-readable version is `stress/REPORT.html`. All 42,400 simulations and controls are complete. The paired sensor-comparison intervals overlap zero in the principal stronger-aiding/dropout case; the point estimates do not establish a device winner. Regional acquisition fails some outside-prior controls.
+In the main comparison with stronger motion information and dropouts, the intervals for the paired sensor differences included zero. We couldn’t pick a winner from those runs. The toroid’s performance and the dropout rates were assumptions.
+
+## Study records
+
+| Experiment | Design | Results or instructions |
+| --- | --- | --- |
+| First timing comparison | [Assumptions](DECISIONS.md) · [Audit plan](AUDIT_PLAN.md) | [Report](REPORT.md) |
+| Fixed sensor | [Measurement assumptions](stationary_measurement/ASSUMPTIONS.md) | [Report](stationary_measurement/REPORT.md) |
+| Motion, dropouts and acquisition | [Stress cases](STRESS_DECISIONS.md) | [Report](stress/REPORT.md) |
+| Continuous motion | [Method](realistic_navigation/METHOD.md) | [Run instructions](realistic_navigation/RUN.md) |
+| Flight conditions | [Method](field_operation/METHOD.md) | [Run instructions](field_operation/RUN.md) |
+| Ground velocity | [Method](ground_velocity_study/METHOD.md) | [Run instructions](ground_velocity_study/RUN.md) |
+| Destination sensitivity | [Method](destination_sensitivity/METHOD.md) | [Run instructions](destination_sensitivity/RUN.md) |
+| Project filter | [Comparison](project_filter_bridge/METHOD.md) | Requires the original filter environment |
+
+Extra repeats vary the simulated disturbances on the existing routes. The original survey, spectral calibration, software environments and intermediate outputs remain local.

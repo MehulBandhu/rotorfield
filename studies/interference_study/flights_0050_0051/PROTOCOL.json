@@ -1,0 +1,33 @@
+{
+  "source_date": "2026-12-05",
+  "new_flights": [50, 51],
+  "reference_flights": [48, 49],
+  "user_confirmation": "Hardware unchanged; same house terrace; compare with48/49 confirmed.",
+  "calibration": "Frozen47-only ellipsoid + eight static TL terms. No50/51 fitting, height correction, field alignment or survey alignment. Recompute48/49 with exactly this same calibration. Existing38+47 is a sensitivity comparison only.",
+  "processing": "Native disjoint SET/RESET pairs -> vector calibration -> scalar magnitude/TL -> non-overlapping1s scalar means. Preserve gaps. FC time from previously audited TIMESYNC affine mapping; native GPS snapshots deduplicated.",
+  "height": "Primary inter-flight vertical comparison uses change in standard-atmosphere pressure altitude, zeroed once during unarmed low-current preflight. Projected lidar clearance shown separately, including its35m limit and possible change of surface. Neither is surveyed sensor height.",
+  "profile_observations": "Complete1s powered bins,>=25pairs,>=0.9s span, no>0.1s magnetic gap, pressure>=90%finite, GPS position/speed>=90%finite, reported horizontal accuracy<=3m, GPS speed<=0.5m/s, gyroRMS<=20deg/s, roll/pitchSD<=2.5deg, yawSD<=3deg, currentSD<=0.8A. Climb/descent allowed; these are not quiet hovers.",
+  "profile_location_groups": "Near launch: GPS radius<=5m from each flight's own preflight GPS origin. Additional50 farther slow observations: radius>5m. Keep these groups separate; same roof launch is not exact spatial co-location.",
+  "height_bands_m": [0.5, 2, 5, 10, 15, 20, 25, 30, 35, 40, 50],
+  "horizontal_excursion": "Flight50 powered complete1s bins at pressure altitude0.5–15m and GPS radius>=5m. Display all such observations with altitude. For field-versus-radius detail select the1m pressure-height band containing the most such bins using telemetry only. This is a descriptive route average, not a pure horizontal gradient; no correction for residual height dependence.",
+  "hover_screen_2s": {
+    "minimum_native_pairs": 65,
+    "all_required_telemetry_finite": true,
+    "armed_all": true,
+    "discharge_all_above_a": 12,
+    "range_valid_fraction_min": 0.9,
+    "lidar_height_min_m": 0.5,
+    "gyro_rms_max_deg_s": 20,
+    "roll_pitch_sd_max_deg": 2.5,
+    "yaw_sd_max_deg": 3,
+    "current_sd_max_a": 0.8,
+    "lidar_height_p90_p10_max_m": 0.2,
+    "gps_speed_median_max_m_s": 0.35,
+    "additional_mapping_hacc_max_m": 3,
+    "additional_mapping_fresh_gps_min_fixes": 5
+  },
+  "additional_steady_moving_map_tier": "Declared after telemetry-only inspection revealed few stationary windows; magnetic flatness is never used. Keep identical attitude/current/lidar stability gates, but permit GPS median speed<=3m/s only if the maximum within-window GPS path diameter<=4m and radiusP90<=2.5m. Label as a2s path average, NOT hover or a point truth. Export actual path footprint and height.",
+  "map_representation": "No interpolation or contour surface. Primary51map plots qualified2s GPS observations with height/tier identified. Background track is context only. GPS-antenna positions; unknown exact boom/antenna lever arm remains. Reported hacc is not a certified confidence radius.",
+  "uncertainty": "Native sampleSD describes within-window field variation, including real gradients. Not SEM, absolute accuracy or total confidence. Alternative-calibration difference is sensitivity only. No independent base magnetometer, thermal correction or absolute reference.",
+  "cross_day_matching": "If reported: match profile observations using geometry only (height difference<=0.5m, horizontal<=3m), nearest combined normalized geometry per50bin and each reference flight, before inspecting magnetic difference. GPS uncertainties and environmental variation prevent certified co-location or drift attribution."
+}

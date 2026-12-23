@@ -1,0 +1,30 @@
+{
+  "source_flight": 47,
+  "new_independent_checks": [
+    48,
+    49
+  ],
+  "frozen_model_sha256": "82744c8081c9858b1843447539ae2f412332124de75fe420a937339be5bcc6d7",
+  "calibration": "Flight38 static ellipsoid + eight static residual TL47 terms, applied per native disjoint SET/RESET pair; no new fit or mean alignment.",
+  "averaging": "Non-overlapping1s/5s scalar field bins; original paired bandwidth retained before scalar averaging. Never vector smoothing before field norm.",
+  "hover_screen": {
+    "window_s": 2,
+    "minimum_native_pairs": 65,
+    "minimum_height_m": 0.5,
+    "minimum_range_valid_fraction": 0.9,
+    "armed_required": true,
+    "discharge_min_a": 12,
+    "gyro_rms_deg_s": 20,
+    "roll_sd_deg": 2.5,
+    "pitch_sd_deg": 2.5,
+    "yaw_sd_deg": 3,
+    "current_sd_a": 0.8,
+    "height_p90_p10_m": 0.2,
+    "gps_speed_m_s": 0.35
+  },
+  "selection": "Highest qualifying relaxed window. If none above15m, select the above15m complete window minimizing maximum threshold-normalized telemetry ratio, explicitly screen failed. Magnetic values do not enter selection.",
+  "strict_hover": "Original strict motion/current/height screen AND complete powered telemetry and medianGPSspeed<=0.35m/s.",
+  "height": "Projected lidar clearance to viewed surface, usually terrace. GLOBAL_POSITION_INT relative_alt is a fused flight-controller estimate, not raw barometric altitude; it is shown separately with a preflight zero. No inferred building-height offset.",
+  "uncertainty": "Within-window SD descriptive;160 moving-block source coefficient draws conditional on fixed38 baseline/model/ridge/gauge. Not total error or absolute calibration confidence.",
+  "survey": "Point distances reported explicitly; compare provisional droneF\u2212IGRF14 with survey observed_m\u2212attached_igrf. No survey values used to choose coefficients or windows."
+}

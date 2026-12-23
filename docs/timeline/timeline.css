@@ -1,0 +1,141 @@
+/* Text remains a normal ordered list when scripts or motion are disabled. */
+ol.timeline {
+  --fog:#acb1b7;
+  --dust:#f8f4eb;
+  --rule:#44484b;
+  list-style:none;
+  margin:30px 0 36px;
+  padding:0;
+  position:relative;
+}
+@media(prefers-color-scheme:light) {
+  ol.timeline { --fog:#54585e; --dust:#161a1d; --rule:#c7c9cb; }
+}
+ol.timeline > li {
+  position:relative;
+  display:grid;
+  grid-template-columns:2.6rem minmax(0,1fr);
+  margin:0;
+  padding:0 0 1.75rem;
+  align-content:center;
+}
+ol.timeline span {
+  font:12px/1.7rem ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:var(--fog);
+  letter-spacing:.045em;
+}
+ol.timeline h4 {
+  margin:0 0 8px;
+  line-height:1.17;
+  letter-spacing:-.026em;
+  font-size:clamp(19px,2.45vw,24px);
+  font-weight:460;
+}
+ol.timeline p {
+  font-size:15px;
+  line-height:1.54;
+  margin:0;
+  color:var(--fog);
+  text-wrap:pretty;
+}
+.rf-journey {
+  margin:1.5rem 0 0;
+  display:grid;
+  grid-template-columns:minmax(0,46%) minmax(0,1fr);
+  column-gap:clamp(16px,3.4vw,34px);
+  align-items:start;
+}
+.rf-journey .rf-grains {
+  position:sticky;
+  top:max(54px,calc(50svh - min(22vw,195px)));
+  aspect-ratio:1;
+  max-height:calc(100svh - 68px);
+  width:100%;
+  pointer-events:none;
+  user-select:none;
+}
+.rf-journey canvas {
+  width:100%;
+  height:100%;
+  position:absolute;
+  display:block;
+  inset:0;
+}
+.rf-journey ol.timeline {
+  margin:0;
+  --track:20px;
+  --line-x:2px;
+  --dot:5px;
+}
+.rf-journey ol.timeline > li {
+  min-height:clamp(172px,28svh,248px);
+  padding:1.9rem 0 1.9rem var(--track);
+  grid-template-columns:2.2rem minmax(0,1fr);
+  --strength:0;
+  --phase:0;
+}
+.rf-journey ol.timeline > li::before,.rf-journey ol.timeline > li::after {
+  content:'';
+  display:block;
+  position:absolute;
+  pointer-events:none;
+}
+.rf-journey ol.timeline > li::before {
+  left:var(--line-x);
+  width:1px;
+  top:0;
+  bottom:0;
+  background:linear-gradient(to bottom,var(--dust) calc(var(--phase)*100%),var(--rule) calc(var(--phase)*100%));
+}
+.rf-journey ol.timeline > li:first-child::before {top:50%}
+.rf-journey ol.timeline > li:last-child::before {bottom:50%}
+.rf-journey ol.timeline > li::after {
+  width:var(--dot);
+  height:var(--dot);
+  border-radius:100%;
+  transform:translate(-50%,-50%) scale(calc(1 + .7 * var(--strength)));
+  left:calc(var(--line-x) + .5px);
+  top:50%;
+  box-shadow:0 0 0 3px var(--bg);
+  border:1px solid var(--dust);
+  background:var(--bg);
+}
+.rf-journey ol.timeline > li[data-passed]::after,
+.rf-journey ol.timeline > li[data-current]::after {background:var(--dust)}
+.rf-journey ol.timeline > li[data-current] span {color:var(--dust)}
+.rf-journey ol.timeline h4 {
+  color:color-mix(in srgb,var(--dust) calc(var(--strength)*100%),var(--fog));
+}
+@media(max-width:780px){
+  .rf-journey{grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:18px}
+  .rf-journey ol.timeline > li{grid-template-columns:1.85rem minmax(0,1fr)}
+}
+@media(max-width:630px){
+  .rf-journey {display:block;margin:0}
+  .rf-journey .rf-grains {
+    z-index:1;
+    top:48px;
+    height:clamp(125px,31svh,260px);
+    width:100%;
+    aspect-ratio:auto;
+    background:linear-gradient(var(--bg) 0%,var(--bg) 94%,transparent 100%);
+  }
+  .rf-journey ol.timeline > li{
+    min-height:clamp(184px,29svh,250px);
+    padding-block:1.6rem;
+  }
+  .rf-journey ol.timeline{--track:19px;--line-x:4px}
+  ol.timeline span{line-height:1.5rem}
+}
+@media(prefers-reduced-motion:reduce),(max-height:395px){
+  .rf-journey{display:block}
+  .rf-journey .rf-grains{position:relative;top:auto;height:clamp(185px,34vw,325px);margin:0 auto 1.5rem}
+  .rf-journey ol.timeline > li{min-height:0;padding-block:0 1.5rem;grid-template-columns:2rem minmax(0,1fr)}
+  .rf-journey ol.timeline > li::before,.rf-journey ol.timeline > li::after{display:none}
+  .rf-journey ol.timeline h4{color:var(--dust)}
+}
+@media print{
+  .rf-journey{display:block}
+  .rf-journey .rf-grains{display:none}
+  .rf-journey ol.timeline > li{min-height:0;break-inside:avoid;padding-block:.7rem}
+}

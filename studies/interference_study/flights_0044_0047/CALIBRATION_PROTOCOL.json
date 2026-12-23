@@ -1,0 +1,18 @@
+{
+  "source_flight":47,
+  "heldout_test_flights":[44,45],
+  "hardware":"User confirmed3December2026: everything unchanged from41–43. Flight47props-on withmanoeuvres.",
+  "scope":"Process44,45,47;46 inventoryonly. Original logs preserved. New fits use47alone. Target fields never used for model/penalty selection.",
+  "telemetry_scan":{"window_s":30,"step_s":5,"minimum_pairs":1000,"minimum_valid_coverage":0.95,"height_median_min_m":2,"height_p10_min_m":1.5,"median_gps_speed_max_m_s":0.5,"reported_gps_radial_max_m":3,"reported_gps_hacc_median_max_m":3,"minimum_discharge_a":12,"armed_required":true},
+  "strict_height_p90_p10_max_m":0.6,
+  "exploratory_height_p90_p10_max_m":1.0,
+  "relaxation_disclosure":"Strict screen returnedzero. The1.0m exploratory alternative was chosen after inspecting telemetry only,before fitting any47coefficients or evaluating their44/45transfer. It does not establish a constant external field.",
+  "fit_sample_height_gate":"Inside unionofeligiblewindows,retain projectedheight>=2m andno fartherthan0.6m fromthe originalwindowmedianheight foratleastone qualifyingwindow. This excludes sparseclimb/descent tails. Samegates applied toall47candidates.",
+  "processing":{"grid_hz":40,"pre_lowpass_hz":8,"analysis_hz":20,"calibration_band_hz":[0.1,0.9],"derivative_smoothing_hz":3},
+  "models":["sphere47","ellipsoid47","raw_TL_static47","raw_TL_full47","residual_current47","residual_TL_static47","residual_TL_full47","residual_TL_full_current47"],
+  "comparison_baselines":["frozen_Flight38_ellipsoid","frozen_Flight41_42_residual_candidate"],
+  "cross_validation":{"source_only":true,"test_block_s":20,"guard_s":15,"minimum_fit_s":20,"minimum_test_s":5,"minimum_folds":2,"ridge_grid":[0,0.000001,0.0001,0.01,0.1,1,10,100]},
+  "candidate_selection":"No automaticdeployment. Residualcandidate must reduce source-onlyblockedCVbandRMSEby>=10% versus frozen38baseline. Staticcandidates require finite/fullrankfits,transformsingularvalues0.5to2,andheldout47block performance; rawTL usestraining-onlyDCgauge.",
+  "uncertainty":"Movingblockcoefficientrefits at6sand12s forselectedresidual47candidate,conditionalonfixedstatic38/model/ridge. Static47leave-block sensitivity. Noabsoluteaccuracyclaim.",
+  "interpretation":"Testscatter andbandpower are transfer diagnostics,not referenceerrors. Height/GPSstability is notproof ofuniformfield; metreGPS,temperatureandcurrent/attitudeconfoundingremain."
+}

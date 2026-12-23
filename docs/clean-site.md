@@ -1,73 +1,79 @@
 # Off-terrace flights and calibration
 
-3 December 2026. Flights 44–47 were recorded away from the terrace. Flight 47 supplies the new calibration data; Flights 44 and 45 are excluded from its fit and parameter selection.
+We took the F450 to four sites away from the terrace. We wanted to know whether a correction fitted during one set of turns would still work on other flights. The recording numbers below match the original files. The [site notes](evidence/flight-site-context.json) are dated 3 December 2026.
 
 ## What improved
 
-The selected candidate adds eight static residual TL terms after the frozen Flight 38 ellipsoid calibration. Model and regularization selection use Flight 47 alone. The candidate uses ridge 0.0001; source-only validation-band RMSE changes from 109.7 to 18.0 nT. The complete [candidate comparison](evidence/flight47-training-cv.csv) retains the less successful models.
+We kept the [ground calibration](calibration.md#static-calibration-from-flight-38) fixed. On Flight 47 we fitted eight Tolles–Lawson terms to the remaining changes in field strength as the aircraft turned. We then applied the same correction to two earlier flights without adjusting their means or refitting any coefficients.
 
-| Evaluation flight | Baseline SD | Flight 38 + residual TL 47 SD | Evaluated duration |
-| --- | --- | --- | --- |
-| 44 | 52.8 nT | 16.2 nT | 19.65 s |
-| 45 | 14.5 nT | 13.0 nT | 55.05 s |
+| Site and recording | Time in the comparison | Ground calibration only | Ground calibration and TL |
+| --- | ---: | ---: | ---: |
+| A · 44 | 19.65 s | 52.8 nT | 16.2 nT |
+| B · 45 | 55.05 s | 14.5 nT | 13.0 nT |
 
-These are powered samples with projected lidar clearance at least 10 m, processed at 20 Hz after the same 8 Hz vector low-pass filter. No evaluation-flight refit or mean alignment is applied.
+These are standard deviations within each pass. They fell considerably at A and slightly at B. We had already seen both recordings, and we had no independent field reference to check the absolute error.
 
-The [full transfer table](evidence/flight47-transfer-metrics.csv) retains the source flight, all candidates, and the other height masks. These are observed within-flight standard deviations, not errors against a known field. The recordings had already been examined, so the comparison is retrospective rather than prospectively blind.
+We used the same powered samples at least 10 m above ground for each comparison. We interpolated the vectors to 40 Hz, applied an 8 Hz low-pass filter forwards and backwards, then sampled at 20 Hz. This was an offline calculation.
+
+The [unfiltered comparison](vector-sensor.md#reading-the-plots) uses the original sensor pairs over these same intervals. It gives 25.4 and 21.9 nT after both corrections. Filtering removes some of the rapid variation, which explains the lower values in the table above.
+
+[Filtered readings](evidence/flight-tl-traces.csv) · [Two-pass summary](evidence/flight47-heldout-metrics.csv) · [All models and height selections](evidence/flight47-transfer-metrics.csv)
 
 ## Four locations with GPS
 
-![Two-kilometre square GPS map with one marker per flight site and red-blue estimated field](assets/flight44-47-site-map.png)
+![Four sites on a two-kilometre square map. The diamond marks the moving sample.](assets/flight44-47-site-map.png)
 
-The map covers **2 × 2 km**, with one GPS marker per flight site. Each marker uses the median coordinates of the two-second interval shown below. GPS positions are projected to UTM 43N and shown north-up. Flight 47 supplied the calibration; Flight 46 is included as a diagnostic, with unchanged hardware assumed in its original analysis.
+For each flight we picked the highest two-second window that passed the motion and height checks. We used telemetry to choose the window before looking at its magnetic readings. At D no window passed. We included the highest candidate to show what we recorded while moving.
 
-Red means higher field and blue means lower field, using one absolute nT scale. The full-square background uses inverse-distance weighting of all four site averages. The dashed outline joins the supporting sites; outside it the colour fill is extrapolated. Four readings at different heights and times do not establish a regional ground-field survey. GPS positions have metre-class uncertainty.
+| Site | Recording | Time in log | Median clearance | Mean field after both corrections |
+| --- | ---: | ---: | ---: | ---: |
+| A | 44 | 160–162 s | 12.9 m | 42,061.8 nT |
+| B | 45 | 84–86 s | 16.2 m | 41,994.4 nT |
+| C | 47 | 174–176 s | 11.1 m | 41,859.1 nT |
+| D | 46 | 80–82 s | 5.3 m | 42,085.6 nT |
 
-The site labels give the **average field at the highest usable altitude**, defined for Flights 44, 45, and 47 as the highest two-second window passing the existing relaxed motion screen. Flight 46 has no passing window, so its highest screened candidate is included as a moving-interval measurement and marked with a diamond. Selection uses height and telemetry, without choosing a magnetic maximum or a low-scatter field interval.
+A, B and C each contributed 81 pairs. D contributed 91. At D, GPS speed was 0.99 m/s against our 0.35 m/s limit. The sample at C comes from the flight we used to fit the correction.
 
-| Flight | Window | Median clearance | Average corrected field |
-| --- | --- | --- | --- |
-| 44 | 160–162 s | 12.9 m | 42,061.8 nT |
-| 45 | 84–86 s | 16.2 m | 41,994.4 nT |
-| 46 | 80–82 s · moving interval | 5.3 m | 42,085.6 nT |
-| 47 | 174–176 s | 11.1 m | 41,859.1 nT |
+The map covers 2 × 2 km, north up in UTM zone 43N. We used the median GPS coordinates of each window. The diamond marks D in this figure. The [overview figure](field-evidence.md#four-flight-sites) uses an open circle for the same point.
 
-Each qualifying average contains 81 native sample pairs; Flight 46's moving interval contains 91. The screen is the exploratory relaxed screen, rather than the original strict quiet-hover criterion. It checks motion, height stability, powered state, range validity, and sample count. Clearance is measured relative to the surface below the aircraft.
+Red shows higher readings and blue lower ones. Each site’s weight falls with the square of its distance from a point on the map. Outside the dashed outline, the colours are extrapolations. Only the four markers represent measurements, taken at different times and heights.
+
+[Selection criteria](evidence/flight44-47-gps-method.json) · [Site table](evidence/flight44-47-sites.csv) · [Comparison with land stations](vector-sensor.md#comparing-with-the-land-survey)
 
 ## Raw and calibrated readings at altitude
 
-![Four flight groups showing raw and corrected time series with distributions on the right](assets/flight44-47-high-altitude.png)
+![Four two-second samples, each with raw and calibrated readings and the corresponding distributions](assets/flight44-47-high-altitude.png)
 
-Each group shows the same native sample pairs before calibration and after the frozen Flight 38 static calibration plus the Flight 47 residual TL correction. The upper orange trace is the uncalibrated vector norm; the lower blue trace includes both calibration steps. This comparison therefore includes the effect of static calibration as well as TL. The separate transfer table above isolates the added TL correction against the static baseline.
+Orange shows the magnitude of the raw vector. Blue shows the same samples after ground calibration and the in-flight correction. The difference includes both steps. The [first table](#what-improved) isolates the contribution from TL.
 
-The matching distributions use ten bins each. Every selected sample is retained, without smoothing, detrending, or mean alignment. Each row has a separate absolute-field axis, so compare the printed means and SDs alongside the shapes. The distributions describe these short, temporally correlated recordings; they are not accuracy bounds.
+We kept all [334 sensor pairs](evidence/flight44-47-high-altitude-samples.csv) without smoothing, removing trends or aligning the means. Each row has its own field axis. The ten-bin histograms show the spread within these short intervals. Consecutive measurements can be correlated.
 
-Flight 46 has no qualifying stable interval. Its fourth group shows the highest candidate, 80–82 s at about 5.3 m. GPS speed was 0.99 m/s against a 0.35 m/s limit. This average is included in the overview map with its moving-interval label; it carries different measurement conditions from the three passing windows.
-
-The [site and window summaries](evidence/flight44-47-sites.csv), [334 plotted native samples](evidence/flight44-47-high-altitude-samples.csv), and [method and source hashes](evidence/flight44-47-gps-method.json) are included. [build_gps_maps.py](../studies/investor_visuals/build_gps_maps.py) rebuilds both figures from those published tables.
+[Rebuild both figures from the published tables](../studies/investor_visuals/build_gps_maps.py)
 
 ## Field and height together
 
-![Flight 45 scalar field averages and lidar clearance](assets/flight45-field-height.png)
+![Site B with one-second and five-second field averages above the lidar clearance trace](assets/flight45-field-height.png)
 
-The correction is applied to each native sample pair before forming non-overlapping scalar means. Blue is the 1 s mean with within-bin sample SD; black is the 5 s mean. Height is shown separately, with gaps preserved. No field-versus-height correction or per-flight offset is fitted.
-
-The [1 s table](evidence/flight45-scalar-1s.csv) and [5 s table](evidence/flight45-scalar-5s.csv) retain the bin counts and completeness flags. Their native-scalar processing is different from the vector-filtered transfer comparison above, so the scatter values should not be interchanged.
+At B we corrected each sensor pair before averaging field strength in non-overlapping intervals. Blue shows [one-second means](evidence/flight45-scalar-1s.csv) with one standard deviation within each second. Black shows [five-second means](evidence/flight45-scalar-5s.csv). The lower panel shows the measured clearance, including gaps. We made no adjustment for height.
 
 ## Calibration animation
 
-[![TL parameter-fit animation](assets/tl-calibration-preview.gif)](assets/tl-calibration.mp4)
+[![A slice of the fitting cost alongside repeated fits to resampled data](assets/tl-calibration-preview.gif)](assets/tl-calibration.mp4)
 
-The [12-second 4K video](assets/tl-calibration.mp4) shows a two-dimensional slice through the eight-parameter fitting objective. Height on that surface is fitting cost. Gold paths are gradient-descent replays computed for illustration; the actual calibration used ridge regression.
+The left panel shows how the fitting cost changes along two directions in the eight-dimensional parameter space. The gold paths illustrate how gradient descent would approach the minimum. We used ridge regression for the actual fit.
 
-The right panel projects 160 existing block-bootstrap refits into the same two directions. It shows coefficient sensitivity with the static baseline, model, ridge, and reference held fixed. The contours are a visual density summary, not a Bayesian posterior or a total-error confidence region. [Animation method](evidence/flight47-animation-method.json).
+On the right, each point represents a fresh fit after resampling blocks of the calibration flight. We used 80 refits with six-second blocks and 80 with twelve-second blocks. All eight coefficients could change. We kept the ground calibration, model, penalty and reference fixed. The contours show where these refits cluster. They leave out uncertainty in the fixed inputs.
+
+[Full 4K animation](assets/tl-calibration.mp4) · [Fitting and resampling details](evidence/flight47-animation-method.json)
 
 ## Site and calibration limits
 
-The new location is off the terrace; it has not been independently certified magnetically clean. Flight 38, which supplies the fixed static baseline, was recorded with props off at roughly 2 m clearance above the terrace of a four-floor building. That clearance is not height above the surrounding street. The building's field and the uniformity of the calibration region were not surveyed.
+We moved away from the terrace to reduce local interference. We did not independently measure how uniform the field was at either location.
 
-No Flight 47 training window passes the original 0.6 m height-stability gate. The fit uses the disclosed exploratory 1.0 m alternative, with 73.4 s of retained training data. The [protocol](evidence/flight47-calibration-protocol.json) preserves that decision. Bootstrap ranges do not include all baseline, environmental, or gain uncertainty.
+No training window on Flight 47 met our original 0.6 m limit on the difference between the 90th and 10th percentiles of height. After checking telemetry, we tried a 1.0 m limit. That left 73.4 s of data. We made this change before fitting the model or testing it on A and B.
 
-Flights 48 and 49 returned to the terrace. Neither has a strict quiet-hover window; Flight 49 has a relaxed high window and Flight 48's high candidate fails yaw and speed gates. They are separate follow-up recordings, not additional clean-site validation.
+We used Flight 47 alone to select the terms and the ridge penalty of 0.0001. On held-out portions of that flight, the root mean squared error in the 0.1–0.9 Hz band fell from 109.7 to 18.0 nT. This measures how well the correction fitted changes within that band. The table at the top answers a separate question about transfer to other flights.
 
-The [saved calibration package](evidence/flight47-calibration-package.json), [site clarification](evidence/flight-site-context.json), and source paths in the [evidence manifest](evidence/provenance.json) keep these distinctions with the results. The underlying working files and raw recordings remain local.
+When we returned to the terrace for Flights 48 and 49, neither flight passed the original quiet-hover checks. Flight 49 had a high interval under the relaxed criteria. Flight 48’s highest candidate failed the yaw and speed checks. We kept both out of the off-terrace comparison.
+
+[Protocol](evidence/flight47-calibration-protocol.json) · [Model comparisons](evidence/flight47-training-cv.csv) · [Fitted coefficients](evidence/flight47-calibration-package.json) · [Source records](evidence/provenance.json)

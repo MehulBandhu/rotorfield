@@ -1,0 +1,2 @@
+markdown-it-py==4.0.0
+Pillow>=11.3,<14

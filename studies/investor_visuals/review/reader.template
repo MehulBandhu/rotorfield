@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RotorField · GitHub draft</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--fg:#e6edf3;--ln:#30363d;--dim:#9198a1;--a:#58a6ff;--back:#161b22;--hl:#78e0d6}
+:root.light{color-scheme:light;--bg:#fff;--fg:#1f2328;--ln:#d1d9e0;--dim:#58616c;--a:#0969da;--back:#f6f8fa;--hl:#116d65}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main,nav{max-width:964px;margin:auto;padding:0 32px}
+header{position:sticky;z-index:1;top:0;border-bottom:1px solid var(--ln);background:var(--bg)}
+nav{display:flex;align-items:center;gap:19px;height:57px}
+nav a,button{font-size:14px;font-weight:500;color:var(--dim);cursor:pointer}
+nav a{padding:17px 0 15px;border-bottom:2px solid transparent}
+nav a.current{border-bottom-color:var(--hl);color:var(--fg)}
+button{border:1px solid var(--ln);border-radius:7px;padding:5px 12px;background:var(--back);color:var(--fg)}
+#motion{margin-left:auto}
+main{padding-top:30px;padding-bottom:85px}
+main article{scroll-margin-top:92px}
+h1,h2,h3{font-weight:600;line-height:1.25;margin:28px 0 16px;scroll-margin-top:76px}
+h1,h2{border-bottom:1px solid var(--ln);padding-bottom:.3em}
+h1{font-size:2em;margin-top:0}
+h2{font-size:1.5em}h3{font-size:1.23em}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+p,ul,table{margin:0 0 16px}li+li{margin-top:6px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--ln);padding:6px 13px;text-align:left}
+td[style*="right"],th[style*="right"]{text-align:right}
+tr:nth-child(even){background:var(--back)}
+img{max-width:100%;height:auto;vertical-align:middle;background:#070d21;cursor:zoom-in}
+p[align="center"]{display:flex;align-items:center;gap:1.25%;justify-content:center}
+picture{display:block;margin-bottom:16px}
+p>picture{margin:0}
+details{margin:0 0 16px}
+summary{cursor:pointer;font-weight:600;color:var(--a);padding:3px 0}
+details[open] summary{margin-bottom:12px}
+pre{padding:16px;background:var(--back);overflow:auto;border-radius:6px;line-height:1.4}
+pre code{font:14px ui-monospace,SFMono-Regular,Consolas,monospace}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+#overview table{min-width:min(550px,100%)}
+#overview table td:first-child{font-weight:500}
+#overview h2{margin-top:32px}
+#overview p:has(>a:first-child:last-child){font-size:inherit}
+@media(max-width:680px){#overview table{font-size:12px}#overview td,#overview th{padding:6px 4px}#overview td[style*="right"]{white-space:nowrap}pre code{font-size:12px}}
+small{color:var(--dim)}
+dialog{border:0;max-width:98vw;max-height:98vh;padding:0;background:transparent;overflow:auto}
+dialog img{max-height:95vh;object-fit:contain;cursor:zoom-out}
+@media(max-width:760px){
+ dialog.wide{width:98vw;background:#0a1024;overscroll-behavior:contain}
+ dialog.wide img{display:block;width:900px;max-width:none;max-height:none}
+}
+dialog::backdrop{background:#070b12ef}
+textarea{font:inherit;display:block;width:100%;padding:8px;margin-top:4px;border:1px solid var(--ln);resize:vertical;background:var(--bg);color:var(--fg);border-radius:5px}
+label{display:block;margin:12px 0}
+.reviewrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:18px 0;align-items:center;border-bottom:1px solid var(--ln)}
+.reviewrow img{max-height:360px;margin:auto;display:block}
+.reviewrow strong{color:var(--hl)}
+.reviewrow small{overflow-wrap:anywhere}
+.actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:20px 0}
+@media(max-width:680px){body{font-size:15px}main,nav{padding-left:16px;padding-right:16px}nav{height:50px;gap:11px}nav a,button{font-size:12px}button{padding:5px 7px}nav a{padding:16px 0 14px}main{padding-top:21px}h2{font-size:1.35em}table{font-size:13px}td,th{padding:6px}ul{padding-left:20px}.reviewrow{display:block}.reviewrow img{margin-bottom:12px}}
+@media(max-width:365px){table{font-size:12px}td,th{padding:5px 3px}nav{gap:8px}button{padding:5px}}
+</style></head>
+<body>
+<header><nav aria-label="Local review">
+<a href="#overview">README</a><a href="#methods">Methods</a><a href="#captions">Captions</a>
+<button id="motion">Stills</button><button id="theme">Light</button>
+</nav></header>
+<main>
+<article id="overview">@@INDEX@@</article>
+<article id="methods" hidden>@@METHODS@@</article>
+<article id="captions" hidden>
+<h1>Captions</h1>
+<p>Write the wording for each figure and its accessible description. Approve each pair individually. Changes clear approval for that figure.</p>
+<p><small>This page keeps edits in memory. Download your review before closing or refreshing it. Nothing gets published.</small></p>
+<div class="actions"><button class="export">Download review</button><span class="count"></span></div>
+<div id="proofs"></div>
+<div class="actions"><button class="export">Download review</button><span class="count"></span></div>
+</article></main>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+const assets=@@ASSETS@@
+const q=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+let still=matchMedia('(prefers-reduced-motion: reduce)').matches
+const zoom=q('#zoom')
+const forms=assets.map(a=>{
+ const row=document.createElement('div')
+ row.className='reviewrow'
+ row.innerHTML='<img alt="" data-proof="'+a.id+'"><div><strong>'+a.id+'</strong> &nbsp; <small>'+a.main.name+'</small><label>Caption<textarea rows="2"></textarea></label><label>Alt text<textarea rows="2"></textarea></label><label><input type="checkbox" disabled> Approve this wording and figure</label></div>'
+ q('#proofs').append(row)
+ const [cap,alt]=row.querySelectorAll('textarea'), ok=row.querySelector('input')
+ const input=()=>{ok.checked=false;ok.disabled=!cap.value.trim()||!alt.value.trim();counts()}
+ cap.oninput=alt.oninput=input
+ ok.onchange=counts
+ return ()=>({id:a.id,files:[a.main,a.still].filter(Boolean).map(x=>({name:x.name,sha256:x.sha256})),caption:cap.value,alt:alt.value,approved:ok.checked})
+})
+function counts(){
+ const total=forms.filter(f=>f().approved).length
+ all('.count').forEach(el=>el.textContent=total+' of '+forms.length+' approved')
+}
+function display(){
+ for(const a of assets){
+  const url=(still&&a.still?a.still:a.main).src
+  all('img[data-proof="'+a.id+'"]').forEach(im=>{if(im.getAttribute('src')!==url)im.src=url})
+ }
+ q('#motion').textContent=still?'Animate':'Stills'
+}
+function move(){
+ const hash=location.hash.slice(1)
+ const target=document.getElementById(hash)||document.getElementsByName(hash)[0]||q('#overview')
+ const section=target.closest('article')||q('#overview')
+ all('main article').forEach(s=>s.hidden=s!==section)
+ all('nav a').forEach(el=>el.classList.toggle('current',el.hash==='#'+section.id))
+ if(target===section)window.scrollTo(0,0)
+ else target.scrollIntoView()
+}
+q('#theme').onclick=()=>q('#theme').textContent=document.documentElement.classList.toggle('light')?'Dark':'Light'
+q('#motion').onclick=()=>{still=!still;display()}
+function enlarge(src,wide){
+ zoom.classList.toggle('wide',wide)
+ q('#zoom img').src=src
+ zoom.showModal()
+ zoom.scrollTo(0,0)
+}
+all('img[data-proof]').forEach(im=>{
+ im.onclick=()=>enlarge(im.src,im.naturalWidth/im.naturalHeight>1.85)
+ im.tabIndex=0
+ im.setAttribute('role','button')
+ im.setAttribute('aria-label','Enlarge '+assets.find(a=>a.id===im.dataset.proof).main.name)
+ im.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();im.click()}}
+})
+zoom.onclick=()=>zoom.close()
+all('a').forEach(a=>{
+ if(a.getAttribute('href')?.match(/^docs\/evidence\/.*\.(csv|json)$/))a.setAttribute('download','')
+ const asset=assets.find(x=>x.still&&a.getAttribute('href')==='docs/assets/'+x.still.name)
+ if(asset)a.onclick=e=>{e.preventDefault();enlarge(asset.still.src,true)}
+})
+all('.export').forEach(el=>el.onclick=()=>{
+ const review=forms.map(f=>f())
+ const file=new Blob([JSON.stringify(review,null,2)],{type:'application/json'})
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(file);a.download='RotorField-captions.json';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+})
+addEventListener('hashchange',move)
+counts();display();move()
+</script></body></html>

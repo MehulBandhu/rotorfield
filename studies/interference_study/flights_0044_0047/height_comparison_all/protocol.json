@@ -1,0 +1,44 @@
+{
+  "flights": [
+    44,
+    45,
+    46,
+    47
+  ],
+  "calibration": "Frozen Flight38 ellipsoid + static residual TL47; native paired scalar values.",
+  "frozen_models_sha256": "82744c8081c9858b1843447539ae2f412332124de75fe420a937339be5bcc6d7",
+  "height_bands_m": [
+    0.5,
+    3,
+    6,
+    9,
+    12,
+    14,
+    17
+  ],
+  "hover_limits": {
+    "window_s": 2,
+    "min_native_pairs": 65,
+    "min_median_height_m": 0.5,
+    "min_range_valid_fraction": 0.9,
+    "armed": true,
+    "min_discharge_a": 12,
+    "gyro_rms_deg_s": 20,
+    "roll_sd_deg": 2.5,
+    "pitch_sd_deg": 2.5,
+    "yaw_sd_deg": 3,
+    "current_sd_a": 0.8,
+    "height_p90_p10_m": 0.2,
+    "gps_speed_m_s": 0.35
+  },
+  "borderline": "Fails at least one relaxed limit, with every numeric threshold ratio <=1.10; not qualifying.",
+  "averaging": "Complete non-overlapping 1s scalar means (>=25 samples, >=0.9s sample span, no gap>0.1s); height requires >=80% valid coverage.",
+  "branches": "Before/after global maximum of 1s median height, exactly as previous Flight45 analysis. Not literal ascent/descent: includes plateaus and repeated climbs, especially Flight47.",
+  "lines": "Descriptive means in fixed height bands. Sparse or transit observations do not establish quiet-hover fields or a vertical gradient.",
+  "notes": [
+    "All four figures share 0\u201317m height axis; vertical axes differ and retain actual nT values.",
+    "No field alignment, calibration refit, height correction or magnetic-flatness selection.",
+    "Field-height association may include horizontal displacement, time, current, attitude, temperature and calibration errors.",
+    "47 is a calibration-source flight. Same hardware assumed for46; user explicitly confirmed44,45,47."
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Selected unchanged survey figures, media, tables, and parameters, plus derived site-map and altitude-comparison figures. Paths are relative to the repository root.",
+  "description": "Hashes for selected survey figures, media, tables and parameters. The attachment records identify the metadata-only change to the instrument photograph. Paths are relative to the repository root.",
   "files": [
     {
       "file": "docs/assets/flight43-measurements.png",
@@ -207,7 +207,9 @@
     {
       "file": "docs/assets/ppm-complete.jpg",
       "original_filename": "IMG_4517.jpeg",
-      "sha256": "919575a94a9d0ecdc9a0c33ce0fc0f6011ba8777e0eac8abfa64010f8b588a56"
+      "source_sha256": "919575a94a9d0ecdc9a0c33ce0fc0f6011ba8777e0eac8abfa64010f8b588a56",
+      "metadata": "Only EXIF orientation retained in this copy. Image pixels unchanged.",
+      "sha256": "e85c7f6844ef233da84aa837b1e49624b6a18fd6e3838139ff10b447f5d45db4"
     },
     {
       "file": "docs/assets/how-it-works.mp4",

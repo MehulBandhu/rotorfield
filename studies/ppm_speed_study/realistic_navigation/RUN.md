@@ -1,27 +1,29 @@
 # Reproduce the revised study
 
+Set `ORCA_WORKTREE` to the local Orca research checkout.
+
 Outputs are under this directory. The original study and visual audit are preserved.
 
 ## Environment
 
-The current workspace uses `/Users/mehulbandhu/Projects/orca-magnav-drive/.venv/bin/python` for NumPy, SciPy, Numba, rasterio, pandas, Matplotlib and PIL. Report creation uses ReportLab and pypdf in the bundled runtime. FFmpeg creates the 1080p presentation video. Use one BLAS thread per worker.
+The original study used `$ORCA_WORKTREE/.venv/bin/python` for NumPy, SciPy, Numba, rasterio, pandas, Matplotlib and PIL. Report creation uses ReportLab and pypdf in the bundled runtime. FFmpeg creates the 1080p presentation video. Use one BLAS thread per worker.
 
-Run from `/Users/mehulbandhu/Documents/ChatGPT/magnav`:
+Run from the repository root with the study environment active.
 
-1. `python ppm_speed_study/check_continuous.py`
-2. `python ppm_speed_study/continuous_study.py prepare`
-3. `python ppm_speed_study/continuous_study.py paired`
-4. `python ppm_speed_study/continuous_study.py track --shard 0 --shards 4` and repeat for shards 1, 2, 3.
-5. `python ppm_speed_study/continuous_study.py regional --shard 0 --shards 4` and repeat for shards 1, 2, 3.
-6. `python ppm_speed_study/ppm_waveform.py`
-7. `python ppm_speed_study/continuous_extras.py controls`
-8. `python ppm_speed_study/continuous_extras.py altitude`
-9. `python ppm_speed_study/continuous_extras.py waveform`
-10. `python ppm_speed_study/analyze_continuous.py`
-11. `python ppm_speed_study/continuous_animation.py`
-12. `python ppm_speed_study/verify_continuous.py`
-13. `python ppm_speed_study/build_continuous_report.py` using the ReportLab/pypdf environment.
-14. `python ppm_speed_study/package_continuous.py`
+1. `python studies/ppm_speed_study/check_continuous.py`
+2. `python studies/ppm_speed_study/continuous_study.py prepare`
+3. `python studies/ppm_speed_study/continuous_study.py paired`
+4. `python studies/ppm_speed_study/continuous_study.py track --shard 0 --shards 4` and repeat for shards 1, 2, 3.
+5. `python studies/ppm_speed_study/continuous_study.py regional --shard 0 --shards 4` and repeat for shards 1, 2, 3.
+6. `python studies/ppm_speed_study/ppm_waveform.py`
+7. `python studies/ppm_speed_study/continuous_extras.py controls`
+8. `python studies/ppm_speed_study/continuous_extras.py altitude`
+9. `python studies/ppm_speed_study/continuous_extras.py waveform`
+10. `python studies/ppm_speed_study/analyze_continuous.py`
+11. `python studies/ppm_speed_study/continuous_animation.py`
+12. `python studies/ppm_speed_study/verify_continuous.py`
+13. `python studies/ppm_speed_study/build_continuous_report.py` using the ReportLab/pypdf environment.
+14. `python studies/ppm_speed_study/package_continuous.py`
 
 Existing run files resume by route. Delete or archive affected output directories before changing frozen parameters; never mix model versions. The final causal rerun excludes the quarantined timing-development outputs. A separate early all-buffer-as-signal-noise model is also excluded; it is not the final noise decomposition.
 
@@ -29,7 +31,7 @@ Full regeneration depends on the original GSI raster, prepared map, original str
 
 ## Recorded-data replay
 
-`python ppm_speed_study/replay_navigation_log.py magnetic.csv aiding.csv prior.json new_output.csv --case 0 --particles 65536 --truth truth.csv`
+`python studies/ppm_speed_study/replay_navigation_log.py magnetic.csv aiding.csv prior.json new_output.csv --case 0 --particles 65536 --truth truth.csv`
 
 `--truth` is optional and enters only the scorer after navigation. Use a new output path. Case 0 = Lite; 1 = toroid 0.5 Hz; 2 = toroid 1 Hz; 3 = toroid 2 Hz.
 

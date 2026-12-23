@@ -1,0 +1,49 @@
+:root{color-scheme:dark;--bg:#0d1117;--text:#f0f6fc;--muted:#9198a1;--line:#3d444d;--border:#3d444db3;--code:#151b23;--link:#4493f8;--accent:#f78166}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:white;--text:#1f2328;--muted:#59636e;--line:#d1d9e0;--border:#d1d9e0b3;--code:#f6f8fa;--link:#0969da;--accent:#fd8c73}}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;margin:0}
+main{max-width:964px;margin:20px auto 65px;border:1px solid var(--line);border-radius:7px}
+nav{font-size:14px;background:var(--bg);color:var(--muted);border-bottom:1px solid var(--line);height:49px;display:flex;align-items:center;gap:18px;padding:0 20px;position:sticky;top:0;z-index:2;border-radius:7px 7px 0 0}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap}nav a:hover{text-decoration:underline}
+nav a:first-child{font-weight:600;color:var(--text);border-bottom:2px solid var(--accent);display:flex;align-items:center;height:49px;gap:8px}
+nav a:last-child{margin-left:auto}article{padding:32px;overflow-wrap:break-word}
+h1,h2,h3,h4{font-weight:600;line-height:1.25;margin:24px 0 16px;scroll-margin-top:67px}
+h1,h2{border-bottom:1px solid var(--border);padding-bottom:.3em}
+h1{font-size:2em;margin-top:0}h2{font-size:1.5em}h3{font-size:1.25em}
+p,ul,ol,details,pre,table,blockquote{margin:0 0 16px}
+a{color:var(--link);text-decoration:underline;text-underline-offset:.2em}
+img{max-width:100%;height:auto;box-sizing:content-box}
+picture{display:block;margin:0 0 16px}picture img{display:block;width:100%}
+summary{cursor:pointer}details[open]>summary{margin-bottom:12px}
+table{display:block;overflow:auto;width:max-content;max-width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:6px 13px}tr:nth-child(2n),pre{background:var(--code)}
+pre{font-size:85%;line-height:1.45;overflow:auto;padding:16px;border-radius:6px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+:not(pre)>code{background:var(--code);border-radius:6px;font-size:85%;padding:.2em .4em}
+blockquote{border-left:4px solid var(--line);padding:0 1em;color:var(--muted)}
+li+li{margin-top:.25em}strong{font-weight:600}
+@media(max-width:990px){main{margin:0 auto 35px;border:0}nav{border-radius:0}article{padding:24px}}
+@media(max-width:600px){nav{gap:13px;padding:0 16px;font-size:13px}article{padding:18px 16px}nav svg{display:none}h1{font-size:1.8em}h2{font-size:1.35em}}
+@media(max-width:520px){nav{gap:15px;overflow:auto}nav a:last-child{font-size:12px}}
+@media(max-width:375px){nav a:last-child{display:none}}
+@media(max-width:680px){nav{overflow-x:auto}nav a:last-child{display:none}}
+
+nav{overflow:auto;scrollbar-width:none}nav>*{flex-shrink:0}
+article{overflow-wrap:anywhere}article>img{display:block;margin:0 0 16px}
+article>p[align=center] img{vertical-align:middle}article>details{padding:0 0 .15rem}
+article h1+p{font-size:1.08em}
+#path-finder{width:100%;aspect-ratio:1.52;min-height:392px;border:none;display:block;margin:12px 0 12px;border-radius:8px;overflow:hidden}
+@media(max-width:780px){td,th{padding:6px 8px}}
+@media(max-width:660px){#path-finder{aspect-ratio:auto;height:670px}}
+
+html.film-expanded,html.film-expanded body{overflow:hidden}
+html.film-expanded #path-finder{position:fixed;display:block;inset:0;width:100vw;height:100dvh!important;min-height:0;margin:0;aspect-ratio:auto;z-index:9999;background:#020710;border-radius:0}
+
+#rotorfield+p+ol{list-style:decimal-leading-zero;margin:0 0 18px;padding-left:2.15rem}
+#rotorfield+p+ol li{padding:.18rem 0 .18rem .42rem;line-height:1.5;color:var(--muted)}
+#rotorfield+p+ol li::marker{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+#rotorfield+p+ol a{text-decoration:none}
+#rotorfield+p+ol a:is(:hover,:focus-visible){text-decoration:underline}
+#rotorfield+p+ol li:nth-child(4) a+a{margin-left:.18em;text-decoration:underline}
+#rotorfield+p+ol+p{font-size:.93rem;color:var(--muted)}
+
+article video{width:100%;aspect-ratio:16/9;display:block;margin:0 0 16px;background:#0d1117}

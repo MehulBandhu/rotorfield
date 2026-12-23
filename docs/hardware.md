@@ -1,51 +1,40 @@
 # Aircraft and sensor setup
 
+I built PPM-Lite to measure the field on foot. It was too heavy for our F450, so we flew a smaller three-axis magnetometer. We used both instruments on the terrace, then took them to an open plot.
+
 ## The PPM
 
-I designed the PCB for a proton precession magnetometer (PPM) and used the PPM for a magnetic survey on the terrace.
+I designed the PPM-Lite Rev A board. The photographs show the board, the powered circuit under red light and the assembled instrument with its sensor and control box.
 
-![PPM-Lite Rev A PCB](assets/ppm-board.jpg)
+<p align="center"><a href="assets/ppm-board.jpg"><img src="assets/ppm-board.jpg" width="44%" alt="PPM-Lite Rev A circuit board"></a> <a href="assets/ppm-pcb.jpg"><img src="assets/ppm-pcb.jpg" width="33%" alt="Wired circuit board with the red LEDs on"></a> <a href="assets/ppm-complete.jpg"><img src="assets/ppm-complete.jpg" width="18.5625%" alt="PPM-Lite sensor and control box"></a></p>
 
-PPM-Lite Rev A, the board I designed for the instrument.
-
-![Complete PPM with sensor assembly and control box](assets/ppm-complete.jpg)
-
-The complete PPM, with the sensor assembly and control box.
-
-![PPM PCB photographed under red lighting](assets/ppm-pcb.jpg)
-
-The PPM board under red lighting during the build.
+The [instrument notes](ppm-notes.md) explain how we convert the signal frequency to field strength, how we checked repeatability and what we plan to test in the smaller sensor. We’ve printed parts to check the fit of the toroidal design. We’ve yet to measure the reading rate or precision of a complete prototype.
 
 ## Terrace measurements
 
-![Terrace PPM survey and numbered path](assets/terrace-ppm-route.png)
+![Terrace PPM survey with a numbered path over the measured field](assets/terrace-ppm-route.png)
 
-The terrace map was measured using the PPM. The numbered figure uses metre axes and shows a path over the mapped field.
+The map shows the terrace survey in metres and nanotesla. The [terrace log](evidence/terrace-grid.csv) contains 56 readings, of which 33 passed the instrument’s quality check. We reconstructed the grid from the order of the readings. The [export script](../studies/investor_visuals/story_data.py) assigns seven consecutive readings to each of eight columns.
 
-The PPM measurements agreed with the drone magnetometer readings in these tests. The original paired readings, their positions and heights, and a plot of the differences will make that comparison explicit. No numerical agreement threshold is claimed here.
+We don’t have paired readings from the drone and the PPM at matching positions and heights on the terrace. The [drone height test](field-evidence.md#terrace-height) measures how the spread of the readings changed as the aircraft climbed.
 
-The survey height, timing, grid spacing, interpolation method, and meaning of the map markers should accompany the original survey notes. These local terrace measurements are separate from the GSI regional survey used by the navigation simulations.
+The [50-point survey on foot](ppm-notes.md#outdoor-survey) was a separate experiment on an open plot. The nearest drone sample was about 22 m from our estimated plot position, at a height of 16.2 m. Its mean was 94.9 nT above the average for the plot. The [comparison](vector-sensor.md#comparing-with-ppm-lite) includes differences in time, place and height.
 
 ## The aircraft
 
-![Multirotor test setup with boom and wiring](assets/drone-setup.jpg)
+<img src="assets/drone-setup.jpg" alt="F450 test setup with the sensor boom and wiring" width="480">
 
-The short-flight study identifies an F450 platform. The flight-analysis records identify an MMC5983MA magnetic sensor, battery-current telemetry, aircraft attitude and GPS, and range measurements used to estimate height.
+We mounted an MMC5983MA at the end of a 60 cm carbon-fibre boom using [3D-printed mounts](assets/f450-boom.jpg). Each three-axis vector comes from one SET measurement and one RESET measurement. We used each conversion once. The [sensor notes](vector-sensor.md) include the raw counts, conversion and calibration.
 
-The Flight 41–43 record states that the hardware was unchanged from Flights 37–39. It also records confirmed landings during Flight 41. These facts matter when interpreting changes between runs: the analysis should not invent a hardware revision to explain a better-looking signal.
+The flight logs include battery current, attitude, GPS and range measurements. When we report lidar height, we mean the vertical clearance above the surface below the aircraft. On the terrace, that surface was the roof. The later [out-and-back recording](evidence/rf-transect.csv) uses barometric height relative to takeoff.
 
-Flights 44–47 moved off the terrace, with the hardware unchanged. Flight 47 supplied the latest residual calibration, checked on Flights 44 and 45. Flights 48–49 returned to the terrace. Flight 38's static calibration was props-off at roughly 2 m clearance above the terrace; no building-height offset is added to the lidar readings. See the [latest results](clean-site.md).
-
-| Item | What is recorded |
+| Recording | Where and what we measured |
 | --- | --- |
-| Aircraft | F450 platform; detailed build and parts list still to document |
-| PPM | PCB designed for the proton precession magnetometer; used for the terrace survey |
-| Magnetic sensor | MMC5983MA; native SET/RESET samples form globally disjoint pairs |
-| Static calibration | Revised Flight 38 ellipsoid model, transferred without evaluation-flight refitting |
-| Supporting measurements | Current, attitude, GPS, and range; availability and timing differ by recording |
-| Sensor mounting | Overall setup is photographed; axis markings, exact pose, and lever arm still need labelled close-ups and measurements |
-| Proposed toroid | Simulation concept; not built or flown |
+| 37–39 | Terrace trials. For 38 we removed the propellers and rotated the aircraft with the sensor about 2 m above the terrace. |
+| 41–43 | Further terrace flights with the same hardware. Flight 41 included landings, so we separated airborne and ground readings. |
+| 44–47 | Four sites away from the terrace. We fitted the in-flight correction on 47 and tested it on earlier recordings 44 and 45. Only a moving sample was available at the highest point of 46. |
+| 48–49 | Back on the terrace. Neither flight met the original quiet-hover criteria. |
 
-The supplied aircraft photograph shows the physical setup but does not establish which flight IDs used it. The exact mounting pose, distances, axis markings, and setup dates still need to be matched to the run notes. The proposed toroid in the sensor simulations remains separate from the photographed PPM PCB.
+The photographs document the installation. We haven’t matched individual photographs to flight IDs or measured the precise sensor orientation and offset for every recording.
 
-Sources: [short-flight record](../studies/short_flight_study/README.txt), [later-flight record](../studies/interference_study/flights_0041_0043/README.txt), [static calibration source](../studies/interference_study/calibration_0038/revised_calibration.py).
+[Flight log notes](../studies/interference_study/flights_0041_0043/README.txt) · [Site and height references](evidence/flight-site-context.json) · [Off-terrace results](clean-site.md) · [Project overview](../README.md)

@@ -1,0 +1,6 @@
+pair,type,first_nT,second_nT,absolute_difference_nT
+1,repeat,41887.612,41887.467,0.145
+2,repeat,41888.728,41888.073,0.655
+3,repeat,41911.613,41911.736,0.123
+4,repeat,41909.503,41909.925,0.422
+5,grid_start,41872.627,41873.247,0.620

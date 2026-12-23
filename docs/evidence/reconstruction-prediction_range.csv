@@ -1,0 +1,7 @@
+predictor,against,range_km,below_first_bin,first_bin_mean_km,lo95_km,hi95_km,boot_share_beyond_12km,blocks
+flat,200m,0.0,True,0.224,0.0,0.0,0.0,12
+flat,100m,0.0,True,0.224,0.0,0.0,0.0,12
+gauss,200m,0.789,False,0.224,0.654,1.22,0.0,12
+gauss,100m,0.781,False,0.224,0.644,1.212,0.0,12
+G,200m,0.637,False,0.224,0.522,0.938,0.0,12
+G,100m,0.628,False,0.224,0.514,0.934,0.0,12

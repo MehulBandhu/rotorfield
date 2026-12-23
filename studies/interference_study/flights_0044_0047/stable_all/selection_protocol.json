@@ -1,0 +1,21 @@
+{
+  "frozen_model_sha256": "82744c8081c9858b1843447539ae2f412332124de75fe420a937339be5bcc6d7",
+  "model": "residual_TL_static47",
+  "selection": "Non-overlapping 2 s windows, existing relaxed telemetry gates; longest contiguous qualifying run, greater median height breaks duration ties. No field values in selection.",
+  "limits": {
+    "gyro_rms_deg_s": 20.0,
+    "roll_sd_deg": 2.5,
+    "pitch_sd_deg": 2.5,
+    "yaw_sd_deg": 3.0,
+    "current_sd_a": 0.8,
+    "height_p90_p10_m": 0.2,
+    "gps_speed_m_s": 0.35
+  },
+  "minimum_height_m": 2,
+  "minimum_range_valid_fraction": 0.9,
+  "fallback": "If zero passing windows, show the powered candidate minimising the maximum threshold-normalised telemetry ratio, explicitly screen failed.",
+  "processing": "Disjoint SET/RESET pairs; same frozen 38 ellipsoid + 47 static residual TL; 40 Hz interpolation, offline sixth-order 8 Hz vector filter, 20 Hz output. No field centring or per-flight refitting.",
+  "hardware": "44,45,47 explicitly confirmed unchanged; same configuration assumed for 46 from the same collection, not independently confirmed.",
+  "uncertainty": "SD is observed within-window variation, not absolute accuracy or standard error. Calibration and environmental systematics remain.",
+  "source_caveat": "Flight 47 is a source flight, although its selected 132\u2013140 s interval does not overlap fitted samples."
+}

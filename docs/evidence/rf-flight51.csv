@@ -1,0 +1,4 @@
+point_id,flight,start_s,end_s,n,map_tier,first_second_mean_nt,second_second_mean_nt,change_between_1s_halves_nt
+P1,51,38,40,91,relaxed hover,40888.1204,40570.7316,-317.38881
+P2,51,62,64,90,steady moving path average,39985.5729,40609.0283,623.455338
+P3,51,84,86,81,steady moving path average,39685.5106,40204.3169,518.80627
