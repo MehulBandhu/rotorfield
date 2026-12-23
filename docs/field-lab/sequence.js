@@ -89,7 +89,11 @@
     let rendered=false;
     if(plan<1){
       c.globalAlpha=1-plan;
-      rendered=tile(c,images.air,air,0,0,size);
+      const still=images.detail?.[air];
+      if(still&&(poster||air===95)){
+        c.drawImage(still,-size/2,-size/2,size,size);
+        rendered=true;
+      } else rendered=tile(c,images.air,air,0,0,size);
     }
     if((images.plane?.naturalWidth||images.plane?.width) && (!rendered||plan>0)){
       c.globalAlpha=(rendered?plan:1)*(1-blend);

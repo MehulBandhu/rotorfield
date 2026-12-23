@@ -85,4 +85,6 @@ The [test](../../studies/investor_visuals/check_field_lab.cjs) checks the camera
 
 [Survey extraction](../../studies/investor_visuals/field_lab_survey.py) · [Terrain registration](../../studies/investor_visuals/field_lab_land.py) · [Survey margin](../../studies/investor_visuals/field_lab_context.py) · [Flight camera](flight.js) · [Blueprint](../../studies/investor_visuals/field_lab_blueprint.py) · [Ray tracer](../../studies/investor_visuals/field_lab_ray.cpp) · [Aircraft](../../studies/investor_visuals/field_lab_airframe.cpp) · [Winding close-up](../../studies/investor_visuals/field_lab_lens.cpp) · [Spin packets](spins.js) · [Animation](sequence.js) · [README preview](../../studies/investor_visuals/field_lab_teaser.cjs)
 
+The web player starts with a [compact set of frames](../../studies/investor_visuals/field_lab_preview.cjs) while it loads the full images. Both versions use the same survey grid, elevation data and readings. The offline download includes the full images.
+
 The original GSI survey and CAD files stay on the design computer.

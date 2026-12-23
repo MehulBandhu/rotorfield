@@ -10,44 +10,86 @@
   function load(name) {const im=new Image();im.src=source(name);return im}
   const sheets=(name,n)=>Array.from({length:n},(_,i)=>load(name+i+'.webp'));
   const images={
-    plane:$('plan').querySelector('img'),ring:load('toroid.svg'),
-    land:load('land.webp'),height:load('land-height.png'),air:sheets('air',6),tiles:sheets('macro',3),lens:sheets('lens',2)
+    plane:$('plan').querySelector('img'),ring:load('toroid.svg'),height:load('land-height.png')
   };
-  const assets=[images.plane,images.ring,...images.air,images.land,images.height,...images.tiles,...images.lens];
-  // Fetch compressed assets in parallel. Decode imminent sheets first to avoid
-  // pinning the entire pass, airframe, winding and lens in mobile memory.
-  let loaded=0, pending=false;
+  const create=(w,h)=>{
+    const c=document.createElement('canvas');c.width=w;c.height=h;return c;
+  };
+  let loaded=0,total=0,pending=false,cuts=[],upgrade;
   const measureLabel=$('measure').firstChild;
   function loading(value) {
     pending=value;
     $('measure').disabled=value;
     $('measure').setAttribute('aria-busy',String(value));
-    measureLabel.nodeValue=value?'Loading '+loaded+'/'+assets.length:'Measure ';
+    measureLabel.nodeValue=value?'Loading '+loaded+'/'+total:'Measure ';
   }
-  const ready=Promise.all(assets.map(im=>new Promise(resolve=>{
-    function complete(){
-      loaded++;
-      if(pending)loading(true);
-      resolve();
+  function waitFor(assets) {
+    const foreground=!images.surface;
+    if(foreground)total+=assets.length;
+    return Promise.all(assets.map(im=>new Promise(resolve=>{
+      function complete(){
+        if(foreground){
+          loaded++;
+          if(pending)loading(true);
+        }
+        resolve();
+      }
+      if(im.complete)complete();
+      else im.onload=im.onerror=complete;
+    })));
+  }
+  // Same frame indices as the full sheets. Keep the hero and zoom sharp.
+  function unpack(sheet){
+    const s=sheet.naturalWidth/4;
+    function crop(x,y,cols=1){
+      const out=create(s*cols,s);
+      out.getContext('2d').drawImage(sheet,x*s,y*s,out.width,s,0,0,out.width,s);
+      return out;
     }
-    if(im.complete)complete();
-    else im.onload=im.onerror=complete;
-  })));
-  const create=(w,h)=>{
-    const c=document.createElement('canvas');c.width=w;c.height=h;return c;
-  };
-  const opening=Promise.all([images.land.decode(),images.height.decode(),images.air[0].decode(),images.air[1].decode()]).then(()=>{
-    images.surface=RFFlight.landscape(images.land,images.height,create);
+    const shots=Array.from({length:9},(_,i)=>crop(i%3,Math.floor(i/3)));
+    return {
+      land:crop(3,0),air:shots.slice(0,6),tiles:shots.slice(6),
+      lens:[crop(0,3,2),crop(2,3,2)],detail:{95:crop(3,1),24:crop(3,2)}
+    };
+  }
+  function install(shots){
+    const surface=RFFlight.landscape(shots.land,images.height,create);
+    Object.assign(images,shots,{surface});
     RFFilm.hero($('hero'),images,flight);
-  }).catch(()=>{
+  }
+  async function fullSize(){
+    const land=load('land.webp'),air=sheets('air',6),tiles=sheets('macro',3),lens=sheets('lens',2);
+    const assets=[land,...air,...tiles,...lens];
+    await waitFor(assets);
+    if(assets.some(im=>!im.naturalWidth))throw new Error('Incomplete flight images');
+    // Decode the imminent frames first to limit mobile memory use.
+    await Promise.all([land.decode(),air[0].decode(),air[1].decode()]);
+    const apply=()=>{
+      install({land,air,tiles,lens,detail:null});
+      cuts=[
+        ...air.map((im,i)=>[.42+3.98*16*i/95,im]),
+        ...tiles.map((im,i)=>[i?7.1+2.18*16*i/47:6.54,im]),
+        ...lens.map((im,i)=>[i?9.42+1.53*16*i/31:9.38,im])
+      ];
+    };
+    // Never rebuild the terrain or change resolutions in the middle of a shot.
+    if(mode==='film')upgrade=apply;
+    else apply();
+  }
+  async function start(){
+    // The offline bundle already has all the full-resolution sheets.
+    const preview=globalThis.RFImages?null:load('preview.webp');
+    await waitFor([images.plane,images.ring,images.height,preview].filter(Boolean));
+    await images.height.decode();
+    if(!preview?.naturalWidth)return fullSize();
+    install(unpack(preview));
+    // A failed background transfer leaves the complete preview playable.
+    fullSize().catch(()=>{});
+  }
+  const opening=start().catch(()=>{
     set('context','Terrain unavailable. Reload the experiment to restore the flight view.');
   });
   // Start decoding the next sheet shortly before it enters the view.
-  const cuts=[
-    ...images.air.map((im,i)=>[.42+3.98*16*i/95,im]),
-    ...images.tiles.map((im,i)=>[i?7.1+2.18*16*i/47:6.54,im]),
-    ...images.lens.map((im,i)=>[i?9.42+1.53*16*i/31:9.38,im])
-  ];
   let lastTime=-1;
   function prepareFrames(t){
     const then=t+.47;
@@ -72,6 +114,7 @@
   function announce(text){set('status',text)}
   function view(kind) {
     mode=ui.dataset.mode=kind;
+    if(kind==='ready'&&upgrade){upgrade();upgrade=null}
     ui.querySelector('.filmtrans').hidden=kind!=='film';
     ui.querySelector('.transport').hidden=kind!=='match';
     $('film').hidden=kind!=='film';$('setup').hidden=kind==='match';
@@ -226,12 +269,12 @@
     const id=++session;
     loading(true);
     announce('Loading the flight. It will start when the images are ready.');
-    await Promise.all([opening,ready]);
+    await opening;
     if(id!==session)return;
     loading(false);
     stop();
     run=null;recording=RFMatch.acquire(path,readInput('noise'),noiseSeed);
-    if(!images.surface||assets.some(im=>!im.naturalWidth)){
+    if(!images.surface||!images.plane.naturalWidth){
       match(true);
       const notice='Flight images unavailable. Press Play to match the readings, or reload to retry the flight.';
       set('context',notice);announce(notice);
