@@ -98,7 +98,7 @@
     }
     lastTime=then;
   }
-  RFSpins.prepare($('scene').getContext('2d'));
+  RFSpins.prepare();
   const terrain=document.createElement('canvas');
   terrain.width=terrain.height=1200;
   RFArt.relief(terrain);
@@ -172,7 +172,6 @@
     const flying=time<flight.finish+.46;
     prepareFrames(time<4.6?time:t);
     const i=pos.index;
-    if($('signal').classList.contains('route')!==flying)$('signal').classList.toggle('route',flying);
     const v=RFFilm.pulse(t,recording.observed[i]);
     const signed=RFFlight.signed;
     const [stage,title,meter,sub,context]=flying?
@@ -185,21 +184,14 @@
     $('clock').style.setProperty('--progress',(100*time/timeline)+'%');
     $('clock').setAttribute('aria-valuetext',title+', '+meter+', reading '+(i+1)+' of '+path.n);
     RFFilm.scene($('scene'),images,t,v,flight);
-    $('signal').hidden=!flying&&(t<RFFilm.on||t>=RFFilm.release&&t<RFFilm.record);
-    const wave=$('wave');
-    const desiredWidth=flying?Math.round(RFArt.clip(148*wave.clientWidth/Math.max(1,wave.clientHeight),320,2200)):1000;
-    if(wave.width!==desiredWidth)wave.width=desiredWidth;
+    $('signal').hidden=!flying;
     if(flying){
+      const wave=$('wave');
+      const desiredWidth=Math.round(RFArt.clip(148*wave.clientWidth/Math.max(1,wave.clientHeight),320,2200));
+      if(wave.width!==desiredWidth)wave.width=desiredWidth;
       set('chartName','Map '+signed(recording.clean[i])+' nT');
       set('chartValue',(i*RFMatch.pitch/1000).toFixed(2)+' km');
-      $('wave').setAttribute('aria-label','North-up flight track, mapped field in amber and readings in white.');
-      RFArt.recording($('wave'),terrain,path,recording,pos);
-    } else if(!$('signal').hidden){
-      const coil=t>=RFFilm.record;
-      set('chartName',coil?'Coil voltage · 3 ms':'Net magnetisation');
-      set('chartValue',coil?v.field.toFixed(1)+' nT':(100*v.A).toFixed(1)+'% of equilibrium');
-      $('wave').setAttribute('aria-label','Polarisation and coil signal at the last station.');
-      RFFilm.renderWave($('wave'),t,v);
+      RFArt.recording(wave,terrain,path,recording,pos);
     }
   }
   let sweep=-1;

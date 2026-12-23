@@ -28,11 +28,9 @@ Sentinel-2 cloudless by EOX IT Services GmbH (Contains modified Copernicus Senti
 
 The camera pulls back to show the flight path, then moves in on the tail boom after the last reading. We ray-traced the aircraft and the toroidal coil former from the CAD models. The [blueprint](aircraft.svg) shows where the sensor could sit behind the tail. The propellers, boom, [copper winding](toroid.svg) and finishes illustrate the proposed assembly.
 
-The white arrows show 49 groups of proton spins. We exaggerate the small polarised component so you can see it build up while current runs through the coil. Most individual spins remain disordered.
+Each arrow represents a group of proton spins. We exaggerate the small fraction that lines up in the coil’s field. When the current stops, the arrows turn together and gradually fall out of step. The signal fades as they spread apart.
 
-When the current stops, the groups precess at slightly different frequencies. The white dots show how their phases spread out. The gold arrow represents net transverse magnetisation. Its tip spirals inwards as the signal fades.
-
-The animation samples a Lorentzian distribution of frequency offsets. The gold arrow follows the continuous distribution’s exponential decay. The display slows the common rotation by a factor of 442 so you can follow it. The phase differences and decay use the simulated measurement time. The voltage inset shows a 3 ms window at the actual model frequency. Film grain affects only the image.
+We slow the common rotation by a factor of 442 so you can see it. The differences in phase follow the simulated measurement time. The receiver still uses the original frequencies.
 
 We used the [1 Hz toroid scenario](../ppm-20km.md#the-proposed-ppm). Its timing budget is 420 ms for polarisation, 500 ms to record and 80 ms for switching and processing. The relaxation times are model inputs. The proposed toroid still needs bench measurements.
 

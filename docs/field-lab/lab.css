@@ -111,6 +111,7 @@ input[type=range]::-moz-range-thumb{background:#f3efdf;border:0;width:10px;heigh
 .filmbar h2{font-size:clamp(18px,2.3vw,27px);margin-top:4px;white-space:nowrap}
 .readouts{order:3;text-align:right;margin-left:auto}
 #meter{font-size:clamp(14px,1.9vw,22px);color:#e9e9e6;white-space:nowrap}
+#submeter:empty{display:none}
 #submeter{margin-top:5px;color:#b4b4b1;white-space:nowrap}
 #signal{min-width:0;display:flex;flex-direction:column;height:100%;gap:6px;flex:1}
 #signal .legend{font-size:11px;color:#b5b5b2;gap:5px}
@@ -219,4 +220,4 @@ body.expanded #lab[data-mode="film"] .filmtrans{margin-inline:clamp(0px,2vw,60px
  #lab[data-mode=film] #filmStage,#lab[data-mode=match] .mapWrap{animation:open-view .4s ease-out both}
 }
 
-#signal.route #chartName{color:#edbc7a}
+#signal #chartName{color:#edbc7a}
