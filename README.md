@@ -436,7 +436,7 @@ How far apart can we fly the survey lines and still navigate? We’ll remove who
 
 [Reconstruction results and limits](docs/field-evidence.md#reconstructing-missing-survey-data) · [Tile results](docs/evidence/reconstruction-tile_table_test.csv)
 
-## Already in motion
+## More Work in progress
 
 We’re working on a 1.5 m fixed-wing aircraft for longer survey lines. In our [fixed-wing simulation](studies/fixed_wing_survey/README.md), even a small deviation from the planned line could change the field at the sensor by more than the interference left after calibration. We’ll need a precise record of where we flew.
 
