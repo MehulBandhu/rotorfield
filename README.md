@@ -18,13 +18,21 @@ Can a drone use Earth’s magnetic field to tell how far it’s drifted?
 3. [How we reduced magnetic interference from the drone](#how-much-of-the-field-came-from-the-drone)
 4. [We’re miniaturising the PPM.](#6-making-the-ppm-smaller) [Play with the simulation](https://mehulbandhu.github.io/rotorfield/docs/field-lab/) (it’s very good!)
 5. [Can a neural network come to our rescue?](#where-do-we-go-next)
-6. [We’re moving! Here’s the timeline.](#already-in-motion)
+6. [We’re moving! Here’s the timeline.](#more-work-in-progress)
 
 <!-- repository-only -->
 <br clear="right">
 <!-- /repository-only -->
 
 We mapped the field on foot, then flew the drone over four sites. Our 10 km and 20 km navigation runs are simulations.
+
+## Updates
+
+<p align="center"><a href="docs/assets/ppm-lite-receiver.webp"><img src="docs/assets/ppm-lite-receiver.webp" width="49%" alt="CAD render of the PPM-Lite receiver we built for ground surveys"></a> <a href="docs/assets/orca-carrier-exploded.webp"><img src="docs/assets/orca-carrier-exploded.webp" width="49%" alt="Exploded CAD view of the proposed ORCA carrier, compute module and heat sink"></a></p>
+
+We built the PPM-Lite receiver on the left and used it to [map 50 points on foot](#4-mapping-the-field-on-foot).
+
+On the right is our design for the ORCA carrier. We’ve laid out three boards for magnetic sensing, flight control and vision. We still need to build and test them.
 
 ## Earth’s magnetic field and magnetic sensing
 
