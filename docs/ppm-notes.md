@@ -110,7 +110,11 @@ The conservative 1 Hz waveform simulation assumed 10 nT noise and returned 10.07
 
 Shorter longitudinal relaxation time (*T*₁) can help the sample build up magnetisation sooner during the polarising pulse. A shorter transverse lifetime (*T*₂) or stronger dephasing also shortens the useful signal (T₂⁎), making the frequency harder to estimate. The best sample must balance both effects.
 
-Low-field measurements show that [TEMPOL](https://doi.org/10.1038/s41467-021-24248-9) and [copper sulphate](https://doi.org/10.1038/s42004-023-00965-8) can change both relaxation rates in water. We propose testing each against the same unmodified sample. Those studies do not establish the performance of a combined formulation in this sensor. A faster cycle is useful only if the receiver still returns repeatable measurements.
+In the full-size magnetometer we used a 3.0 s polarising pulse with distilled water and a 0.8 s pulse after adding copper sulphate. The 73% reduction applies to the pulse alone. We also shortened the recording window from 1.0 s to 0.7 s.
+
+The [copper sulphate trace](assets/ppm-copper-sulphate.webp) starts when we switched off the polarising current. The spectrum peaks near 1,756 Hz and the fitted decay time is 0.14 s. One trace gives us a field reading. We need repeated measurements to compare precision.
+
+Low-field measurements show that [TEMPOL](https://doi.org/10.1038/s41467-021-24248-9) and [copper sulphate](https://doi.org/10.1038/s42004-023-00965-8) can change both relaxation rates in water. We want to try TEMPOL separately next and compare it with distilled water alone.
 
 ### Overhauser magnetometer
 

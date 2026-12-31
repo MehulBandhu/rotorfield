@@ -34,6 +34,16 @@ We built the PPM-Lite receiver on the left and used it to [map 50 points on foot
 
 On the right is our design for the ORCA carrier. We’ve laid out three boards for magnetic sensing, flight control and vision. We still need to build and test them.
 
+### We cut the polarisation time by 73%!
+
+We added copper sulphate to the water in our ground magnetometer and cut the polarisation time from 3 seconds to 0.8 seconds. The field reading still agreed with what we’d measured using distilled water alone. Yayy!
+
+<a href="docs/assets/ppm-copper-sulphate.webp"><img src="docs/assets/ppm-copper-sulphate.webp" width="100%" alt="One copper sulphate reading after switch-off. The recorded signal and fitted oscillations show a peak near 1,756 Hz and a fitted decay time of 0.14 seconds."></a>
+
+We want to try TEMPOL next!
+
+*It’s all about energy levels and transitions.*
+
 ## Earth’s magnetic field and magnetic sensing
 
 <picture>
@@ -289,7 +299,7 @@ We’re printing parts in PETG-CF to check the fit.
   <img src="docs/assets/ppm-petg-cf-preview.webp" alt="Time-lapse of a PETG-CF test part being printed for the miniature PPM.">
 </picture>
 
-We’re aiming for one usable reading per second. We’ll test TEMPOL and copper sulphate separately. Both can shorten the wait between readings, but they can also shorten the signal we need to measure.
+We’re aiming for one usable reading per second. We’ve tried [copper sulphate](#we-cut-the-polarisation-time-by-73) in the full-size magnetometer. Next we want to try TEMPOL. Both can shorten the wait between readings, but they can also shorten the signal we need to measure.
 
 #### Can we find the path we flew?
 
